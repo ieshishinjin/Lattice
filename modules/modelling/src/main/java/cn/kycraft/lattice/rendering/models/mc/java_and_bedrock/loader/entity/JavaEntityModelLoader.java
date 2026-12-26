@@ -43,7 +43,7 @@ public final class JavaEntityModelLoader {
             RigPart part = collectPart(root, path, parts);
             if (!part.part().skipDraw) {
                 collector.bind(part.bone());
-                cube.compile(pose, collector, 0, 0, -1);
+                cube.compile(pose, collector, 0, 0, 1f, 1f, 1f, 1f);
             }
         });
 
@@ -154,6 +154,11 @@ public final class JavaEntityModelLoader {
         }
 
         @Override
+        public void vertex(float x, float y, float z, float red, float green, float blue, float alpha,
+                           float u, float v, int overlay, int light, float nx, float ny, float nz) {
+            addVertex(x, y, z, 0xFFFFFFFF, u, v, overlay, light, nx, ny, nz);
+        }
+
         public void addVertex(float x, float y, float z, int color, float u, float v,
                               int overlay, int light, float nx, float ny, float nz) {
             positions[count] = new Vector3f(x, y, z);
@@ -173,12 +178,15 @@ public final class JavaEntityModelLoader {
             count = 0;
         }
 
-        // ModelPart.Cube emits complete vertices through the overload above.
-        @Override public VertexConsumer addVertex(float x, float y, float z) { throw new UnsupportedOperationException(); }
-        @Override public VertexConsumer setColor(int r, int g, int b, int a) { throw new UnsupportedOperationException(); }
-        @Override public VertexConsumer setUv(float u, float v) { throw new UnsupportedOperationException(); }
-        @Override public VertexConsumer setUv1(int u, int v) { throw new UnsupportedOperationException(); }
-        @Override public VertexConsumer setUv2(int u, int v) { throw new UnsupportedOperationException(); }
-        @Override public VertexConsumer setNormal(float x, float y, float z) { throw new UnsupportedOperationException(); }
+        // ModelPart.Cube emits complete vertices through vertex(float...) above.
+        @Override public VertexConsumer vertex(double x, double y, double z) { throw new UnsupportedOperationException(); }
+        @Override public VertexConsumer color(int r, int g, int b, int a) { throw new UnsupportedOperationException(); }
+        @Override public VertexConsumer uv(float u, float v) { throw new UnsupportedOperationException(); }
+        @Override public VertexConsumer overlayCoords(int u, int v) { throw new UnsupportedOperationException(); }
+        @Override public VertexConsumer uv2(int u, int v) { throw new UnsupportedOperationException(); }
+        @Override public VertexConsumer normal(float x, float y, float z) { throw new UnsupportedOperationException(); }
+        @Override public void endVertex() { throw new UnsupportedOperationException(); }
+        @Override public void defaultColor(int r, int g, int b, int a) { throw new UnsupportedOperationException(); }
+        @Override public void unsetDefaultColor() { throw new UnsupportedOperationException(); }
     }
 }

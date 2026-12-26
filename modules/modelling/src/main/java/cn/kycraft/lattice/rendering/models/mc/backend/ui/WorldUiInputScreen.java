@@ -25,7 +25,7 @@ public final class WorldUiInputScreen extends Screen {
     }
 
     @Override public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {}
-    @Override public void renderBackground(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {}
+    @Override public void renderBackground(GuiGraphics graphics) {}
     @Override public boolean isPauseScreen() { return false; }
 
     @Override public void tick() {
@@ -50,8 +50,8 @@ public final class WorldUiInputScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
-        backend.getInputRouter().scroll(mouseX, mouseY, deltaX, deltaY);
+    @Override public boolean mouseScrolled(double mouseX, double mouseY, double deltaY) {
+        backend.getInputRouter().scroll(mouseX, mouseY, 0.0, deltaY);
         return true;
     }
 

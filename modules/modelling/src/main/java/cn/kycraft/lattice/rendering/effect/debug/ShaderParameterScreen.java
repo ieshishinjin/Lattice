@@ -189,8 +189,8 @@ public final class ShaderParameterScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics graphics) {
+        super.renderBackground(graphics);
         Layout layout = layout();
         graphics.fill(layout.left, layout.top, layout.right, layout.bottom, 0xE113161D);
         graphics.fill(layout.left, layout.top, layout.right, layout.top + 1, 0xFF3B4352);
@@ -263,8 +263,8 @@ public final class ShaderParameterScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (scrollY == 0) return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
+        if (scrollY == 0) return super.mouseScrolled(mouseX, mouseY, scrollY);
         Layout layout = layout();
         int previous = scrollPixels;
         scrollPixels = Compat.clamp(
@@ -276,7 +276,7 @@ public final class ShaderParameterScreen extends Screen {
             rebuildWidgets();
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     private Optional<RenderShaderHandle> selectedShader() {

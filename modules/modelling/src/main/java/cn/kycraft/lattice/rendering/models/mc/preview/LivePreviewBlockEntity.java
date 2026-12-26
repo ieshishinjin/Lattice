@@ -228,8 +228,8 @@ public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionH
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString(TAG_MODEL, model.toString());
         tag.putString(TAG_DISPLAY_NAME, displayName);
         if (yawOffset != 0f) {
@@ -241,8 +241,8 @@ public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionH
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void load(CompoundTag tag) {
+        super.load(tag);
         ResourceLocation nextModel = DEFAULT_MODEL;
         if (tag.contains(TAG_MODEL)) {
             ResourceLocation parsed = ResourceLocation.tryParse(tag.getString(TAG_MODEL));
@@ -271,8 +271,8 @@ public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionH
     }
 
     @Override
-    public @Nullable CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public @Nullable CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

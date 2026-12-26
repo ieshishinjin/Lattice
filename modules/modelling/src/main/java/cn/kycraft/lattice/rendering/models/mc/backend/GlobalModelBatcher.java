@@ -588,8 +588,7 @@ final class GlobalModelBatcher implements AutoCloseable {
                 batchShader.setLighting(key.lighting());
                 batchShader.setAlphaMode(key.pass().shaderAlphaMode());
                 batchShader.setOitMode(0);
-                shader.setDefaultUniforms(key.mode(), modelViewMatrix, projectionMatrix,
-                        Minecraft.getInstance().getWindow());
+                cn.kycraft.lattice.compat.ShaderDefaults.setDefaultUniforms(shader, key.mode(), modelViewMatrix, projectionMatrix);
                 shader.apply();
                 BufferUploader.reset();
                 VertexBuffer current = geometry.current();

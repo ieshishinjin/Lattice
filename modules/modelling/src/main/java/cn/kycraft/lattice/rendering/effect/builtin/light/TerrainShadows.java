@@ -49,8 +49,7 @@ final class TerrainShadows {
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.depthMask(true);
         RenderSystem.disableCull();
-        program.setDefaultUniforms(VertexFormat.Mode.TRIANGLE_STRIP, view.modelView(), view.projection(),
-                Minecraft.getInstance().getWindow());
+        cn.kycraft.lattice.compat.ShaderDefaults.setDefaultUniforms(program, VertexFormat.Mode.TRIANGLE_STRIP, view.modelView(), view.projection());
         program.apply();
         try {
             BufferUploader.draw(mesh);

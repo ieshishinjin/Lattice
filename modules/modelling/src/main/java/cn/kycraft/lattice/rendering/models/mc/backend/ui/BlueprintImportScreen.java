@@ -72,6 +72,6 @@ public final class BlueprintImportScreen extends Screen {
         super.render(graphics,mx,my,partial);
     }
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void renderBackground(GuiGraphics graphics,int x,int y,float partial){}
+    @Override public void renderBackground(GuiGraphics graphics) {}
     @Override public void onClose(){if(returnTo!=null)returnTo.run();else super.onClose();}
 }

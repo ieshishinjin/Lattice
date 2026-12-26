@@ -67,7 +67,7 @@ public final class MinecraftModelSources {
             if (!host.hasChunkAt(pos)) throw new IllegalArgumentException("Capture includes an unloaded chunk");
             var entity = host.getBlockEntity(pos);
             result.add(new StructureBlockInfo(pos.immutable(), host.getBlockState(pos),
-                    entity == null ? null : entity.saveWithFullMetadata(host.registryAccess())));
+                    entity == null ? null : entity.saveWithFullMetadata()));
         }
         return new BlockModelSource(host, result, min);
     }

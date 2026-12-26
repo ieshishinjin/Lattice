@@ -157,10 +157,10 @@ public final class WorldDisplayScreen extends Screen {
      * @param vertical vertical wheel movement
      * @return true when consumed by the panel, viewer or normal screen handling
      */
-    @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
-        if(panel.mouseScrolled((x-panelLeft)/panelScale,(y-24)/panelScale,horizontal,vertical))return true;
+    @Override public boolean mouseScrolled(double x,double y,double vertical){
+        if(panel.mouseScrolled((x-panelLeft)/panelScale,(y-24)/panelScale,vertical))return true;
         if(inViewer(x,y)){zoom=Compat.clamp(zoom*(float)Math.exp(vertical*.1),.1f,10);preview.setView(yaw,pitch,zoom,panX,panY);return true;}
-        return super.mouseScrolled(x,y,horizontal,vertical);
+        return super.mouseScrolled(x,y,vertical);
     }
     /**
      * Restores the default orbit, zoom and pan on R in standalone mode. Other keys retain normal
@@ -187,7 +187,7 @@ public final class WorldDisplayScreen extends Screen {
      * @param y cursor GUI Y
      * @param partial partial tick
      */
-    @Override public void renderBackground(GuiGraphics graphics,int x,int y,float partial){}
+    @Override public void renderBackground(GuiGraphics graphics) {}
     /**
      * Runs the supplied return action, or uses the normal Minecraft close behavior when none was set.
      */

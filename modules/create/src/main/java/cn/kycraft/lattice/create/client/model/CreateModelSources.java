@@ -108,7 +108,7 @@ public final class CreateModelSources {
             for (var info : current.getBlocks().values()) {
                 var live = CreateContraptionBuffers.blockEntity(current, info.pos());
                 infos.add(new StructureBlockInfo(info.pos(), info.state(), live == null ? info.nbt()
-                        : live.saveWithFullMetadata(entity.level().registryAccess())));
+                        : live.saveWithFullMetadata()));
             }
             BlockModelSource next = new BlockModelSource(entity.level(), infos) {
                 @Override protected boolean shouldRenderBlockEntity(BlockEntity entity) {
@@ -248,7 +248,7 @@ public final class CreateModelSources {
     private static List<StructureBlockInfo> data(SchematicLevel level, Level host) {
         return level.getBlockMap().entrySet().stream().map(entry -> {
             var entity = level.getBlockEntity(entry.getKey());
-            return new StructureBlockInfo(entry.getKey(), entry.getValue(), entity == null ? null : entity.saveWithFullMetadata(host.registryAccess()));
+            return new StructureBlockInfo(entry.getKey(), entry.getValue(), entity == null ? null : entity.saveWithFullMetadata());
         }).toList();
     }
 }

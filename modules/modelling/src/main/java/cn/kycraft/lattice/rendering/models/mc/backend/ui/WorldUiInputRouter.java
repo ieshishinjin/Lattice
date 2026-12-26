@@ -266,7 +266,7 @@ public final class WorldUiInputRouter {
     public boolean scroll(double x, double y, double deltaX, double deltaY) {
         move(x, y);
         if (hovered == null) return false;
-        hovered.mouseScrolled(hoverPosition.x, hoverPosition.y, deltaX, deltaY);
+        hovered.mouseScrolled(hoverPosition.x, hoverPosition.y, deltaY);
         return true;
     }
 

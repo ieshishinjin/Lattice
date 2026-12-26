@@ -72,12 +72,7 @@ public final class OpenGlParticleInstanceBackend implements ParticleInstanceRend
             renderType.setupRenderState();
             renderStateActive = true;
             VertexFormat.Mode mode = mode(mesh.topology());
-            shader.setDefaultUniforms(
-                    mode,
-                    context.modelViewMatrix(),
-                    context.projectionMatrix(),
-                    context.minecraft().getWindow()
-            );
+            cn.kycraft.lattice.compat.ShaderDefaults.setDefaultUniforms(shader, mode, context.modelViewMatrix(), context.projectionMatrix());
             Vec3 camera = context.camera().getPosition();
             shader.safeGetUniform("CameraOffset").set(
                     (float) camera.x, (float) camera.y, (float) camera.z

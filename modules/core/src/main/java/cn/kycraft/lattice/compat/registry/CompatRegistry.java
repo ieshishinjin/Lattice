@@ -169,8 +169,12 @@ public class CompatRegistry<T> implements Registry<T>, HolderOwner<T> {
         int index = random.nextInt(values.size());
         java.util.Iterator<T> iterator = values.iterator();
         for (int i = 0; i < index; i++) iterator.next();
-        T value = iterator.next();
-        return registry().getHolder(value);
+        return forgeRegistry().getDelegate(iterator.next());
+    }
+
+    @Override
+    public int size() {
+        return registry().getValues().size();
     }
 
     @Override
@@ -249,8 +253,9 @@ public class CompatRegistry<T> implements Registry<T>, HolderOwner<T> {
     public HolderLookup.RegistryLookup<T> asLookup() {
         return new HolderLookup.RegistryLookup<T>() {
             @Override
+            @SuppressWarnings({"unchecked", "rawtypes"})
             public ResourceKey<? extends Registry<? extends T>> key() {
-                return CompatRegistry.this.key;
+                return (ResourceKey) CompatRegistry.this.key;
             }
 
             @Override

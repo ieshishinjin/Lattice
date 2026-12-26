@@ -66,8 +66,9 @@ final class WorldUiCanvas implements AutoCloseable {
         try (GuiRenderScope state = new GuiRenderScope()) {
             frame = target.render(pixelWidth, pixelHeight, () -> {
                 RenderSystem.setProjectionMatrix(WorldUiFramebuffer.guiProjection(width, height), VertexSorting.ORTHOGRAPHIC_Z);
-                Matrix4fStack modelView = RenderSystem.getModelViewStack();
-                modelView.pushMatrix().translation(0, 0, WorldUiFramebuffer.GUI_VIEW_Z);
+                com.mojang.blaze3d.vertex.PoseStack modelView = RenderSystem.getModelViewStack();
+                modelView.pushPose();
+                modelView.translate(0, 0, WorldUiFramebuffer.GUI_VIEW_Z);
                 RenderSystem.applyModelViewMatrix();
                 RenderSystem.setShaderColor(1, 1, 1, 1);
                 RenderSystem.disableScissor();
@@ -86,7 +87,7 @@ final class WorldUiCanvas implements AutoCloseable {
                 } finally {
                     try { gui.flush(); }
                     finally {
-                        modelView.popMatrix();
+                        modelView.popPose();
                         RenderSystem.applyModelViewMatrix();
                     }
                 }
@@ -109,13 +110,14 @@ final class WorldUiCanvas implements AutoCloseable {
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.depthMask(false);
-        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
         Matrix4f pose = worldGui.pose().last().pose();
         buffer.vertex(pose, left, top, 0).uv(0, topV).endVertex();
         buffer.vertex(pose, left, top + height, 0).uv(0, bottomV).endVertex();
         buffer.vertex(pose, left + width, top + height, 0).uv(1, bottomV).endVertex();
         buffer.vertex(pose, left + width, top, 0).uv(1, topV).endVertex();
-        BufferUploader.drawWithShader(buffer.buildOrThrow());
+        BufferUploader.drawWithShader(buffer.end());
     }
 
     @Override public void close() {
@@ -153,7 +155,7 @@ final class WorldUiCanvas implements AutoCloseable {
             scissors.pop();
             applyScissor();
         }
-        @Override public boolean containsPointInScissor(int x, int y) {
+        public boolean containsPointInScissor(int x, int y) {
             if (scissors.isEmpty()) return true;
             ScreenRectangle rectangle = scissors.peek();
             return x >= rectangle.left() && x < rectangle.right() && y >= rectangle.top() && y < rectangle.bottom();

@@ -90,7 +90,7 @@ public final class MinecraftStage implements AutoCloseable {
         if (closed) return;
         originalBlocks.computeIfAbsent(position.immutable(), key -> {
             var entity = level.getBlockEntity(key);
-            return new BlockSnapshot(level.getBlockState(key), entity == null ? null : entity.saveWithFullMetadata(level.registryAccess()));
+            return new BlockSnapshot(level.getBlockState(key), entity == null ? null : entity.saveWithFullMetadata());
         });
         level.setBlock(position, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
@@ -114,7 +114,7 @@ public final class MinecraftStage implements AutoCloseable {
             level.setBlock(entry.getKey(), entry.getValue().state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             var entity = level.getBlockEntity(entry.getKey());
             if (entity != null && entry.getValue().data != null)
-                entity.loadWithComponents(entry.getValue().data, level.registryAccess());
+                entity.load(entry.getValue().data);
         }
         originalBlocks.clear();
     }

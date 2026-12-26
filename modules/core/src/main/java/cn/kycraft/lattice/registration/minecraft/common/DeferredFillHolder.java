@@ -81,12 +81,6 @@ public class DeferredFillHolder<R> implements Holder<R> {
     }
 
     @Override
-    public boolean is(@NotNull Holder<R> holder) {
-        checkInitialized();
-        return false;
-    }
-
-    @Override
     public @NotNull Stream<TagKey<R>> tags() {
         checkInitialized();
         return originalHolder.tags();

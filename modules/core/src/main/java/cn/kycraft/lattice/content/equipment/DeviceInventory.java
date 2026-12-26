@@ -358,7 +358,7 @@ public class DeviceInventory {
         if (held.isEmpty()) return "请手持设备物品";
         var one = held.copyWithCount(1);
         insert(slot, one);
-        held.consume(1, player);
+        held.shrink(1);
         return "已安装设备";
     }
 
@@ -379,7 +379,7 @@ public class DeviceInventory {
             if (stacks[i] != null && !stacks[i].isEmpty()) {
                 var row = new CompoundTag();
                 row.putInt("Slot", i);
-                row.put("Item", stacks[i].save(registries));
+                row.put("Item", stacks[i].save(new CompoundTag()));
                 list.add(row);
             }
         root.put(KEY, list);
@@ -396,9 +396,8 @@ public class DeviceInventory {
         var next = new DeviceInventory(layout);
         for (var raw : root.getList(KEY, Tag.TAG_COMPOUND)) {
             var row = (CompoundTag) raw;
-            var item =
-                    ItemStack.parse(registries, row.getCompound("Item"))
-                            .orElseThrow(() -> new IllegalArgumentException("无效设备物品"));
+            var item = ItemStack.of(row.getCompound("Item"));
+            if (item.isEmpty()) throw new IllegalArgumentException("无效设备物品");
             next.insert(row.getInt("Slot"), item);
         }
         var present = next.entries();

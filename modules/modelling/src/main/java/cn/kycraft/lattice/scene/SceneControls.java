@@ -61,7 +61,7 @@ public final class SceneControls implements AutoCloseable {
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST) public static void wheel(InputEvent.MouseScrollingEvent event) {
         if (active != null && Minecraft.getInstance().screen == null) {
-            active.scroll.accept(event.getScrollDeltaY()); event.setCanceled(true);
+            active.scroll.accept(event.getScrollDelta()); event.setCanceled(true);
         }
     }
     @SubscribeEvent public static void hand(RenderHandEvent event) { if (active != null) event.setCanceled(true); }

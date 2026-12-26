@@ -30,7 +30,7 @@ public class ExternalSaveItem extends Item {
         if(stack == null)
             return new ItemStack[]{input};
         stack.setCount(1);
-        input.consume(1, entity);
+        input.shrink(1);
         return new ItemStack[]{input, stack};
     }
 

@@ -199,15 +199,15 @@ public class AnimationBlockEntity extends BlockEntity implements AnimationHost {
     //region persistence — only the programmatic ids; the machine itself rebuilds lazily from the definition
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         writePersistedIds(tag, model.stateMachineId(), model.modelLoc(), model.modelName());
         if (model.collisionModelLoc() != null) tag.putString("collisionModel", model.collisionModelLoc().toString());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void load(CompoundTag tag) {
+        super.load(tag);
         PersistedIds ids = PersistedIds.read(tag);
         model.stateMachine(ids.stateMachineId(), level);
         model.model(ids.modelLoc(), ids.modelName(), level);

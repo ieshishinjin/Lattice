@@ -108,7 +108,7 @@ public final class SceneOverlay implements AutoCloseable {
             gui.drawString(font, key, 24 - font.width(key) / 2, 12, 0xFFF6FAFF, false);
             gui.drawString(font, label, 45, 12, 0xFFF6FAFF, false);
         }
-        @Override public void renderBackground(GuiGraphics gui, int x, int y, float partial) {}
+        @Override public void renderBackground(GuiGraphics graphics) {}
     }
 
     public static final class Track {

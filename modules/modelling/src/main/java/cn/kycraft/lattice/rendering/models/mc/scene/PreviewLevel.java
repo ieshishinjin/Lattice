@@ -72,6 +72,7 @@ public final class PreviewLevel extends Level {
         source = new ChunkSource() {
             private final LevelLightEngine lights = new LevelLightEngine(this, false, false);
             @Override public ChunkAccess getChunk(int x, int z, ChunkStatus status, boolean required) { return PreviewLevel.this.getChunk(x, z); }
+            @Override public net.minecraft.world.level.BlockGetter getLevel() { return PreviewLevel.this; }
             @Override public void tick(BooleanSupplier more, boolean tickChunks) {}
             @Override public String gatherStats() { return "preview"; }
             @Override public int getLoadedChunksCount() { return chunks.size(); }
@@ -132,7 +133,7 @@ public final class PreviewLevel extends Level {
     @Override public void sendBlockUpdated(BlockPos pos, BlockState previous, BlockState next, int flags) {}
     @Override public void updateNeighbourForOutputSignal(BlockPos pos, Block block) {}
     @Override public void levelEvent(Player player, int type, BlockPos pos, int data) {}
-    @Override public void gameEvent(Holder<GameEvent> event, Vec3 pos, GameEvent.Context context) {}
+    @Override public void gameEvent(GameEvent event, Vec3 pos, GameEvent.Context context) {}
     @Override public void playSeededSound(Player player, double x, double y, double z, Holder<SoundEvent> sound,
                                           SoundSource category, float volume, float pitch, long seed) {}
     @Override public void playSeededSound(Player player, Entity entity, Holder<SoundEvent> sound,

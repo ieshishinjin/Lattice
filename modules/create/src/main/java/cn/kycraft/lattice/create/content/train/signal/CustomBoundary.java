@@ -65,8 +65,8 @@ public abstract class CustomBoundary extends SingleBlockEntityEdgePoint {
     }
 
     @Override
-    public void write(CompoundTag nbt, HolderLookup.Provider registries, DimensionPalette dimensions) {
-        super.write(nbt, registries, dimensions);
+    public void write(CompoundTag nbt, DimensionPalette dimensions) {
+        super.write(nbt, dimensions);
         for (boolean i : Iterate.trueAndFalse){
             if(shouldUpdate(i)){
                nbt.putBoolean("ShouldUpdate" + (i ? "Front" : "Back"), true);
@@ -79,8 +79,8 @@ public abstract class CustomBoundary extends SingleBlockEntityEdgePoint {
     }
 
     @Override
-    public void read(CompoundTag nbt, HolderLookup.Provider provider, boolean migration, DimensionPalette dimensions) {
-        super.read(nbt, provider, migration, dimensions);
+    public void read(CompoundTag nbt, boolean migration, DimensionPalette dimensions) {
+        super.read(nbt, migration, dimensions);
         for (boolean i : Iterate.trueAndFalse){
             this.dirty.put(i, nbt.getBoolean("ShouldUpdate" + (i ? "Front" : "Back")));
             String key = "SignalGroup" + (i ? "Front" : "Back");

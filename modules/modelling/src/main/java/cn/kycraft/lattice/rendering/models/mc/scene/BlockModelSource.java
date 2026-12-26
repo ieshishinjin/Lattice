@@ -125,7 +125,7 @@ public class BlockModelSource extends LayeredModelSource {
                 BlockEntity entity = factory.newBlockEntity(info.pos(), info.state());
                 if (entity != null) {
                     level.addPreviewBlockEntity(entity);
-                    if (info.nbt() != null) entity.loadWithComponents(info.nbt().copy(), host.registryAccess());
+                    if (info.nbt() != null) entity.load(info.nbt().copy());
                     blockEntities.put(info.pos().immutable(), entity);
                 }
             }

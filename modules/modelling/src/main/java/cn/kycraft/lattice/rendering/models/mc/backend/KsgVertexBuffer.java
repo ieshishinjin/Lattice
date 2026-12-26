@@ -430,14 +430,15 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         float colorScale = brightness / 255f;
 
         ByteBufferBuilder bbb;
+        int vertexSize = ((AccessorBufferBuilder) builder).getVertexFormat().getVertexSize();
         if (byteBufferBuilder == null) {
-            int vertexSize = ((AccessorBufferBuilder) builder).getVertexFormat().getVertexSize();
             bbb = new ByteBufferBuilder(numVertices * vertexSize);
         } else {
             bbb = byteBufferBuilder;
-            bbb.lattice$setWriteOffset(0);
+            bbb.clear();
         }
-        BufferBuilder bufferBuilder = new BufferBuilder(bbb, VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
+        BufferBuilder bufferBuilder = new BufferBuilder(Math.max(256, numVertices * vertexSize));
+        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
 
         int bufOffset;
         for (int i = startIndex; i < startIndex + numVertices; i++) {
@@ -473,7 +474,18 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             float u = buffer.getFloat(bufOffset);
             float v = buffer.getFloat(bufOffset + 4);
 
-            bufferBuilder.addVertex(x, y, z, colorFinal, u, v, packedOverlay, packedLight, nx, ny, nz);
+            bufferBuilder.vertex(x, y, z,
+                    (colorFinal & 255) / 255f, ((colorFinal >> 8) & 255) / 255f,
+                    ((colorFinal >> 16) & 255) / 255f, ((colorFinal >>> 24) & 255) / 255f,
+                    u, v, packedOverlay, packedLight, nx, ny, nz);
+        }
+        BufferBuilder.RenderedBuffer rendered = bufferBuilder.end();
+        if (rendered != null) {
+            ByteBuffer data = rendered.vertexBuffer();
+            int size = data.remaining();
+            long target = bbb.reserve(size);
+            org.lwjgl.system.MemoryUtil.memByteBuffer(target, size).put(data);
+            rendered.release();
         }
         return bbb;
     }
@@ -832,7 +844,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             }
             staticGpuBuffer.bind();
             try {
-                staticGpuBuffer.upload(meshData);
+                com.mojang.blaze3d.vertex.MeshUploads.upload(staticGpuBuffer, meshData);
             } finally {
                 VertexBuffer.unbind();
             }
@@ -1075,8 +1087,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             Matrix4f irisModelViewMatrix = new Matrix4f(modelViewMatrix).mul(pose.pose());
             BufferUploader.reset();
             irisGpuBuffer.bind();
-            shader.setDefaultUniforms(VertexFormat.Mode.QUADS, irisModelViewMatrix, projectionMatrix,
-                    Minecraft.getInstance().getWindow());
+            cn.kycraft.lattice.compat.ShaderDefaults.setDefaultUniforms(shader, VertexFormat.Mode.QUADS, irisModelViewMatrix, projectionMatrix);
             shader.apply();
             irisAttributes.bind(shader.getId(), irisGpuSkinningOutputBufferId);
             irisGpuBuffer.draw();
@@ -1290,7 +1301,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             }
             irisGpuBuffer.bind();
             try {
-                irisGpuBuffer.upload(meshData);
+                com.mojang.blaze3d.vertex.MeshUploads.upload(irisGpuBuffer, meshData);
             } finally {
                 VertexBuffer.unbind();
             }
@@ -1783,6 +1794,48 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         private Pair<Mesh, Integer[]> modifyingVertexIndices;
         private int buildingIndex;
 
+        @Override
+        public VertexConsumer vertex(double x, double y, double z) {
+            return addVertex((float) x, (float) y, (float) z);
+        }
+
+        @Override
+        public VertexConsumer color(int r, int g, int b, int a) {
+            return setColor(r, g, b, a);
+        }
+
+        @Override
+        public VertexConsumer uv(float u, float v) {
+            return setUv(u, v);
+        }
+
+        @Override
+        public VertexConsumer overlayCoords(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer uv2(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer normal(float x, float y, float z) {
+            return setNormal(x, y, z);
+        }
+
+        @Override
+        public void endVertex() {
+        }
+
+        @Override
+        public void defaultColor(int r, int g, int b, int a) {
+        }
+
+        @Override
+        public void unsetDefaultColor() {
+        }
+
         public Builder(Model model, VertexFormat format, ExecutorService executor) {
             this.executor = executor;
             this.format = format;
@@ -1917,7 +1970,6 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             return this;
         }
 
-        @Override
         public Builder addVertex(float x, float y, float z) {
             this.ensureBuilding();
             if (indexVertexInMesh > 4) {
@@ -1930,7 +1982,6 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             return this;
         }
 
-        @Override
         public Builder setColor(int r, int g, int b, int a) {
             this.color = FastColor.ABGR32.color(a, b, g, r);
             return this;
@@ -1945,7 +1996,6 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             return this;
         }
 
-        @Override
         public @NotNull Builder setUv(float v, float v1) {
             this.uv0.set(v, v1);
             return this;
@@ -2010,19 +2060,16 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             return setUv(2, uv);
         }
 
-        @Override
         @Deprecated
         public @NotNull Builder setUv1(int i, int i1) {
             return this;
         }
 
-        @Override
         @Deprecated
         public @NotNull Builder setUv2(int i, int i1) {
             return this;
         }
 
-        @Override
         public @NotNull Builder setNormal(float x, float y, float z) {
             this.normal.set(x, y, z);
             return this;

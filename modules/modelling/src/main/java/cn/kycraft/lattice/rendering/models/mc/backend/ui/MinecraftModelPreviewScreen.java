@@ -103,8 +103,8 @@ public final class MinecraftModelPreviewScreen extends Screen {
         }
         return super.mouseReleased(x, y, button);
     }
-    @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (!inPreview(x, y)) return super.mouseScrolled(x, y, horizontal, vertical);
+    @Override public boolean mouseScrolled(double x, double y, double vertical) {
+        if (!inPreview(x, y)) return super.mouseScrolled(x, y, vertical);
         zoom = Compat.clamp(zoom * (float) Math.exp(vertical * .1), .1f, 10);
         updateView(); return true;
     }
@@ -119,6 +119,6 @@ public final class MinecraftModelPreviewScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
     // Screen.render() invokes renderBackground() before its child controls. This viewer has
     // already drawn its own canvas, so the default menu blur would blur the model and title.
-    @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {}
+    @Override public void renderBackground(GuiGraphics graphics) {}
     @Override public void removed() { preview.close(); }
 }

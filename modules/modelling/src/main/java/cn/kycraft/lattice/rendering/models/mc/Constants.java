@@ -310,21 +310,6 @@ public class Constants {
         RenderState.RENDER_TYPE = RenderState.TRANSLUCENT_RENDER_TYPE;
         RenderState.GLOBAL_BATCH_RENDER_TYPE = RenderState.GLOBAL_TRANSLUCENT_RENDER_TYPE;
         RenderState.IRIS_COMPAT_RENDER_TYPE = RenderState.IRIS_TRANSLUCENT_RENDER_TYPE;
-
-        event.registerRenderBuffer(RenderState.OPAQUE_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.CUTOUT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.TRANSLUCENT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.GLOBAL_OPAQUE_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.GLOBAL_CUTOUT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.GLOBAL_TRANSLUCENT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_OPAQUE_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_CUTOUT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_TRANSLUCENT_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_EMISSIVE_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.OIT_ACCUMULATION_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.OIT_REVEALAGE_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_OIT_ACCUMULATION_RENDER_TYPE);
-        event.registerRenderBuffer(RenderState.IRIS_OIT_REVEALAGE_RENDER_TYPE);
     }
 
     private static RenderType createModelRenderType(String name,

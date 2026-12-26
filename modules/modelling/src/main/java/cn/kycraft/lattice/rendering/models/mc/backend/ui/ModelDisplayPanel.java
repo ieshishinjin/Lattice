@@ -115,7 +115,7 @@ public final class ModelDisplayPanel extends AbstractContainerEventHandler imple
      * @param vertical vertical scroll amount
      * @return true for a point inside this panel
      */
-    @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical) {
+    @Override public boolean mouseScrolled(double mx,double my,double vertical) {
         if(mx<x||my<y||mx>=x+width||my>=y+height)return false;
         scroll=Math.max(0,scroll-(int)Math.signum(vertical));return true;
     }

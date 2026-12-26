@@ -68,12 +68,7 @@ public interface GLContext {
             if (beforeShaderApply != null) {
                 beforeShaderApply.accept(shader);
             }
-            shader.setDefaultUniforms(
-                    mode,
-                    modelViewMatrix,
-                    projectionMatrix,
-                    window
-            );
+            cn.kycraft.lattice.compat.ShaderDefaults.setDefaultUniforms(shader, mode, modelViewMatrix, projectionMatrix);
             shader.apply();
         }
     }

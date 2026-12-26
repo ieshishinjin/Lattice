@@ -66,8 +66,8 @@ public class DeviceContainerBlockEntity<I extends DeviceInventory> extends Block
      * @return the state to send to a tracking client
      */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     /**
@@ -87,9 +87,9 @@ public class DeviceContainerBlockEntity<I extends DeviceInventory> extends Block
      * @param registries registry lookup for the stored stacks
      */
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        devices.write(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        devices.write(tag, level != null ? level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
     }
 
     /**
@@ -99,8 +99,8 @@ public class DeviceContainerBlockEntity<I extends DeviceInventory> extends Block
      * @param registries registry lookup for resolving stored stacks
      */
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        devices.read(tag, registries);
+    protected void load(CompoundTag tag) {
+        super.load(tag);
+        devices.read(tag, level != null ? level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
     }
 }

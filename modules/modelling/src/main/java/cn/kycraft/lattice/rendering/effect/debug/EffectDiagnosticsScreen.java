@@ -245,12 +245,12 @@ public final class EffectDiagnosticsScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         int previous = scroll;
         if (scrollY > 0) scroll--;
         if (scrollY < 0) scroll++;
         scroll = Compat.clamp(scroll, 0, maximumScroll());
-        return previous != scroll || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return previous != scroll || super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     private int maximumScroll() {

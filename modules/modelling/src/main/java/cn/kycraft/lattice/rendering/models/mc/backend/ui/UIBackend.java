@@ -127,7 +127,7 @@ public class UIBackend implements AutoCloseable {
         UIBackend backend = Constants.UI_BACKEND;
         if (mc.screen != null || mc.player == null || backend == null) return;
         if (backend.inputRouter.scroll(mc.getWindow().getGuiScaledWidth() * .5,
-                mc.getWindow().getGuiScaledHeight() * .5, event.getScrollDeltaX(), event.getScrollDeltaY())) {
+                mc.getWindow().getGuiScaledHeight() * .5, 0, event.getScrollDelta())) {
             event.setCanceled(true);
         }
     }

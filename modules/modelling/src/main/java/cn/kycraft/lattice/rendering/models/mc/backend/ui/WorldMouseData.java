@@ -58,7 +58,7 @@ public class WorldMouseData {
     }
 
     public void mouseScrolled(GuiEventListener listener, double deltaX, double deltaY) {
-        if (focused) listener.mouseScrolled(position.x, position.y, deltaX, deltaY);
+        if (focused) listener.mouseScrolled(position.x, position.y, deltaY);
     }
 
     public boolean isMouseOver(GuiEventListener listener) {
