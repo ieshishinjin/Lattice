@@ -91,16 +91,11 @@ public final class PayloadRegistrar {
                                                            StreamCodec<? super FriendlyByteBuf, T> codec,
                                                            IPayloadHandler<T> handler,
                                                            NetworkDirection direction) {
-        boolean clientbound = direction == NetworkDirection.PLAY_TO_CLIENT;
-        SimpleChannel.MessageBuilder<T> builder = PayloadChannel.channel()
-                .messageBuilder(type.payloadClass(), PayloadChannel.nextId(), direction);
-        builder.encoder((message, buf) -> codec.encode(buf, message));
-        builder.decoder(buf -> codec.decode(buf));
-        builder.consumerMainThread((message, contextSupplier) -> {
-            NetworkEvent.Context context = contextSupplier.get();
-            context.setPacketHandled(true);
-            handler.handle(message, new IPayloadContext(context, clientbound));
-        });
-        builder.add();
+        String payloadId = type.id().toString();
+        if (direction == NetworkDirection.PLAY_TO_CLIENT) {
+            PayloadChannel.registerClientbound(payloadId, codec, handler);
+        } else {
+            PayloadChannel.registerServerbound(payloadId, codec, handler);
+        }
     }
 }

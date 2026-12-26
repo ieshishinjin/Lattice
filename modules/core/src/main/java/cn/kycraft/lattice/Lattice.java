@@ -10,6 +10,8 @@ import cn.kycraft.lattice.inject.ModApplicationContext;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoader;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.ModContainer;
 
@@ -43,6 +45,10 @@ public class Lattice {
         ModContainer modContainer = loading.getContainer();
         ModApplicationContext.init(context, modEventBus, modContainer);
         ModLoader.get().postEvent(new LatticeStartupEvent());
+        modEventBus.addListener(EventPriority.NORMAL, false, FMLCommonSetupEvent.class, event -> {
+            cn.kycraft.lattice.compat.network.PayloadChannel.channel();
+            ModLoader.get().postEvent(new RegisterPayloadHandlersEvent());
+        });
         NightlyUpdates.start(modContainer.getModInfo().getVersion().toString());
     }
 

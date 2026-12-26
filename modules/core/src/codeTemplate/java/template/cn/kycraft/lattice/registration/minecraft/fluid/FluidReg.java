@@ -228,9 +228,9 @@ public class FluidReg<S extends ForgeFlowingFluid.Source, F extends ForgeFlowing
     }
 
     private void registerFluids(RegisterStageContext context) {
-        ResourceLocation sid = applyProperties(ResourceLocation.class,
+        ResourceLocation sid = transform(cn.kycraft.lattice.registration.core.ResourceLocationModifiers.ID,
                 new ResourceLocation("minecraft", sourceName));
-        ResourceLocation fid = applyProperties(ResourceLocation.class,
+        ResourceLocation fid = transform(cn.kycraft.lattice.registration.core.ResourceLocationModifiers.ID,
                 new ResourceLocation("minecraft", flowingName));
         this.sourceId = sid;
         this.flowingId = fid;
