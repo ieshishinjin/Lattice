@@ -8,7 +8,7 @@ import cn.kycraft.lattice.rendering.models.mc.backend.data_type.OitCompositeShad
 import cn.kycraft.lattice.rendering.models.mc.compat.iris.IrisOitCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.neoforged.neoforge.client.GlStateBackup;
+import cn.kycraft.lattice.compat.GlStateBackup;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
@@ -54,7 +54,7 @@ final class OitRenderer implements AutoCloseable {
 
         RenderSystem.assertOnRenderThread();
         GlStateBackup backup = new GlStateBackup();
-        RenderSystem.backupGlState(backup);
+        backup.capture();
         boolean resolveAttempted = false;
         Destination destination = null;
         try {
@@ -123,7 +123,7 @@ final class OitRenderer implements AutoCloseable {
             return resolveAttempted;
         } finally {
             ACTIVE_GEOMETRY.remove();
-            RenderSystem.restoreGlState(backup);
+            backup.restore();
             if (destination != null) {
                 destination.bind();
             }

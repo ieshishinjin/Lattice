@@ -16,7 +16,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.GlStateBackup;
+import cn.kycraft.lattice.compat.GlStateBackup;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -150,7 +150,7 @@ final class WeatherFilterRenderer {
         GL11.glGetIntegerv(GL11.GL_VIEWPORT, prevViewport);
 
         GlStateBackup backup = new GlStateBackup();
-        RenderSystem.backupGlState(backup);
+        backup.capture();
         Matrix4f prevProj = new Matrix4f(RenderSystem.getProjectionMatrix());
         VertexSorting prevSorting = RenderSystem.getVertexSorting();
         ShaderInstance prevShader = RenderSystem.getShader();
@@ -178,7 +178,7 @@ final class WeatherFilterRenderer {
             RenderSystem.getModelViewStack().popMatrix();
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(prevProj, prevSorting);
-            RenderSystem.restoreGlState(backup);
+            backup.restore();
             GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, prevDrawFbo);
             GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, prevReadFbo);
             RenderSystem.viewport(prevViewport[0], prevViewport[1], prevViewport[2], prevViewport[3]);

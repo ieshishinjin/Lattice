@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
 import cn.kycraft.lattice.rendering.effect.shader.ShaderParameterBlock;
 import cn.kycraft.lattice.rendering.models.uml.backend.gpu.buf.tbo.TBOBuffer;
-import net.neoforged.neoforge.client.GlStateBackup;
+import cn.kycraft.lattice.compat.GlStateBackup;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 
@@ -59,7 +59,7 @@ public final class FullscreenPassRenderer {
         }
 
         GlStateBackup backup = new GlStateBackup();
-        RenderSystem.backupGlState(backup);
+        backup.capture();
         LinkedHashMap<TBOBuffer, Integer> boundBuffers = new LinkedHashMap<>();
         try {
             if (clearOutput) output.clear(Minecraft.ON_OSX);
@@ -111,7 +111,7 @@ public final class FullscreenPassRenderer {
                 for (TBOBuffer buffer : boundBuffers.sequencedKeySet().reversed()) buffer.unbind();
                 shader.clear();
             } finally {
-                RenderSystem.restoreGlState(backup);
+                backup.restore();
             }
         }
     }

@@ -5,7 +5,7 @@ import com.mojang.logging.LogUtils;
 import cn.kycraft.lattice.rendering.models.uml.backend.gpu.GlslProgram;
 import cn.kycraft.lattice.rendering.models.mc.compat.voxy.VoxyCompat;
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.client.GlStateBackup;
+import cn.kycraft.lattice.compat.GlStateBackup;
 import org.lwjgl.opengl.*;
 import org.slf4j.Logger;
 
@@ -137,7 +137,7 @@ public final class LayeredTransparency implements AutoCloseable {
         var main = Minecraft.getInstance().getMainRenderTarget();
         if (context == null || !main.useDepth) return false;
         GlStateBackup backup = new GlStateBackup();
-        RenderSystem.backupGlState(backup);
+        backup.capture();
         int oldProgram = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
         int oldVao = GL11.glGetInteger(GL30.GL_VERTEX_ARRAY_BINDING);
         int oldUnit = GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
@@ -247,7 +247,7 @@ public final class LayeredTransparency implements AutoCloseable {
             activeTexture(oldUnit);
             GL20.glUseProgram(oldProgram);
             GL30.glBindVertexArray(oldVao);
-            RenderSystem.restoreGlState(backup);
+            backup.restore();
             main.bindWrite(true);
         }
     }
