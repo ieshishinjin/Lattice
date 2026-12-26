@@ -86,7 +86,7 @@ void main() {
     alphaCutoff = AlphaCutoff;
     vec4 viewPos4 = ModelViewMat * posWorld;
     viewPos = viewPos4.xyz;
-    vertexDistance = fog_distance(viewPos, FogShape);
+    vertexDistance = fog_distance(ModelViewMat, posWorld.xyz, FogShape);
     mat3 normalMatrix = mat3(ModelViewMat) * ksg_ModelNormalMat;
     viewNormal = normalize(normalMatrix * skinnedNormal);
     // Zero/NaN normals (degenerate geometry from zero-thickness faces) would poison TBN and all lighting

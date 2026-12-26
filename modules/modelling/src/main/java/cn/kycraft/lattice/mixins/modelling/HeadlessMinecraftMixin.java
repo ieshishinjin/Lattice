@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Minecraft.class)
 abstract class HeadlessMinecraftMixin {
-    @Inject(method = "addInitialScreens", at = @At("HEAD"))
+    @Inject(method = "setInitialScreen", at = @At("HEAD"))
     private void lattice$onboarding(CallbackInfo ci) {
         if (HeadlessClient.enabled()) ((Minecraft) (Object) this).options.onboardAccessibility = false;
     }

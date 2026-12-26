@@ -23,7 +23,6 @@
   },
   "client": [
     "ItemInHandRendererAccess",
-    "MinecraftMixin",
     "MixinItemInHandRenderer",
     "client.AccessorBufferBuilder",
     "client.AccessorOnRegisterRenderTypesEvent",

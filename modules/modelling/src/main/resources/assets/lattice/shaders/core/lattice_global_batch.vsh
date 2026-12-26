@@ -99,7 +99,7 @@ void main() {
 
     vec4 viewPos4 = ModelViewMat * posWorld;
     viewPos = viewPos4.xyz;
-    vertexDistance = fog_distance(viewPos, FogShape);
+    vertexDistance = fog_distance(ModelViewMat, posWorld.xyz, FogShape);
     mat3 normalMatrix = mat3(ModelViewMat) * modelNormal;
     viewNormal = normalize(normalMatrix * skinnedNormal);
     if (!(length(viewNormal) > 1e-6)) viewNormal = vec3(0.0, 1.0, 0.0);

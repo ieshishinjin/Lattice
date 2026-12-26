@@ -19,7 +19,7 @@ abstract class HeadlessWindowMixin {
     @Shadow private boolean fullscreen;
     @Shadow private boolean actuallyFullscreen;
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target =
-            "Lnet/neoforged/fml/loading/ImmediateWindowHandler;setupMinecraftWindow(Ljava/util/function/IntSupplier;Ljava/util/function/IntSupplier;Ljava/util/function/Supplier;Ljava/util/function/LongSupplier;)J"))
+            "Lnet/minecraftforge/fml/loading/ImmediateWindowHandler;setupMinecraftWindow(Ljava/util/function/IntSupplier;Ljava/util/function/IntSupplier;Ljava/util/function/Supplier;Ljava/util/function/LongSupplier;)J"))
     private long lattice$create(IntSupplier width, IntSupplier height, Supplier<String> title, LongSupplier monitor, Operation<Long> original) {
         if (!HeadlessClient.enabled()) return original.call(width, height, title, monitor);
         fullscreen = actuallyFullscreen = false;
