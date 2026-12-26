@@ -107,7 +107,8 @@ public final class FullscreenPassRenderer {
             BufferUploader.draw(builder.end());
         } finally {
             try {
-                for (TBOBuffer buffer : boundBuffers.sequencedKeySet().reversed()) buffer.unbind();
+                java.util.List<TBOBuffer> bound = new java.util.ArrayList<>(boundBuffers.keySet());
+                for (int i = bound.size() - 1; i >= 0; i--) bound.get(i).unbind();
                 shader.clear();
             } finally {
                 backup.restore();

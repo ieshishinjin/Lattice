@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.java_and_bedrock.loader.je;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.Constants;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
 import cn.kycraft.lattice.rendering.models.mc.java_and_bedrock.IdentifierHelper;
@@ -89,7 +91,7 @@ public class JETextureLayer extends Layer<JEModelData> {
                 })
                 .endMaterial();
 
-        context.setData("material", builder.getMaterials().getFirst());
+        context.setData("material", Compat.first(builder.getMaterials()));
     }
 
     private String resolveTextureRef(String value, Map<String, String> textures) {

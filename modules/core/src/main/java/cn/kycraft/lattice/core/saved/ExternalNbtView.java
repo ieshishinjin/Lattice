@@ -507,7 +507,7 @@ public final class ExternalNbtView<T> {
                             CompoundTag tag =
                                     NbtIo.readCompressed(
                                             input,
-                                            NbtAccounter.create(limits.maxUncompressedNbtBytes()));
+                                            new NbtAccounter(limits.maxUncompressedNbtBytes()));
                             decoded = Objects.requireNonNull(decoder.apply(tag, registries));
                         } catch (Throwable t) {
                             error = t;

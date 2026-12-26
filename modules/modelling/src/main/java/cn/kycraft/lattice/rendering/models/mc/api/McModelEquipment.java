@@ -62,7 +62,7 @@ public final class McModelEquipment implements AutoCloseable {
         bindings.put(slot, new Binding(() -> left(slot) ? left : right, () -> stack(slot),
                 () -> left(slot) ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
                 () -> left(slot), new Transform(), context -> {
-                    context.poseStack().mulPose((context.leftHand() ? leftOffset : rightOffset).transform());
+                    cn.kycraft.lattice.compat.CompatPose.mulPose(context.poseStack(), (context.leftHand() ? leftOffset : rightOffset).transform());
                     ITEM.render(context);
                 }));
     }
@@ -103,7 +103,7 @@ public final class McModelEquipment implements AutoCloseable {
             if (transform == null) continue;
             poseStack.pushPose();
             try {
-                poseStack.mulPose(transform.transform()); poseStack.mulPose(binding.offset.transform());
+                cn.kycraft.lattice.compat.CompatPose.mulPose(poseStack, transform.transform()); cn.kycraft.lattice.compat.CompatPose.mulPose(poseStack, binding.offset.transform());
                 LivingEntity owner = entity.get();
                 binding.renderer.render(new Context(entry.getKey(), stack, binding.display.get(), binding.left.get(), owner,
                         poseStack, buffers, owner == null ? Minecraft.getInstance().level : owner.level(), light, overlay,

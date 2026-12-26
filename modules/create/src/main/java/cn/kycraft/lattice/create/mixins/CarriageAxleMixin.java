@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.mixins;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -62,8 +64,8 @@ public abstract class CarriageAxleMixin {
                                 ? null
                                 : new cn.kycraft.lattice.create.content.train.device.AxleReference(
                                         identity,
-                                        front != null && carriage == train.carriages.getFirst() && wheel == front.leading(),
-                                        rear != null && carriage == train.carriages.getLast() && wheel == rear.trailing(),
+                                        front != null && carriage == Compat.first(train.carriages) && wheel == front.leading(),
+                                        rear != null && carriage == Compat.last(train.carriages) && wheel == rear.trailing(),
                                         distance < 0 ? -1 : 1,
                                         level.getGameTime()));
         try {

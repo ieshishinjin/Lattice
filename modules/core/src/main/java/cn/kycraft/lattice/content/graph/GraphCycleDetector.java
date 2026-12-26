@@ -143,7 +143,7 @@ public class GraphCycleDetector<T> {
         }
 
         visiting.remove(current);
-        path.removeLast();
+        path.remove(path.size() - 1);
         visited.add(current);
     }
 

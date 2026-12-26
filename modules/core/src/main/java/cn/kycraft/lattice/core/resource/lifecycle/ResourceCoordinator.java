@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.resource.lifecycle;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.core.resource.routing.ResourceRouting;
 import cn.kycraft.lattice.core.resource.source.ResourceSource;
 import cn.kycraft.lattice.core.resource.source.ResourceSnapshot;
@@ -66,7 +68,7 @@ public final class ResourceCoordinator implements AutoCloseable {
             CompletableFuture<Void> chain = CompletableFuture.completedFuture(null);
             for (ResourceEntryPoint entry : order) {
                 List<ResourceRouting.Route> inputs = routes.stream().filter(r -> r.output().entryPointId().equals(entry.descriptor().id())).toList();
-                LogicalSide consumerSide = inputs.isEmpty() ? side : inputs.getFirst().output().side();
+                LogicalSide consumerSide = inputs.isEmpty() ? side : Compat.first(inputs).output().side();
                 if (inputs.stream().anyMatch(r -> (r.output().side() == LogicalSide.NONE) != (consumerSide == LogicalSide.NONE)))
                     throw new IllegalArgumentException("UNSUPPORTED_LIFECYCLE: neutral/game outputs require separate entry points");
                 for (var route : inputs) {

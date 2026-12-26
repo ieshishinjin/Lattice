@@ -23,7 +23,7 @@ class SchematicImportTest {
                     net.minecraft.resources.ResourceLocation.parse("minecraft:structure/end_city/base_floor.nbt"));
             assertNotNull(supplier, "Minecraft must provide the building fixture");
             try (var input = supplier.get()) {
-                CompoundTag root = NbtIo.readCompressed(input, NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES));
+                CompoundTag root = NbtIo.readCompressed(input, new NbtAccounter(SchematicModelData.MAX_NBT_BYTES));
                 CompoundTag before = root.copy();
                 var data = SchematicModelData.structure(root, BuiltInRegistries.BLOCK.asLookup(), 0);
                 assertEquals(root.getList("blocks", Tag.TAG_COMPOUND).size(), data.size());

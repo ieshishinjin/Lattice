@@ -97,7 +97,7 @@ public class UIBackend implements AutoCloseable {
     public static GuiGraphics constructGuiGraphics(PoseStack stack) {
         GuiGraphics gui = new GuiGraphics(Minecraft.getInstance(),
                 Minecraft.getInstance().renderBuffers().bufferSource());
-        gui.pose().mulPose(stack.last().pose());
+        cn.kycraft.lattice.compat.CompatPose.mulPose(gui.pose(), stack.last().pose());
         return gui;
     }
 
@@ -209,7 +209,7 @@ public class UIBackend implements AutoCloseable {
         RenderSystem.applyModelViewMatrix();
         try {
             PoseStack pose = new PoseStack();
-            pose.mulPose(context.modelViewMatrix());
+            cn.kycraft.lattice.compat.CompatPose.mulPose(pose, context.modelViewMatrix());
             GuiGraphics gui = constructGuiGraphics(pose);
             renderAllUis(gui, context.partialTick().getGameTimeDeltaPartialTick(false));
             gui.flush();
@@ -271,7 +271,7 @@ public class UIBackend implements AutoCloseable {
         try {
             Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
             ScenePose transform = transforms.get(renderable);
-            if (transform != null) pose.mulPose(transform.relativeTo(camera));
+            if (transform != null) cn.kycraft.lattice.compat.CompatPose.mulPose(pose, transform.relativeTo(camera));
             else {
                 pose.translate(-camera.x, -camera.y, -camera.z);
                 pose.scale(1f / gui.guiHeight(), -1f / gui.guiHeight(), 1);

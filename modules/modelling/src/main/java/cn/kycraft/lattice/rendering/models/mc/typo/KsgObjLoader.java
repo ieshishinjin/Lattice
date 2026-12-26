@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.typo;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.platform.NativeImage;
 import cn.kycraft.lattice.rendering.models.mc.Constants;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
@@ -143,7 +145,7 @@ public class KsgObjLoader extends ObjModelLoader<String, ResourceLocation, Strin
                     var corners = group.getBindings().get(i);
                     if (corners.size() < 3) throw new IllegalArgumentException("OBJ surface requires at least three corners");
                     for (int j = 1; j + 1 < corners.size(); j++) {
-                        faces.add(new FlatFace(List.of(corners.getFirst(), corners.get(j), corners.get(j + 1)),
+                        faces.add(new FlatFace(List.of(Compat.first(corners), corners.get(j), corners.get(j + 1)),
                                 group.getBindingMaterials().get(i)));
                     }
                 }
@@ -399,7 +401,7 @@ public class KsgObjLoader extends ObjModelLoader<String, ResourceLocation, Strin
                 .addSpriteBuildingFunc((mtlb, sprb, mtl) -> {
                     sprb.textureId(texture.getName()).flipV(true).endSprite();
                 }).endMaterial();
-        materials.put(texture.getName(), materialSetBuilder().getMaterials().getLast());
+        materials.put(texture.getName(), Compat.last(materialSetBuilder().getMaterials()));
     }
 
     private cn.kycraft.lattice.rendering.models.uml.structure.material.Material createFallbackMaterial(String materialName) {
@@ -426,7 +428,7 @@ public class KsgObjLoader extends ObjModelLoader<String, ResourceLocation, Strin
                 .setMaterialData(ObjMaterialData.from(1f, true, false))
                 .addSpriteBuildingFunc((mtlb, sprb, mtl) -> sprb.textureId(textureId).endSprite())
                 .endMaterial();
-        cn.kycraft.lattice.rendering.models.uml.structure.material.Material created = materialSetBuilder().getMaterials().getLast();
+        cn.kycraft.lattice.rendering.models.uml.structure.material.Material created = Compat.last(materialSetBuilder().getMaterials());
         materials.put(name, created);
         if (materialName == null) {
             materials.put(null, created);

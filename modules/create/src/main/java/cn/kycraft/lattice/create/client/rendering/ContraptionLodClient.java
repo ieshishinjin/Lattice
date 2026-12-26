@@ -161,7 +161,7 @@ public final class ContraptionLodClient implements AutoCloseable {
             context.poseStack().pushPose();
             try {
                 context.poseStack().translate(origin.x - camera.x, origin.y - camera.y, origin.z - camera.z);
-                context.poseStack().mulPose(transform);
+                cn.kycraft.lattice.compat.CompatPose.mulPose(context.poseStack(), transform);
                 MinecraftModelSource.Context modelContext = new MinecraftModelSource.Context(
                         context.poseStack(), buffers, context.projectionMatrix(),
                         partial, current.light(), context.modelViewMatrix());

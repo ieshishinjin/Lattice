@@ -215,7 +215,7 @@ public final class CreateWeatherOccluders {
                 ContraptionCacheEntry entry = resolveEntry(level, entity);
                 context.poseStack().pushPose();
                 try {
-                    context.poseStack().mulPose(pose.relativeTo(camera));
+                    cn.kycraft.lattice.compat.CompatPose.mulPose(context.poseStack(), pose.relativeTo(camera));
                     entry.renderDepth(new MinecraftModelSource.Context(
                             context.poseStack(),
                             context.buffers(),

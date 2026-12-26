@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.typo.bbmodel;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.loaders.MaterialSetBuilder;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.Material;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.MaterialSet;
@@ -52,7 +54,7 @@ final class BbModelFaceMaterials {
                     .addSpriteBuildingFunc((owner, sprites, material) ->
                             sprites.textureId(index).emissive(entry.getValue().emissive).endSprite())
                     .endMaterial();
-            entry.getValue().cutout = builder.getMaterials().getLast();
+            entry.getValue().cutout = Compat.last(builder.getMaterials());
         }
         return builder.endMaterialSet();
     }

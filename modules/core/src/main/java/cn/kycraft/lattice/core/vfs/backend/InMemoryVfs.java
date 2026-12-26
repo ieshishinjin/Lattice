@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.vfs.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.core.vfs.*;
 
 import java.io.ByteArrayInputStream;
@@ -409,7 +411,7 @@ public final class InMemoryVfs implements VirtualFileSystem {
 
         @Override
         public VfsChangeEvent commit() throws IOException {
-            return TransactionSupport.commit(List.of(this)).getFirst();
+            return Compat.first(TransactionSupport.commit(List.of(this)));
         }
 
         @Override

@@ -126,9 +126,9 @@ public final class CachedBlockGeometry implements AutoCloseable {
             // animated block entities. Only opaque geometry bypasses per-frame vertex submission.
             var target = context.buffers().getBuffer(type); var pose = context.pose().last();
             var format = drawState.format(); int stride = format.getVertexSize();
-            int position = format.getOffset(DefaultVertexFormat.ELEMENT_POSITION), color = format.getOffset(DefaultVertexFormat.ELEMENT_COLOR);
-            int uv = format.getOffset(DefaultVertexFormat.ELEMENT_UV0), light = format.getOffset(DefaultVertexFormat.ELEMENT_UV2);
-            int normal = format.getOffset(DefaultVertexFormat.ELEMENT_NORMAL);
+            int position = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_POSITION), color = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_COLOR);
+            int uv = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_UV0), light = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_UV2);
+            int normal = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_NORMAL);
             for (int i=0;i<drawState.vertexCount();i++) {
                 int base=i*stride;
                 var vertex = target.vertex(pose, translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8));

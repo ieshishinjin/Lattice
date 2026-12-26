@@ -233,10 +233,10 @@ public class FlatModelData implements AutoCloseable {
         int u1Off = -1, u2Off = -1;
         for (Map.Entry<VertexFormatElement, Integer> entry : bufOffsets.entrySet()) {
             VertexFormatElement element = entry.getKey();
-            if (element.usage().equals(VertexFormatElement.Usage.UV)) {
-                if (element.index() == 3) {
+            if (element.getUsage().equals(VertexFormatElement.Usage.UV)) {
+                if (element.getIndex() == 3) {
                     u1Off = entry.getValue();
-                } else if (element.index() == 4) {
+                } else if (element.getIndex() == 4) {
                     u2Off = entry.getValue();
                 }
             }
@@ -1533,7 +1533,7 @@ public class FlatModelData implements AutoCloseable {
         int offset = 0;
         for (VertexFormatElement element : list) {
             map.put(element, offset);
-            offset += element.byteSize();
+            offset += element.getByteSize();
         }
         return map;
     }

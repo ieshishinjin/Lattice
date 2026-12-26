@@ -61,7 +61,7 @@ public final class BlueprintImporters {
             raw.mark(2);int a=raw.read(),b=raw.read();raw.reset();
             InputStream input=a==0x1f&&b==0x8b?new GZIPInputStream(raw):raw;
             try(var data=new DataInputStream(input)) {
-                return decode(NbtIo.read(data,NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES)),blocks);
+                return decode(NbtIo.read(data,new NbtAccounter(SchematicModelData.MAX_NBT_BYTES)),blocks);
             }
         }
     }

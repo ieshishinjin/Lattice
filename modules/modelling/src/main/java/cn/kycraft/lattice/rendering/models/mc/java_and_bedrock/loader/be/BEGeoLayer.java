@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.java_and_bedrock.loader.be;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.google.gson.JsonObject;
 import cn.kycraft.lattice.rendering.models.mc.component.ModelComponents;
 import cn.kycraft.lattice.rendering.models.mc.java_and_bedrock.data.MCTexture;
@@ -62,7 +64,7 @@ public class BEGeoLayer extends Layer<JsonObject> {
                 })
                 .endMaterial();
         cn.kycraft.lattice.rendering.models.uml.structure.material.Material mat =
-                (cn.kycraft.lattice.rendering.models.uml.structure.material.Material) builder.getMaterials().getFirst();
+                (cn.kycraft.lattice.rendering.models.uml.structure.material.Material) Compat.first(builder.getMaterials());
         context.setData("material", mat);
 
         BEModelData modelData = new BEModelData(

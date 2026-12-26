@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.effect;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.logging.LogUtils;
 import cn.kycraft.lattice.rendering.effect.pipeline.CompiledRenderPipeline;
 import cn.kycraft.lattice.rendering.effect.pipeline.RenderPipelineDescriptor;
@@ -224,7 +226,7 @@ public final class EffectRenderPipeline<T extends RenderEffect> implements Pipel
      * @return current effect type name, or {@code -} when empty
      */
     public String effectTypeName() {
-        Slot<T> current = active.isEmpty() ? pending.peek() : active.getFirst();
+        Slot<T> current = active.isEmpty() ? pending.peek() : Compat.first(active);
         return current == null ? "-" : current.effect.getClass().getSimpleName();
     }
 

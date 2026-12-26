@@ -372,7 +372,7 @@ public abstract class WorldDisplayTarget implements MinecraftModelSource {
         return new Snapshot(frame.bounds().transform(placement),frame.parts().stream().map(p -> new Part(
                 prefix+p.id(),p.layer(),p.bounds().transform(placement),context -> {
                     context.pose().pushPose();
-                    try { context.pose().mulPose(placement); p.renderer().render(context); }
+                    try { cn.kycraft.lattice.compat.CompatPose.mulPose(context.pose(), placement); p.renderer().render(context); }
                     finally { context.pose().popPose(); }
                 },MinecraftModelSource.placedPicker(placement,p.picker()))).toList());
     }

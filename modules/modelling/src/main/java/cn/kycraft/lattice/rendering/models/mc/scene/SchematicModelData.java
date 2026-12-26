@@ -24,11 +24,11 @@ public final class SchematicModelData {
 
     /** File type is explicit: never guess that a foreign NBT format is a vanilla structure. */
     public static List<StructureBlockInfo> readStructure(Path file, HolderGetter<Block> blocks) throws IOException {
-        return structure(NbtIo.readCompressed(file, NbtAccounter.create(MAX_NBT_BYTES)), blocks, 0);
+        return structure(NbtIo.readCompressed(file, new NbtAccounter(MAX_NBT_BYTES)), blocks, 0);
     }
 
     public static List<StructureBlockInfo> readLitematic(Path file, HolderGetter<Block> blocks) throws IOException {
-        return litematic(NbtIo.readCompressed(file, NbtAccounter.create(MAX_NBT_BYTES)), blocks);
+        return litematic(NbtIo.readCompressed(file, new NbtAccounter(MAX_NBT_BYTES)), blocks);
     }
 
     public static List<StructureBlockInfo> structure(CompoundTag input, HolderGetter<Block> blocks, int paletteIndex) {

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.proxies;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.dynamic.proxy.ProxyAttachToken;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.proxy.ProxySession;
 import cn.kycraft.lattice.rendering.models.uml.math.Transform;
@@ -146,7 +148,7 @@ public class ProxyModelBlockEntity extends BlockEntity implements ProxySessionHo
      * @return default first-part model key
      */
     public ResourceLocation model() {
-        return selection.defaultGroup().parts().getFirst().model();
+        return Compat.first(selection.defaultGroup().parts()).model();
     }
 
     /**
@@ -154,7 +156,7 @@ public class ProxyModelBlockEntity extends BlockEntity implements ProxySessionHo
      * @return model name, or null if unspecified
      */
     public @Nullable String modelName() {
-        return selection.defaultGroup().parts().getFirst().modelName();
+        return Compat.first(selection.defaultGroup().parts()).modelName();
     }
 
     /**
@@ -257,7 +259,7 @@ public class ProxyModelBlockEntity extends BlockEntity implements ProxySessionHo
      */
     @Deprecated(forRemoval = false)
     public ResourceLocation resolveModel(BlockState state) {
-        return resolveGroup(state).parts().getFirst().model();
+        return resolveGroup(state).Compat.first(parts()).model();
     }
 
     private static ProxyModelSelection singleSelection(

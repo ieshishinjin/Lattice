@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.vfs.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.io.*;
 import java.security.MessageDigest;
 import java.util.*;
@@ -41,7 +43,7 @@ final class MemoryContent {
                 if (position == size) return -1;
                 int index = position / Builder.CHUNK, offset = position % Builder.CHUNK;
                 // Byte-array writes use one arbitrarily sized chunk.
-                int value = chunks.size() == 1 ? chunks.getFirst()[position] : chunks.get(index)[offset];
+                int value = chunks.size() == 1 ? Compat.first(chunks)[position] : chunks.get(index)[offset];
                 position++; return value & 255;
             }
             @Override public int read(byte[] target, int offset, int length) {
@@ -76,7 +78,7 @@ final class MemoryContent {
             int offset = size % CHUNK;
             if (chunks.isEmpty()) chunks.add(new byte[Math.min(CHUNK, Math.max(256, incoming))]);
             else if (offset == 0) chunks.add(new byte[CHUNK]);
-            byte[] chunk = chunks.getLast();
+            byte[] chunk = Compat.last(chunks);
             if (offset == chunk.length) {
                 chunk = Arrays.copyOf(chunk, Math.min(CHUNK, Math.max(chunk.length * 2, offset + Math.min(incoming, CHUNK - offset))));
                 chunks.set(chunks.size() - 1, chunk);

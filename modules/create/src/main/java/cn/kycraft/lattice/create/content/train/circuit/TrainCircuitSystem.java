@@ -261,7 +261,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
     public static Resolution combineResolutions(List<ArbitratedInput> inputs) {
         var controlled = inputs.stream().filter(i -> i.resolution().controlled()).toList();
         if (controlled.isEmpty()) return uncontrolledResolution();
-        if (controlled.size() == 1) return controlled.getFirst().resolution();
+        if (controlled.size() == 1) return Compat.first(controlled).resolution();
 
         var authorities = controlled.stream().filter(ArbitratedInput::cabAuthority).toList();
         boolean authorityConflict = authorities.size() > 1;
@@ -288,7 +288,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
         double brakeI;
         double traction;
         if (authorities.size() == 1) {
-            Resolution master = authorities.getFirst().resolution();
+            Resolution master = Compat.first(authorities).resolution();
             mode = master.mode();
             reverser = master.command().reverser();
             brakeI = master.command().brakeI();
@@ -296,7 +296,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
             traction = blocked ? 0d : master.command().traction();
         } else {
             List<ArbitratedInput> modeSources = authorities.isEmpty() ? controlled : authorities;
-            TractionMode firstMode = modeSources.getFirst().resolution().mode();
+            TractionMode firstMode = Compat.first(modeSources).resolution().mode();
             boolean uniformMode =
                     modeSources.stream().allMatch(i -> i.resolution().mode() == firstMode);
             mode = uniformMode ? firstMode : TractionMode.NATIVE;
@@ -529,7 +529,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
         if (contexts.isEmpty() && !trainView()) return local;
         if (contexts.size() != 1)
             throw new IllegalStateException("Explicit carriage location required");
-        return contexts.getFirst();
+        return Compat.first(contexts);
     }
 
     /**
@@ -1194,7 +1194,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
             var masters = contexts.stream().filter(Context::hasActiveSelectedCab).toList();
             conflict = masters.size() > 1;
             for (var c : contexts) {
-                var result = c.resolve(masters.size() == 1 && masters.getFirst().masterAtZero());
+                var result = c.resolve(masters.size() == 1 && Compat.first(masters).masterAtZero());
                 if (result.controlled())
                     inputs.add(new ArbitratedInput(c.hasActiveSelectedCab(), result));
             }

@@ -167,10 +167,10 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             offsets.put(element, o);
             bufOffsets.put(element, ob);
             if (!element.equals(DefaultVertexFormat.ELEMENT_UV1) && !element.equals(DefaultVertexFormat.ELEMENT_UV2)) {
-                if (element.equals(DefaultVertexFormat.ELEMENT_COLOR)) ob += element.byteSize() * 2;
-                else ob += element.byteSize();
+                if (element.equals(DefaultVertexFormat.ELEMENT_COLOR)) ob += element.getByteSize() * 2;
+                else ob += element.getByteSize();
             }
-            o += element.byteSize();
+            o += element.getByteSize();
         }
         this.modifier = modifier;
         uv1_element = null; uv2_element = null;
@@ -267,8 +267,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
     private void findUv1AndUv2(VertexFormat format) {
         for (VertexFormatElement element : format.getElements()) {
-            if (!element.usage().equals(VertexFormatElement.Usage.UV)) continue;
-            int index = element.index();
+            if (!element.getUsage().equals(VertexFormatElement.Usage.UV)) continue;
+            int index = element.getIndex();
             if (index == 3) {
                 uv1_element = element;
             } else if (index == 4) {
@@ -1334,7 +1334,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             if (current.equals(element)) {
                 return offset;
             }
-            offset += current.byteSize();
+            offset += current.getByteSize();
         }
         return -1;
     }
@@ -1831,8 +1831,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
         private static VertexFormatElement findUvElement(VertexFormat format, int uvIndex) {
             for (VertexFormatElement element : format.getElements()) {
-                if (!element.usage().equals(VertexFormatElement.Usage.UV)) continue;
-                if (element.index() == uvIndex + 2) return element;
+                if (!element.getUsage().equals(VertexFormatElement.Usage.UV)) continue;
+                if (element.getIndex() == uvIndex + 2) return element;
             }
             return null;
         }
@@ -1842,7 +1842,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             for (VertexFormatElement element : format.getElements()) {
                 if (element.equals(DefaultVertexFormat.ELEMENT_UV1) ||
                         element.equals(DefaultVertexFormat.ELEMENT_UV2)) {
-                    ignoredBytes += element.byteSize();
+                    ignoredBytes += element.getByteSize();
                 }
             }
             return ignoredBytes;
@@ -1873,8 +1873,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                 VertexFormatElement e = elements.get(i);
                 if (e.equals(DefaultVertexFormat.ELEMENT_UV1) ||
                         e.equals(DefaultVertexFormat.ELEMENT_UV2)) continue;
-                if (e.equals(DefaultVertexFormat.ELEMENT_COLOR)) offset += e.byteSize() * 2;
-                else offset += e.byteSize();
+                if (e.equals(DefaultVertexFormat.ELEMENT_COLOR)) offset += e.getByteSize() * 2;
+                else offset += e.getByteSize();
             }
             return offset;
         }
@@ -2151,7 +2151,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                     ByteBuffer firstVertex = built.slice(buildingIndex - 2 * vertexDataSize, vertexDataSize);
                     ByteBuffer secondVertex = built.slice(buildingIndex - vertexDataSize, vertexDataSize);
                     Vertex vertex1 = vertices.get(vertices.size() - 2);
-                    Vertex vertex2 = vertices.getLast();
+                    Vertex vertex2 = Compat.last(vertices);
                     for (int i = 0; i < vertexDataSize; i++) {
                         built.put(buildingIndex + i, firstVertex.get(i));
                     }
@@ -2170,7 +2170,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                     buildingIndex += vertexDataSize;
                 } else {
                     ByteBuffer thirdVertex = built.slice(buildingIndex - vertexDataSize, vertexDataSize);
-                    Vertex vertex3 = vertices.getLast();
+                    Vertex vertex3 = Compat.last(vertices);
                     for (int i = 0; i < vertexDataSize; i++) {
                         built.put(buildingIndex + i, thirdVertex.get(i));
                     }

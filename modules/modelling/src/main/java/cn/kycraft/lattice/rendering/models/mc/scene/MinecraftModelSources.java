@@ -50,7 +50,7 @@ public final class MinecraftModelSources {
             if (input == null) throw new IOException("Structure resource does not exist: " + structure);
             try (var stream = input.get()) {
                 return blocks(host, SchematicModelData.structure(net.minecraft.nbt.NbtIo.readCompressed(stream,
-                        net.minecraft.nbt.NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES)), host.holderLookup(Registries.BLOCK), 0));
+                        net.minecraft.nbt.new NbtAccounter(SchematicModelData.MAX_NBT_BYTES)), host.holderLookup(Registries.BLOCK), 0));
             }
         }
     }
@@ -107,7 +107,7 @@ public final class MinecraftModelSources {
                     for (Part part : frame.parts()) {
                         parts.add(new Part(i + "/" + part.id(), part.layer(), part.bounds().transform(child.transform), ctx -> {
                             ctx.pose().pushPose();
-                            try { ctx.pose().mulPose(child.transform); part.renderer().render(ctx); }
+                            try { cn.kycraft.lattice.compat.CompatPose.mulPose(ctx.pose(), child.transform); part.renderer().render(ctx); }
                             finally { ctx.pose().popPose(); }
                         }, MinecraftModelSource.placedPicker(child.transform, part.picker())));
                     }

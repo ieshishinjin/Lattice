@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.model.zip;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
@@ -36,7 +38,7 @@ public class JarZipModelSource extends ZipModelSource<ResourceLocation> {
         List<Resource> resources = manager.getResourceStack(location);
         Resource resource = resources.isEmpty()
                 ? manager.getResource(location).orElse(null)
-                : resources.getFirst();
+                : Compat.first(resources);
         if (resource == null) {
             LOGGER.warn("Archive resource not found: {}", location);
             return Optional.empty();

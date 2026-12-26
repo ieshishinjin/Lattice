@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.model.json;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -23,7 +25,7 @@ public class JarJsonModelSource extends JsonModelSource<ResourceLocation> {
         List<Resource> resources = manager.getResourceStack(input);
         if (resources.isEmpty()) return Optional.empty();
         try {
-            JsonElement element = JsonParser.parseReader(resources.getFirst().openAsReader());
+            JsonElement element = JsonParser.parseReader(Compat.first(resources).openAsReader());
             if (!element.isJsonObject()) return Optional.empty();
             return Optional.of(element.getAsJsonObject());
         } catch (Exception e) {

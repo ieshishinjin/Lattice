@@ -291,7 +291,7 @@ public final class TrainDeviceReg<D extends InstalledDevice> {
             IllegalStateException failure = null;
             while (!parts.isEmpty()) {
                 try {
-                    parts.removeLast().close();
+                    parts.remove(parts.size() - 1).close();
                 } catch (Exception e) {
                     if (failure == null)
                         failure = new IllegalStateException("Device disconnect failed");

@@ -95,7 +95,7 @@ public final class BogeyModelRenderer {
         PoseStack pose = context.pose();
         pose.pushPose();
         try {
-            pose.mulPose(root.transform());
+            cn.kycraft.lattice.compat.CompatPose.mulPose(pose, root.transform());
             for (ModelPart part : parts) {
                 McModelAssemblies.Reference key = new McModelAssemblies.Reference(part.model(), part.modelName());
                 UmlPreviewSource source = MODELS.computeIfAbsent(key,
@@ -104,7 +104,7 @@ public final class BogeyModelRenderer {
                 if (snapshot == null) continue;
                 pose.pushPose();
                 try {
-                    pose.mulPose(part.sampleFramePose(context.partialTick()).transform());
+                    cn.kycraft.lattice.compat.CompatPose.mulPose(pose, part.sampleFramePose(context.partialTick()).transform());
                     snapshot.render(context);
                 } finally {
                     pose.popPose();

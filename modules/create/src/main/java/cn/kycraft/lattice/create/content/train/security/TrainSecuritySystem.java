@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.content.train.security;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.content.train.device.*;
 
 import net.minecraft.core.BlockPos;
@@ -522,7 +524,7 @@ public final class TrainSecuritySystem extends TrainDeviceSystem
         var contexts = contexts();
         if (contexts.size() != 1)
             throw new IllegalStateException("Explicit carriage location required");
-        return contexts.getFirst();
+        return Compat.first(contexts);
     }
 
     private TrainDeviceLocation singleLocation() {

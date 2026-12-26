@@ -72,7 +72,7 @@ public final class CreateModelSources {
     }
     /** Read-only Create/structure NBT import with the same bounded palette validation as other sources. */
     public static MinecraftModelSource schematic(Level host, java.nio.file.Path path) throws java.io.IOException {
-        var tag = net.minecraft.nbt.NbtIo.readCompressed(path, net.minecraft.nbt.NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES));
+        var tag = net.minecraft.nbt.NbtIo.readCompressed(path, net.minecraft.nbt.new NbtAccounter(SchematicModelData.MAX_NBT_BYTES));
         SchematicModelData.structure(tag, host.holderLookup(net.minecraft.core.registries.Registries.BLOCK), 0);
         tag = net.minecraft.util.datafix.DataFixTypes.STRUCTURE.updateToCurrentVersion(net.minecraft.util.datafix.DataFixers.getDataFixer(),
                 tag, net.minecraft.nbt.NbtUtils.getDataVersion(tag, 500));

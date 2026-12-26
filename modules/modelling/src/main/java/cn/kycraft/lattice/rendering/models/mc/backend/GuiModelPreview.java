@@ -274,7 +274,7 @@ public final class GuiModelPreview implements AutoCloseable {
                     RenderSystem.setShaderColor(1, 1, 1, 1);
                     RenderSystem.setShaderFogStart(Float.MAX_VALUE); RenderSystem.setShaderFogEnd(Float.MAX_VALUE);
                     Minecraft.getInstance().gameRenderer.lightTexture().turnOnLightLayer();
-                    var pose = new PoseStack(); pose.mulPose(camera.modelView());
+                    var pose = new PoseStack(); cn.kycraft.lattice.compat.CompatPose.mulPose(pose, camera.modelView());
                     snapshot.render(new MinecraftModelSource.Context(pose, nativeBuffers, camera.projection(), partialTick, LightTexture.FULL_BRIGHT));
                 } finally {
                     try { nativeBuffers.flush(); }

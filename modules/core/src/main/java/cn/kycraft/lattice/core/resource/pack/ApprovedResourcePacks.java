@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.resource.pack;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.core.resource.identity.ResourcePaths;
 import cn.kycraft.lattice.core.resource.lifecycle.*;
 import cn.kycraft.lattice.core.resource.routing.ResourceRouting;
@@ -101,7 +103,7 @@ public final class ApprovedResourcePacks implements AutoCloseable {
                     layers.computeIfAbsent(d.uri().sourceId() + "/" + d.uri().rootId(), ignored -> new ArrayList<>()).add(route);
                 });
                 for (var layer : layers.entrySet()) {
-                    ResourceSourceDescriptor source = layer.getValue().getFirst().file().descriptor().source();
+                    ResourceSourceDescriptor source = Compat.first(layer.getValue()).file().descriptor().source();
                     List<ResourceRouting.Route> inputs = List.copyOf(layer.getValue());
                     String id = "lattice/" + registration.id() + "/" + source.sourceId() + "/" + source.rootId();
                     var location = new PackLocationInfo(id, Component.literal(id), PackSource.BUILT_IN, Optional.empty());

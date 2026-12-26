@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.registration.data_driven.pipeline;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.registration.data_driven.pipeline.BuildDiagnostic.Code;
 import cn.kycraft.lattice.registration.data_driven.pipeline.BuildDiagnostic.Stage;
 import cn.kycraft.lattice.registration.data_driven.source.LogicalPath;
@@ -81,7 +83,7 @@ final class PipelineValidationContext implements ValidationContext {
     @Override
     public Optional<LocatedDefinition<?>> find(DefinitionKey key) {
         List<LocatedDefinition<?>> visible = findAllVisible(key);
-        return visible.size() == 1 ? Optional.of(visible.getFirst()) : Optional.empty();
+        return visible.size() == 1 ? Optional.of(Compat.first(visible)) : Optional.empty();
     }
 
     @Override

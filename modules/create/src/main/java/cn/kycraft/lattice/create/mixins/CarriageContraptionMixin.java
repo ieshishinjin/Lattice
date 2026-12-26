@@ -69,7 +69,7 @@ public class CarriageContraptionMixin implements CarriageContraptionAccess {
             ksg$bogeys = bogeys;
             bogeys = 2;
             if (!ksg$redundantBogeys.isEmpty())
-                ksg$redundantBogeys.removeLast();
+                ksg$redundantBogeys.remove(ksg$redundantBogeys.size() - 1);
         }
     }
 

@@ -37,10 +37,10 @@ public final class ResourceModelInput implements AutoCloseable {
     public ResourceModelInput sibling(String relative, String expectedType) {
         if (relative == null || relative.startsWith("/") || relative.indexOf('\\') >= 0 || relative.indexOf(':') >= 0)
             throw new IllegalArgumentException("UNSAFE_PATH: model dependency");
-        List<String> segments = new ArrayList<>(List.of(uri().path().split("/"))); segments.removeLast();
+        List<String> segments = new ArrayList<>(List.of(uri().path().split("/"))); segments.remove(segments.size() - 1);
         for (String part : relative.split("/", -1)) {
             if (part.equals(".")) continue;
-            if (part.equals("..")) { if (segments.isEmpty()) throw new IllegalArgumentException("UNSAFE_PATH: model dependency escapes root"); segments.removeLast(); }
+            if (part.equals("..")) { if (segments.isEmpty()) throw new IllegalArgumentException("UNSAFE_PATH: model dependency escapes root"); segments.remove(segments.size() - 1); }
             else { ResourcePaths.path(part, false); segments.add(part); }
         }
         var target = ResourceUri.file(uri().sourceId(), uri().rootId(), String.join("/", segments));

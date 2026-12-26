@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.VertexBuffer;
@@ -458,7 +460,7 @@ final class GlobalModelBatcher implements AutoCloseable {
             boolean rebuilt = !matchesLayout(items);
             if (rebuilt) rebuildLayout(items);
             if (shared != null) {
-                vertexCount = items.getFirst().instance().getData(entryPass).getVertexCount();
+                vertexCount = Compat.first(items).instance().getData(entryPass).getVertexCount();
             } else if (rebuilt) {
                 rebuildVertices(items, key.mode());
             } else {

@@ -50,7 +50,7 @@ public final class MeshData implements AutoCloseable {
         Vector3f[] centers = new Vector3f[quads];
         ByteBuffer buffer = vertexBuffer();
         int stride = drawState.format().getVertexSize();
-        int positionOffset = drawState.format().getOffset(DefaultVertexFormat.ELEMENT_POSITION);
+        int positionOffset = cn.kycraft.lattice.compat.VertexFormats.offset(drawState.format(), DefaultVertexFormat.ELEMENT_POSITION);
         if (buffer != null && positionOffset >= 0) {
             for (int quad = 0; quad < quads; quad++) {
                 float x = 0, y = 0, z = 0;

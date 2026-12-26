@@ -240,7 +240,7 @@ public final class SceneModels implements AutoCloseable {
                 if (frame == null || !overlapsHorizontally(frame, camera, radius)) continue;
                 context.poseStack().pushPose();
                 try {
-                    context.poseStack().mulPose(frame.pose.relativeTo(camera));
+                    cn.kycraft.lattice.compat.CompatPose.mulPose(context.poseStack(), frame.pose.relativeTo(camera));
                     frame.snapshot.render(new MinecraftModelSource.Context(
                             context.poseStack(),
                             context.buffers(),
@@ -343,7 +343,7 @@ public final class SceneModels implements AutoCloseable {
                 if (mainView && renderDistance > 0 && camera.distanceToSqr(pose.origin()) > renderDistance * renderDistance) continue;
                 context.poseStack().pushPose();
                 try {
-                    context.poseStack().mulPose(pose.relativeTo(camera));
+                    cn.kycraft.lattice.compat.CompatPose.mulPose(context.poseStack(), pose.relativeTo(camera));
                     snapshot.render(new MinecraftModelSource.Context(context.poseStack(), buffers, context.projectionMatrix(),
                             partial, lightAt(pose.origin(), mainView && renderDistance > 0), context.modelViewMatrix()));
                 } finally { context.poseStack().popPose(); }

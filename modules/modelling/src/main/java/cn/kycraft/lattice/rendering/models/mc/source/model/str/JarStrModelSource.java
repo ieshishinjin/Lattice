@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.model.str;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -23,7 +25,7 @@ public class JarStrModelSource extends StringModelSource<ResourceLocation> {
         );
         List<Resource> resources = manager.getResourceStack(location);
         if (resources.isEmpty()) return Optional.empty();
-        Resource resource = resources.getFirst();
+        Resource resource = Compat.first(resources);
         try (BufferedReader reader = resource.openAsReader()) {
             StringBuilder builder = new StringBuilder();
             String line;

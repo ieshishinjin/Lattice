@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.registration.data_driven.reload;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.registration.data_driven.pipeline.LocatedContentPath;
 import cn.kycraft.lattice.registration.data_driven.pipeline.LocatedIndexPath;
 import cn.kycraft.lattice.registration.data_driven.source.LogicalPath;
@@ -193,7 +195,7 @@ public final class ManagedReloadAllowlist {
 
     private static ResourceLocation resourceLocation(LogicalPath path) {
         List<String> segments = path.segments();
-        if (segments.size() < 4 || !segments.getFirst().equals("data")) {
+        if (segments.size() < 4 || !Compat.first(segments).equals("data")) {
             throw new IllegalArgumentException("Managed reload path is not under data/: " + path);
         }
         String namespace = segments.get(1);

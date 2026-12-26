@@ -158,7 +158,7 @@ public abstract class LayeredModelSource implements MinecraftModelSource {
     private static void transformed(Context context, Matrix4f transform, double offset, LayerLayout.Axis axis, Renderer draw) {
         context.pose().pushPose();
         try {
-            context.pose().mulPose(transform);
+            cn.kycraft.lattice.compat.CompatPose.mulPose(context.pose(), transform);
             context.pose().translate(axis == LayerLayout.Axis.X ? offset : 0,
                     axis == LayerLayout.Axis.Y ? offset : 0, axis == LayerLayout.Axis.Z ? offset : 0);
             draw.render(context);

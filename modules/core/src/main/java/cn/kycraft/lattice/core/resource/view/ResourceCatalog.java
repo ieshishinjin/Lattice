@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.resource.view;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.core.resource.identity.ResourcePaths;
 import cn.kycraft.lattice.core.resource.identity.ResourceUri;
 import cn.kycraft.lattice.core.resource.source.ResourceSnapshot;
@@ -91,7 +93,7 @@ public final class ResourceCatalog {
     public Optional<LocatedResourceFile> find(ResourceKey key, Predicate<ResourceDescriptor> visible) {
         var stack = stack(key.logicalPath(), visible);
         if (stack.isEmpty()) return Optional.empty();
-        var winner = stack.getLast(); key.check(winner.descriptor()); return Optional.of(winner);
+        var winner = Compat.last(stack); key.check(winner.descriptor()); return Optional.of(winner);
     }
     /**
      * @param path exact logical path
@@ -121,7 +123,7 @@ public final class ResourceCatalog {
         List<ResourceDescriptor> results = new ArrayList<>();
         for (var entry : layers.entrySet()) {
             List<LocatedResourceFile> allowed = entry.getValue().stream().filter(f -> visible.test(f.descriptor())).toList();
-            if (!query.allProviders() && !allowed.isEmpty()) allowed = List.of(allowed.getLast());
+            if (!query.allProviders() && !allowed.isEmpty()) allowed = List.of(Compat.last(allowed));
             for (LocatedResourceFile file : allowed) {
                 ResourceDescriptor d = file.descriptor();
                 if (ResourcePaths.contains(query.prefix(), d.logicalPath())

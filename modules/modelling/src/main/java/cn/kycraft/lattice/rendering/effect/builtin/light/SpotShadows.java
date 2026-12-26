@@ -152,7 +152,7 @@ final class SpotShadows {
         for (WorldLights.ShadowProvider provider : WorldLights.SHADOW_PROVIDERS) {
             provider.collect(world.level(), this::intersects, partial, (pose, snapshot) -> {
                 PoseStack stack = new PoseStack();
-                stack.mulPose(pose.relativeTo(eye));
+                cn.kycraft.lattice.compat.CompatPose.mulPose(stack, pose.relativeTo(eye));
                 snapshot.render(new MinecraftModelSource.Context(stack, geometry, world.projectionMatrix(),
                         partial, LightTexture.FULL_BRIGHT, world.modelViewMatrix()));
             });

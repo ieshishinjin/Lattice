@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.registration.data_driven.shape;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -382,7 +384,7 @@ public final class ShapeDomainCompiler {
                     visitLocal(unit, value, target, states, path, cycles);
                 }
             }
-            path.removeLast();
+            path.remove(path.size() - 1);
             states.put(node, Visit.DONE);
         }
 
@@ -453,7 +455,7 @@ public final class ShapeDomainCompiler {
             for (Edge edge : edges.getOrDefault(unit, List.of())) {
                 visitDefinition(edge.target(), edges, states, path);
             }
-            path.removeLast();
+            path.remove(path.size() - 1);
             states.put(unit, Visit.DONE);
         }
 
@@ -511,7 +513,7 @@ public final class ShapeDomainCompiler {
                     cache,
                     stack
             );
-            stack.removeLast();
+            stack.remove(stack.size() - 1);
             if (result != null) cache.put(name, result);
             return result == null ? Shape.empty() : result;
         }
@@ -622,7 +624,7 @@ public final class ShapeDomainCompiler {
                 return switch (op) {
                     case "union" -> Shape.union(operands, budget);
                     case "intersection" -> Shape.intersection(operands, budget);
-                    case "difference" -> operands.getFirst().difference(
+                    case "difference" -> Compat.first(operands).difference(
                             budget,
                             operands.subList(1, operands.size()).toArray(Shape[]::new)
                     );
