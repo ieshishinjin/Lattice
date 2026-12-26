@@ -193,6 +193,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     var replaceProperties = [
             forge_version        : forgeVersion,
             forge_version_range  : providers.gradleProperty('forge_version_range').getOrElse('[47.1.3,)'),
