@@ -219,7 +219,7 @@ public final class CameraChunkClient {
                 engine.updateSectionStatus(SectionPos.of(chunk.getPos(), y), chunk.getSections()[i].hasOnlyAir());
                 level.setSectionDirtyWithNeighbors(packet.getX(), y, packet.getZ());
             }
-            if (net.neoforged.fml.ModList.get().isLoaded("sodium"))
+            if (net.minecraftforge.fml.ModList.get().isLoaded("sodium"))
                 CameraSodiumChunks.lightReady(level, packet.getX(), packet.getZ());
         }
         private void applyLayer(int x, int z, LightLayer layer, BitSet mask, BitSet empty, List<byte[]> updates) {
@@ -233,7 +233,7 @@ public final class CameraChunkClient {
         private void drop(long key) {
             ChunkPos pos = new ChunkPos(key); level.getChunkSource().drop(pos); loaded.remove(key);
             if (trees != null) trees.remove(key);
-            if (net.neoforged.fml.ModList.get().isLoaded("sodium")) CameraSodiumChunks.unloaded(level, pos.x, pos.z);
+            if (net.minecraftforge.fml.ModList.get().isLoaded("sodium")) CameraSodiumChunks.unloaded(level, pos.x, pos.z);
             var engine = level.getLightEngine(); engine.setLightEnabled(pos, false);
             for (int y = engine.getMinLightSection(); y < engine.getMaxLightSection(); y++) {
                 engine.queueSectionData(LightLayer.BLOCK, SectionPos.of(pos, y), null);

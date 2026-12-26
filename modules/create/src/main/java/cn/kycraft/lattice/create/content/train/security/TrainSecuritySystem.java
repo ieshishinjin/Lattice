@@ -500,7 +500,7 @@ public final class TrainSecuritySystem extends TrainDeviceSystem
      * @return the tick to stamp on a device event
      */
     public long currentTick(TrainDeviceLocation location) {
-        var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        var server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
         return server != null && server.overworld() != null
                 ? server.overworld().getGameTime()
                 : Math.max(0, context(location).tick);

@@ -256,7 +256,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
         }
     }
 
-    static final class ClientExtensions implements net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions {
+    static final class ClientExtensions implements net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions {
         private final FluidTypeReg<?> reg;
 
         ClientExtensions(FluidTypeReg<?> reg) {
