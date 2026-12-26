@@ -50,6 +50,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.ModLoader;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.client.RenderTypeGroup;
+import net.minecraftforge.client.event.ModelEvent;
+import cn.kycraft.lattice.rendering.models.mc.backend.BedrockAnimatedModelLoader;
 import net.minecraftforge.client.event.*;
 import org.lwjgl.opengl.GL;
 import org.slf4j.Logger;
@@ -213,6 +215,12 @@ public class Constants {
         modelManager.registerJavaEntityModels(basic);
 
         event.registerReloadListener(modelManager);
+    }
+
+    /** Registers the legacy Bedrock geometry loader used by KuaYue overhead-line models. */
+    @SubscribeEvent
+    public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register("bedrock_animated", BedrockAnimatedModelLoader.INSTANCE);
     }
 
     /**
