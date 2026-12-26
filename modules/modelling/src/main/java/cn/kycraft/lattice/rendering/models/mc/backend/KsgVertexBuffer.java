@@ -1,5 +1,9 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.MeshData;
+import cn.kycraft.lattice.compat.blaze3d.MeshUploads;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -844,7 +848,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             }
             staticGpuBuffer.bind();
             try {
-                com.mojang.blaze3d.vertex.MeshUploads.upload(staticGpuBuffer, meshData);
+                cn.kycraft.lattice.compat.blaze3d.MeshUploads.upload(staticGpuBuffer, meshData);
             } finally {
                 VertexBuffer.unbind();
             }
@@ -1301,7 +1305,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             }
             irisGpuBuffer.bind();
             try {
-                com.mojang.blaze3d.vertex.MeshUploads.upload(irisGpuBuffer, meshData);
+                cn.kycraft.lattice.compat.blaze3d.MeshUploads.upload(irisGpuBuffer, meshData);
             } finally {
                 VertexBuffer.unbind();
             }

@@ -4,7 +4,7 @@ import cn.kycraft.lattice.core.vfs.VfsInvalidPathException;
 import cn.kycraft.lattice.core.vfs.VfsPath;
 import cn.kycraft.lattice.core.vfs.VirtualFileSystem;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackLocationInfo;
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;

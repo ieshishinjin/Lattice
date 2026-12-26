@@ -33,11 +33,14 @@ import net.minecraftforge.fml.ModContainer;
 public class Lattice {
 
     /** Process-wide Micronaut context created for Lattice's own beans. */
-    public static final ApplicationContext context = ModApplicationContext.create(Lattice.class);
+    public static final ApplicationContext context = ModApplicationContext.create(Lattice.class, "cn.kycraft.lattice");
     /** Lattice's mod id, also used as the default namespace for library registrations. */
     public static final String MODID = "lattice";
 
-    public Lattice(IEventBus modEventBus, ModContainer modContainer) {
+    public Lattice() {
+        var loading = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get();
+        IEventBus modEventBus = loading.getModEventBus();
+        ModContainer modContainer = loading.getContainer();
         ModApplicationContext.init(context, modEventBus, modContainer);
         ModLoader.get().postEvent(new LatticeStartupEvent());
         NightlyUpdates.start(modContainer.getModInfo().getVersion().toString());

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import cn.kycraft.lattice.rendering.effect.pipeline.CompiledRenderPipeline;
 import cn.kycraft.lattice.rendering.effect.pipeline.RenderPipelineDescriptor;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;

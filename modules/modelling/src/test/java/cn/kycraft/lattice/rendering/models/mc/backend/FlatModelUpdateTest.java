@@ -3,7 +3,7 @@ package cn.kycraft.lattice.rendering.models.mc.backend;
 import cn.kycraft.lattice.rendering.models.mc.backend.data_type.MCRenderableContext;
 import cn.kycraft.lattice.rendering.models.mc.backend.transform.BoneTransformTBO;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.DeltaTracker;
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import java.util.concurrent.ForkJoinPool;
 import cn.kycraft.lattice.rendering.models.mc.backend.transform.CpuVertexSkinning;
 import com.mojang.blaze3d.vertex.VertexFormatElement;

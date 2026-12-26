@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.api.item;
 
+
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import cn.kycraft.lattice.rendering.models.mc.api.McModelHandle;
@@ -98,7 +100,7 @@ public final class ItemModelRenderer extends BlockEntityWithoutLevelRenderer {
                 buffer instanceof MultiBufferSource.BufferSource source ? source : null,
                 null, null,
                 RenderSystem.getModelViewMatrix(), RenderSystem.getProjectionMatrix(),
-                0, net.minecraft.client.DeltaTracker.of(Minecraft.getInstance().getDeltaFrameTime()), Minecraft.getInstance().level)
+                0, cn.kycraft.lattice.compat.client.DeltaTracker.of(Minecraft.getInstance().getDeltaFrameTime()), Minecraft.getInstance().level)
                 .withItemLighting(light, overlay);
         pose.pushPose();
         try {

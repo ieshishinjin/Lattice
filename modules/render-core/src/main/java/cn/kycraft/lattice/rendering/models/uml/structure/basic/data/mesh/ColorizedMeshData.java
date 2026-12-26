@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.basic.data.mesh;
 
+
 import org.joml.Vector4f;
 
 public interface ColorizedMeshData extends MeshData {

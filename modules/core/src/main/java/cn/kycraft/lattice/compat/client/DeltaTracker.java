@@ -1,4 +1,4 @@
-package net.minecraft.client;
+package cn.kycraft.lattice.compat.client;
 
 /**
  * Forge 1.20.1 backport of Minecraft 1.21's {@code DeltaTracker}.

@@ -12,7 +12,7 @@ import cn.kycraft.lattice.rendering.output.camera.CameraRenderSettings;
 import cn.kycraft.lattice.rendering.output.camera.CameraCadence;
 import cn.kycraft.lattice.rendering.output.gl.FramebufferScope;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;

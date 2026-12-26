@@ -256,15 +256,15 @@ public class CarriageMixin implements CarriageAccess {
     }
 
     @Inject(method = "write", at = @At("RETURN"))
-    private void lattice$write(DimensionPalette dimensions, HolderLookup.Provider registries,
+    private void lattice$write(DimensionPalette dimensions,
                                              CallbackInfoReturnable<CompoundTag> cir) {
-        MinecraftForge.EVENT_BUS.post(new CarriageSaveEvent((Carriage) (Object) this, dimensions, registries, cir.getReturnValue()));
+        MinecraftForge.EVENT_BUS.post(new CarriageSaveEvent((Carriage) (Object) this, dimensions, null, cir.getReturnValue()));
     }
 
     @Inject(method = "read", at = @At("RETURN"))
-    private static void lattice$read(CompoundTag tag, HolderLookup.Provider registries,
+    private static void lattice$read(CompoundTag tag,
                                                    TrackGraph graph, DimensionPalette dimensions,
                                                    CallbackInfoReturnable<Carriage> cir) {
-        MinecraftForge.EVENT_BUS.post(new CarriageLoadEvent(cir.getReturnValue(), registries, tag, dimensions, graph));
+        MinecraftForge.EVENT_BUS.post(new CarriageLoadEvent(cir.getReturnValue(), null, tag, dimensions, graph));
     }
 }

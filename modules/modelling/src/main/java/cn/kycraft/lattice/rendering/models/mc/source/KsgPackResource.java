@@ -9,7 +9,7 @@ import cn.kycraft.lattice.core.vfs.VfsWriteTransaction;
 import cn.kycraft.lattice.core.vfs.VirtualFileSystem;
 import cn.kycraft.lattice.core.vfs.backend.InMemoryVfs;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackLocationInfo;
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;

@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.create.client.weather;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;

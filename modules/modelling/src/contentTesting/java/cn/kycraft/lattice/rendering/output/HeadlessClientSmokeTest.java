@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.rendering.output;
 
 import com.mojang.logging.LogUtils;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import cn.kycraft.lattice.mixins.client.AccessorByteBufferBuilder;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.rendering.output.camera.CameraHandle;

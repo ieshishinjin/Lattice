@@ -1,4 +1,4 @@
-package com.mojang.blaze3d.vertex;
+package cn.kycraft.lattice.compat.blaze3d;
 
 import org.lwjgl.system.MemoryUtil;
 

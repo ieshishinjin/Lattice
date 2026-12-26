@@ -88,7 +88,6 @@ public abstract class CarriageDeviceMixin
     @Inject(method = "write", at = @At("RETURN"))
     private void lattice$writeCarriageId(
             DimensionPalette dimensions,
-            HolderLookup.Provider registries,
             CallbackInfoReturnable<CompoundTag> cir) {
         CompoundTag tag = cir.getReturnValue();
         UUID id = this.lattice$carriageId;
@@ -103,7 +102,6 @@ public abstract class CarriageDeviceMixin
     @Inject(method = "read", at = @At("RETURN"))
     private static void lattice$readCarriageId(
             CompoundTag tag,
-            HolderLookup.Provider registries,
             TrackGraph graph,
             DimensionPalette dimensions,
             CallbackInfoReturnable<Carriage> cir) {

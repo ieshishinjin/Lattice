@@ -1,5 +1,5 @@
 package cn.kycraft.lattice.mixins.modelling;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import org.spongepowered.asm.mixin.Mixin;

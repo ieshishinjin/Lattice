@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -335,7 +337,7 @@ public class MCBackend extends Backend<MCBridge, BackendInstance, MCBackendConte
         beginFrameSamples();
         irisShadowsPreparedFrame = true;
         MCBackendContext context = new MCBackendContext(DiscardedVertices.INSTANCE, pose, minecraft.renderBuffers(),
-                null, camera, frustum, modelView, projection, 0, net.minecraft.client.DeltaTracker.of(minecraft.getDeltaFrameTime()), minecraft.level);
+                null, camera, frustum, modelView, projection, 0, cn.kycraft.lattice.compat.client.DeltaTracker.of(minecraft.getDeltaFrameTime()), minecraft.level);
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         try {

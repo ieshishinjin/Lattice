@@ -4,7 +4,7 @@ import cn.kycraft.lattice.registration.data_driven.diagnostics.Diagnostics;
 import cn.kycraft.lattice.registration.data_driven.reload.ReloadOrchestrator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackLocationInfo;
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;

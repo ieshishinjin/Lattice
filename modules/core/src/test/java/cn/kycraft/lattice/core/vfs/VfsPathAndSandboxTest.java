@@ -5,7 +5,7 @@ import cn.kycraft.lattice.core.resource.pack.ScopedVanillaPathResourcePack;
 import cn.kycraft.lattice.core.vfs.backend.DirectoryVfs;
 import cn.kycraft.lattice.core.vfs.backend.ZipVfs;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.packs.PackLocationInfo;
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.PackSource;
 import org.junit.jupiter.api.Test;

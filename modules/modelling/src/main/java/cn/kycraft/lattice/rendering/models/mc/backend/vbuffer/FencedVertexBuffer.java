@@ -1,5 +1,9 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.vbuffer;
 
+
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.MeshData;
+import cn.kycraft.lattice.compat.blaze3d.MeshUploads;
 import com.mojang.blaze3d.vertex.*;
 import cn.kycraft.lattice.mixins.client.AccessorVertexBuffer;
 import cn.kycraft.lattice.rendering.models.mc.backend.FlatModelData;
@@ -76,7 +80,7 @@ public final class FencedVertexBuffer implements AutoCloseable {
                         BufferUploader.reset();
                         buffer.bind();
                         try {
-                            com.mojang.blaze3d.vertex.MeshUploads.upload(buffer, mesh);
+                            cn.kycraft.lattice.compat.blaze3d.MeshUploads.upload(buffer, mesh);
                             int binding = format.getElements().indexOf(RenderState.BONE_BINDING_TYPE);
                             if (binding >= 0) SkinningAttributes.bindingType(binding, format.getVertexSize(),
                                     FlatModelData.genVertexFormat(format).get(RenderState.BONE_BINDING_TYPE));

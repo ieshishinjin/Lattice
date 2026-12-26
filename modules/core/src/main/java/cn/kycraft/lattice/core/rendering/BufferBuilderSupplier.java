@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.core.rendering;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import org.jetbrains.annotations.Nullable;
 

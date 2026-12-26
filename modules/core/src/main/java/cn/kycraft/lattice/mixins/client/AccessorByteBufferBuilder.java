@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.mixins.client;
 
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ByteBufferBuilder.class)

@@ -9,7 +9,7 @@ import cn.kycraft.lattice.shader.ShaderProgram;
 import cn.kycraft.lattice.shader.backend.MinecraftGlsl150Backend;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackLocationInfo;
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.Resource;

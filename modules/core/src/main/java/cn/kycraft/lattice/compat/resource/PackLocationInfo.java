@@ -1,4 +1,4 @@
-package net.minecraft.server.packs;
+package cn.kycraft.lattice.compat.resource;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.repository.PackSource;

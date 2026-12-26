@@ -212,7 +212,7 @@ public abstract class StationBlockEntityMixin {
             method = "assemble",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/createmod/catnip/platform/services/NetworkHelper;sendToAllClients(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V",
+                    target = "Lnet/minecraftforge/network/simple/SimpleChannel;send(Lnet/minecraftforge/network/PacketDistributor$PacketTarget;Ljava/lang/Object;)V",
                     shift = At.Shift.AFTER
             )
     )

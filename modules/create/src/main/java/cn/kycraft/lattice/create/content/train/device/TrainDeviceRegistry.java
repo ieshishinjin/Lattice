@@ -54,9 +54,17 @@ public class TrainDeviceRegistry {
         Objects.requireNonNull(location, "location");
         Objects.requireNonNull(type, "type");
         if (REGISTRY.containsKey(location)) {
+            if (REGISTRY.get(location) == type) {
+                if (contextDevice) CONTEXT.add(type);
+                return;
+            }
             throw new IllegalArgumentException("Duplicate registration for " + location);
         }
         if (REVERSE_REGISTRY.containsKey(type)) {
+            if (location.equals(REVERSE_REGISTRY.get(type))) {
+                if (contextDevice) CONTEXT.add(type);
+                return;
+            }
             throw new IllegalArgumentException("Duplicate registration for " + type);
         }
         // 绑定稳定 id：类型对象自带 id 时，后续 write 不再依赖对象身份反查。

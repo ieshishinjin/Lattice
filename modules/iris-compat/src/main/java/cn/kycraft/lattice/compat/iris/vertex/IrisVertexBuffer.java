@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.compat.iris.vertex;
 
+
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import com.mojang.blaze3d.systems.RenderSystem;

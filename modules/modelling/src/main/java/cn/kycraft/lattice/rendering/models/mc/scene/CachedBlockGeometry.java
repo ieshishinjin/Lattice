@@ -1,9 +1,12 @@
 package cn.kycraft.lattice.rendering.models.mc.scene;
 
+
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.MeshData;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshUploads;
+import cn.kycraft.lattice.compat.blaze3d.MeshUploads;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -140,11 +143,11 @@ public final class CachedBlockGeometry implements AutoCloseable {
             }
         }
         private void uploadUnsorted() {
-            try (var storage = new com.mojang.blaze3d.vertex.ByteBufferBuilder(translucent.remaining())) {
+            try (var storage = new cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder(translucent.remaining())) {
                 long address = storage.reserve(translucent.remaining());
                 org.lwjgl.system.MemoryUtil.memByteBuffer(address, translucent.remaining()).put(translucent.duplicate());
-                var mesh = new com.mojang.blaze3d.vertex.MeshData(java.util.Objects.requireNonNull(storage.build()),
-                        new com.mojang.blaze3d.vertex.MeshData.DrawState(drawState.format(), drawState.vertexCount(),
+                var mesh = new cn.kycraft.lattice.compat.blaze3d.MeshData(java.util.Objects.requireNonNull(storage.build()),
+                        new cn.kycraft.lattice.compat.blaze3d.MeshData.DrawState(drawState.format(), drawState.vertexCount(),
                                 drawState.indexCount(), drawState.mode(), drawState.indexType()));
                 VertexBuffer buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
                 try {

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.resource.pack;
 
+
+import cn.kycraft.lattice.compat.resource.PackLocationInfo;
 import cn.kycraft.lattice.core.resource.lifecycle.*;
 import cn.kycraft.lattice.core.resource.routing.ResourceRouting;
 import cn.kycraft.lattice.core.resource.source.ResourceSnapshot;

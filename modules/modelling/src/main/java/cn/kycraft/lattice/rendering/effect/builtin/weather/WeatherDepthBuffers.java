@@ -3,7 +3,7 @@ package cn.kycraft.lattice.rendering.effect.builtin.weather;
 import com.mojang.blaze3d.platform.GlStateManager;
 import cn.kycraft.lattice.rendering.models.mc.scene.DiscardedVertices;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import cn.kycraft.lattice.compat.blaze3d.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

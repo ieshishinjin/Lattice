@@ -183,7 +183,6 @@ public abstract class TrainMixin implements TrainDeviceProvider {
     @Inject(method = "read", at = @At("RETURN"))
     private static void onRead(
             CompoundTag tag,
-            HolderLookup.Provider registries,
             Map<UUID, TrackGraph> trackNetworks,
             DimensionPalette dimensions,
             CallbackInfoReturnable<Train> cir) {
@@ -193,7 +192,6 @@ public abstract class TrainMixin implements TrainDeviceProvider {
     @Inject(method = "write", at = @At("RETURN"))
     private void onWrite(
             DimensionPalette dimensions,
-            HolderLookup.Provider registries,
             CallbackInfoReturnable<CompoundTag> cir) {
         CompoundTag tag = cir.getReturnValue();
         this.lattice$manager.write(tag);

@@ -1,5 +1,6 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "cn.kycraft.lattice.mixins",
   "plugin": "cn.kycraft.lattice.mixins.LatticeMixinPlugin",
   "compatibilityLevel": "JAVA_17",

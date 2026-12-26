@@ -1,5 +1,8 @@
-package com.mojang.blaze3d.vertex;
+package cn.kycraft.lattice.compat.blaze3d;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexSorting;
 import org.joml.Vector3f;
 
 import java.nio.ByteBuffer;
