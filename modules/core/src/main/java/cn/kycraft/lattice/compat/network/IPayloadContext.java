@@ -54,4 +54,10 @@ public final class IPayloadContext {
             }
         }
     }
+
+    /**
+     * Marks the current configuration task as finished. Forge 1.20.1 has no configuration phase,
+     * so this is a no-op kept for API parity with the 1.21.1 build.
+     */
+    public void finishCurrentTask(Object type) {}
 }

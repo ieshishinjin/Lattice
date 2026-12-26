@@ -128,6 +128,16 @@ public final class ItemReg<T extends Item> extends MinecraftDeferRegistryReg<Ite
         return isFood;
     }
 
+    @RegGenerator.ModifyFunction(type = "FoodPropertyModifiers")
+    public FoodProperties.Builder foodSaturationModifier(FoodProperties.Builder original, float value) {
+        return original.saturationMod(value);
+    }
+
+    @RegGenerator.ModifyFunction(type = "FoodPropertyModifiers")
+    public FoodProperties.Builder foodAlwaysEdible(FoodProperties.Builder original, boolean value) {
+        return value ? original.alwaysEat() : original;
+    }
+
     @RegGenerator.ModifyFunction(
             type = "ItemPropertyModifiers",
             parameterTypes = {
