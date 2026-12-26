@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.proxies;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationLibrary;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.output.PoseOutput;
@@ -68,7 +70,7 @@ public final class ModelClipPoseEvaluator implements TargetOutputEvaluator<PoseO
         if (clip == null) {
             return null;
         }
-        float sourceTime = (float) Math.clamp(
+        float sourceTime = (float) Compat.clamp(
                 selected.currentSourceLocalTime(), 0.0, clip.duration());
         return new PoseOutput(clip.sample(sourceTime));
     }

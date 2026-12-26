@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.client.rendering;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
@@ -151,7 +153,7 @@ public final class ContraptionLodClient implements AutoCloseable {
         }
 
         void draw(WorldRenderPipelineContext context, PreviewRenderBuffers buffers, Vec3 camera, float partial, long tick) {
-            float progress = Math.clamp((tick - receivedAt + partial) / ContraptionLod.UPDATE_TICKS, 0f, 1f);
+            float progress = Compat.clamp((tick - receivedAt + partial) / ContraptionLod.UPDATE_TICKS, 0f, 1f);
             Vec3 origin = previous.origin().lerp(current.origin(), progress);
             if (origin.distanceToSqr(camera) > ContraptionLod.RANGE * ContraptionLod.RANGE) return;
             Quaternionf rotation = previous.rotation().slerp(current.rotation(), progress);

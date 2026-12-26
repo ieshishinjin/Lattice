@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL30;
@@ -101,7 +103,7 @@ final class PeelLayerLoop implements AutoCloseable {
                 return;
             }
         }
-        if (batch.issued == Math.ceilDiv(batch.limit, batch.size)) observedOverflowLimit = batch.limit;
+        if (batch.issued == Compat.ceilDiv(batch.limit, batch.size)) observedOverflowLimit = batch.limit;
     }
 
     private final class Batch {

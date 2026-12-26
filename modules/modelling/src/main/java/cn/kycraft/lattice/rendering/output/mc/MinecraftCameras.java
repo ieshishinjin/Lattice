@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output.mc;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import cn.kycraft.lattice.Lattice;
@@ -402,7 +404,7 @@ public final class MinecraftCameras {
         var position = camera.getPosition();
         float fov = playerVerticalFov();
         return new WorldCameraView(position.x, position.y, position.z, camera.getYRot(), camera.getXRot(), camera.getRoll(),
-                Math.clamp(fov, Math.nextUp(0f), Math.nextDown(180f)),
+                Compat.clamp(fov, Math.nextUp(0f), Math.nextDown(180f)),
                 Math.max(1, mc.getWindow().getWidth()), Math.max(1, mc.getWindow().getHeight()));
     }
 

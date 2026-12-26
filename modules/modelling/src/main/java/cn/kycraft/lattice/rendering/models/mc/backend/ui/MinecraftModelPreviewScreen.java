@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.backend.GuiModelPreview;
 import cn.kycraft.lattice.rendering.models.mc.scene.LayerLayout;
 import net.minecraft.client.gui.GuiGraphics;
@@ -83,7 +85,7 @@ public final class MinecraftModelPreviewScreen extends Screen {
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
         if (dragButton == button && button == 0) {
             dragDistance += Math.hypot(dx, dy);
-            yaw += (float) dx * .01f; pitch = Math.clamp(pitch + (float) dy * .01f, -1.5f, 1.5f);
+            yaw += (float) dx * .01f; pitch = Compat.clamp(pitch + (float) dy * .01f, -1.5f, 1.5f);
             updateView(); return true;
         }
         if (dragButton == button && button == 2) {
@@ -103,7 +105,7 @@ public final class MinecraftModelPreviewScreen extends Screen {
     }
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
         if (!inPreview(x, y)) return super.mouseScrolled(x, y, horizontal, vertical);
-        zoom = Math.clamp(zoom * (float) Math.exp(vertical * .1), .1f, 10);
+        zoom = Compat.clamp(zoom * (float) Math.exp(vertical * .1), .1f, 10);
         updateView(); return true;
     }
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {

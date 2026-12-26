@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.effect.debug;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.effect.shader.RenderShaderHandle;
 import cn.kycraft.lattice.rendering.effect.shader.RenderShaderRegistry;
 import cn.kycraft.lattice.rendering.effect.shader.ShaderParameterBlock;
@@ -49,7 +51,7 @@ public final class ShaderParameterScreen extends Screen {
         Layout layout = layout();
         addNavigationWidgets(layout);
         rebuildParameterViews(layout);
-        scrollPixels = Math.clamp(scrollPixels, 0, maximumScroll(layout));
+        scrollPixels = Compat.clamp(scrollPixels, 0, maximumScroll(layout));
         addParameterWidgets(layout);
     }
 
@@ -265,7 +267,7 @@ public final class ShaderParameterScreen extends Screen {
         if (scrollY == 0) return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         Layout layout = layout();
         int previous = scrollPixels;
-        scrollPixels = Math.clamp(
+        scrollPixels = Compat.clamp(
                 scrollPixels + (scrollY > 0 ? -SCROLL_STEP : SCROLL_STEP),
                 0,
                 maximumScroll(layout)
@@ -403,7 +405,7 @@ public final class ShaderParameterScreen extends Screen {
             double maximum = parameter.range().maximum();
             if (minimum == maximum) return 0.0;
             double current = block.values(parameter.name())[component];
-            return Math.clamp((current - minimum) / (maximum - minimum), 0.0, 1.0);
+            return Compat.clamp((current - minimum) / (maximum - minimum), 0.0, 1.0);
         }
     }
 

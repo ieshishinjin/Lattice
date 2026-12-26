@@ -1,18 +1,30 @@
 package cn.kycraft.lattice.rendering.models.mc.scene;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.vertex.MeshUploads;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormatElement;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/** Source-local static native geometry. Texture animation and all view/entity transforms remain live. */
+/**
+ * Source-local static native geometry. Texture animation and all view/entity transforms remain live.
+ *
+ * <p>Forge 1.20.1 port: geometry is captured through a {@code BufferBuilder} and replayed either
+ * from a {@code VertexBuffer} or, for translucent layers, as raw vertex bytes submitted into the
+ * caller's shared sort. Quad sorting on upload and sorted index buffers from 1.21 are not available
+ * in 1.20.1, so translucent layers always take the replay path.</p>
+ */
 public final class CachedBlockGeometry implements AutoCloseable {
     /** Sink used to capture and replay cached native geometry. */
     public interface Sink extends MultiBufferSource {
@@ -51,12 +63,12 @@ public final class CachedBlockGeometry implements AutoCloseable {
             draw.render(new MinecraftModelSource.Context(new PoseStack(), type -> collectors.computeIfAbsent(type, Collector::new).vertices,
                     new Matrix4f(), 0, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT));
             for (var entry : collectors.entrySet()) {
-                var mesh = entry.getValue().vertices.build();
-                if (mesh != null) layers.add(new Layer(entry.getKey(), mesh));
+                var mesh = entry.getValue().vertices.end();
+                if (mesh != null && !mesh.isEmpty()) layers.add(new Layer(entry.getKey(), mesh));
+                else if (mesh != null) mesh.release();
             }
             return new CachedBlockGeometry(layers);
         } catch (RuntimeException | Error failure) { layers.forEach(Layer::close); throw failure; }
-        finally { collectors.values().forEach(collector -> collector.storage.close()); }
     }
     /**
      * Renders all cached layers through a geometry sink.
@@ -74,40 +86,34 @@ public final class CachedBlockGeometry implements AutoCloseable {
     }
     @Override public void close() { layers.forEach(Layer::close); }
     private static final class Collector {
-        final ByteBufferBuilder storage;
         final BufferBuilder vertices;
         Collector(RenderType type) {
-            storage = new ByteBufferBuilder(Math.min(65536,Math.max(256,type.bufferSize())));
-            vertices = new BufferBuilder(storage,type.mode(),type.format());
+            vertices = new BufferBuilder(Math.min(65536, Math.max(256, type.bufferSize())));
+            vertices.begin(type.mode(), type.format());
         }
     }
     /** One cached render layer and its optional translucent sorting data. */
     public static final class Layer implements AutoCloseable {
         private final RenderType type;
         private VertexBuffer gpu;
-        private final ByteBufferBuilder indices;
-        private final MeshData.SortState sorting;
         private Matrix4f sortedView;
-        private java.nio.ByteBuffer translucent;
-        private MeshData.DrawState drawState;
+        private ByteBuffer translucent;
+        private BufferBuilder.DrawState drawState;
         private boolean closed;
-        private Layer(RenderType type, MeshData mesh) {
+        private Layer(RenderType type, BufferBuilder.RenderedBuffer mesh) {
             this.type = type;
-            indices = type.sortOnUpload() && !type.format().equals(DefaultVertexFormat.BLOCK) ? new ByteBufferBuilder(256) : null;
             boolean transferred = false;
             try {
-                if (type.sortOnUpload() && type.format().equals(DefaultVertexFormat.BLOCK)) {
-                    drawState = mesh.drawState();
-                    var bytes = new byte[mesh.vertexBuffer().remaining()]; mesh.vertexBuffer().get(bytes);
-                    translucent = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.nativeOrder());
-                    sorting = null; transferred=true; mesh.close(); return;
-                }
-                sorting = indices == null ? null : mesh.sortQuads(indices,VertexSorting.DISTANCE_TO_ORIGIN);
-                gpu=new VertexBuffer(VertexBuffer.Usage.STATIC);
-                gpu.bind(); transferred=true; gpu.upload(mesh);
+                drawState = mesh.drawState();
+                var bytes = new byte[mesh.vertexBuffer().remaining()];
+                mesh.vertexBuffer().get(bytes);
+                translucent = ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.nativeOrder());
+                transferred = true;
+                mesh.release();
             } catch (RuntimeException | Error error) {
-                if (!transferred) mesh.close(); if (gpu!=null) gpu.close(); if (indices != null) indices.close(); throw error;
-            } finally { VertexBuffer.unbind(); }
+                if (!transferred) mesh.release();
+                throw error;
+            }
         }
         /**
          * Returns the render type captured for this layer.
@@ -119,28 +125,31 @@ public final class CachedBlockGeometry implements AutoCloseable {
             // Keep all transparent quads in the caller's shared sort, including other layers and
             // animated block entities. Only opaque geometry bypasses per-frame vertex submission.
             var target = context.buffers().getBuffer(type); var pose = context.pose().last();
-            var format = type.format(); int stride = format.getVertexSize();
+            var format = drawState.format(); int stride = format.getVertexSize();
             int position = format.getOffset(DefaultVertexFormat.ELEMENT_POSITION), color = format.getOffset(DefaultVertexFormat.ELEMENT_COLOR);
             int uv = format.getOffset(DefaultVertexFormat.ELEMENT_UV0), light = format.getOffset(DefaultVertexFormat.ELEMENT_UV2);
             int normal = format.getOffset(DefaultVertexFormat.ELEMENT_NORMAL);
             for (int i=0;i<drawState.vertexCount();i++) {
                 int base=i*stride;
-                target.addVertex(pose,translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8))
-                        .setColor(translucent.get(base+color)&255,translucent.get(base+color+1)&255,translucent.get(base+color+2)&255,translucent.get(base+color+3)&255)
-                        .setUv(translucent.getFloat(base+uv),translucent.getFloat(base+uv+4))
-                        .setUv2(translucent.getShort(base+light)&65535,translucent.getShort(base+light+2)&65535)
-                        .setNormal(pose,translucent.get(base+normal)/127f,translucent.get(base+normal+1)/127f,translucent.get(base+normal+2)/127f);
+                var vertex = target.vertex(pose, translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8));
+                if (color >= 0) vertex.color(translucent.get(base+color)&255,translucent.get(base+color+1)&255,translucent.get(base+color+2)&255,translucent.get(base+color+3)&255);
+                if (uv >= 0) vertex.uv(translucent.getFloat(base+uv),translucent.getFloat(base+uv+4));
+                if (light >= 0) vertex.uv2(translucent.getShort(base+light)&65535,translucent.getShort(base+light+2)&65535);
+                if (normal >= 0) vertex.normal(pose.normal(),translucent.get(base+normal)/127f,translucent.get(base+normal+1)/127f,translucent.get(base+normal+2)/127f);
+                vertex.endVertex();
             }
         }
-        // Only depth captures need an unsorted VBO for the normally CPU-sorted glass layer.
         private void uploadUnsorted() {
-            try (ByteBufferBuilder storage = new ByteBufferBuilder(translucent.remaining())) {
+            try (var storage = new com.mojang.blaze3d.vertex.ByteBufferBuilder(translucent.remaining())) {
                 long address = storage.reserve(translucent.remaining());
                 org.lwjgl.system.MemoryUtil.memByteBuffer(address, translucent.remaining()).put(translucent.duplicate());
+                var mesh = new com.mojang.blaze3d.vertex.MeshData(java.util.Objects.requireNonNull(storage.build()),
+                        new com.mojang.blaze3d.vertex.MeshData.DrawState(drawState.format(), drawState.vertexCount(),
+                                drawState.indexCount(), drawState.mode(), drawState.indexType()));
                 VertexBuffer buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
                 try {
                     buffer.bind();
-                    buffer.upload(new MeshData(java.util.Objects.requireNonNull(storage.build()), drawState));
+                    buffer.upload(MeshUploads.toRenderedBuffer(mesh));
                     gpu = buffer;
                 } finally {
                     VertexBuffer.unbind();
@@ -166,19 +175,13 @@ public final class CachedBlockGeometry implements AutoCloseable {
             if (gpu == null) uploadUnsorted();
             gpu.bind();
             try {
-                if (sorting != null && (sortedView == null || !sortedView.equals(modelView))) {
-                    var position = new Vector3f();
-                    gpu.uploadIndexBuffer(sorting.buildSortedIndexBuffer(indices,VertexSorting.byDistance(
-                            point -> modelView.transformPosition(point,position).lengthSquared())));
-                    sortedView = new Matrix4f(modelView);
-                }
                 gpu.drawWithShader(modelView,projection,java.util.Objects.requireNonNull(RenderSystem.getShader()));
             } finally { VertexBuffer.unbind(); }
         }
         @Override public void close() {
             if (closed) return; closed=true;
             translucent = null;
-            try { if (gpu!=null) gpu.close(); } finally { if (indices != null) indices.close(); }
+            if (gpu!=null) gpu.close();
         }
     }
 }

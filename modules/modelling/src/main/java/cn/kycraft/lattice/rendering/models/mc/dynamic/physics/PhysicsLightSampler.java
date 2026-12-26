@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.dynamic.physics;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -145,7 +147,7 @@ public final class PhysicsLightSampler {
      * blocks a source. This is a local surface probe, not a full Lumen scene. */
     private static DiffuseIrradiance surfaceIrradiance(ClientLevel level, Vec3 center, Vec3 extents, Quaternionf rotation) {
         Vector3f[] basis = axes(rotation), lobes = new Vector3f[6];
-        float daylight = Math.clamp(level.getSkyDarken(1f), 0, 1);
+        float daylight = Compat.clamp(level.getSkyDarken(1f), 0, 1);
         for (int face = 0; face < 6; face++) {
             var normal = new Vector3f(); normal.setComponent(face / 2, face % 2 == 0 ? 1 : -1);
             float support = Math.abs(normal.dot(basis[0])) * (float) extents.x
@@ -239,11 +241,11 @@ public final class PhysicsLightSampler {
     }
 
     public static int lightBlock(int packedLight) {
-        return Math.clamp((packedLight >>> 4) & 0xF, 0, MAX_LIGHT);
+        return Compat.clamp((packedLight >>> 4) & 0xF, 0, MAX_LIGHT);
     }
 
     public static int lightSky(int packedLight) {
-        return Math.clamp((packedLight >>> 20) & 0xF, 0, MAX_LIGHT);
+        return Compat.clamp((packedLight >>> 20) & 0xF, 0, MAX_LIGHT);
     }
 
     private static boolean intersectsSolid(ClientLevel level, Vec3 position, Vec3 halfExtents,

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.compat.iris.vertex;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import cn.kycraft.lattice.mixins.client.AccessorByteBufferBuilder;
@@ -76,7 +78,7 @@ public class IrisVertexBuffer implements IVertexBuffer {
             if (vertexCount < multiThreadedThreshold) {
                 byteBufferBuilder = fillGpuCache(null, 0, modelData.getVertexCount());
             } else {
-                int taskCount = Math.ceilDiv(vertexCount, multiThreadedThreshold);
+                int taskCount = Compat.ceilDiv(vertexCount, multiThreadedThreshold);
                 if (multiBufferBuilders == null || multiBufferBuilders.length != taskCount) {
                     if (multiBufferBuilders != null) {
                         for (ByteBufferBuilder bbb : multiBufferBuilders) {
@@ -278,7 +280,7 @@ public class IrisVertexBuffer implements IVertexBuffer {
         result.set(u / (end - first), v / (end - first));
     }
     static byte normalizedTangent(float value) {
-        return (byte) Math.round(Math.clamp(value, -1f, 1f) * 127f);
+        return (byte) Math.round(Compat.clamp(value, -1f, 1f) * 127f);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.mixins;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
@@ -105,7 +107,7 @@ public abstract class AxleTravelMixin implements AxleTravel {
         double end = result.getReturnValue() == null ? position : result.getReturnValue();
         double length = edge.getLength();
         if (length == 0) return;
-        end = Math.clamp(end, 0, length);
+        end = Compat.clamp(end, 0, length);
         CommittedAxleCrossing.emitCrossings(edge, start, end, lattice$owner, lattice$reference);
     }
 }

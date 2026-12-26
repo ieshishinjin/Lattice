@@ -217,9 +217,9 @@ public final class ContraptionSurfaceMistRenderer {
     private static void vertex(VertexConsumer vertices, Matrix4f matrix, FogFace face, Material color, float alpha,
                                double plane, double u, double v, int borderU, int borderV) {
         Vec3 point = face.point(plane, u, v);
-        vertices.addVertex(matrix, (float) point.x, (float) point.y, (float) point.z)
-                .setColor(color.red, color.green, color.blue, alpha)
-                .setUv((float) u, (float) v).setUv2(borderU, borderV);
+        vertices.vertex(matrix, (float) point.x, (float) point.y, (float) point.z)
+                .color(color.red, color.green, color.blue, alpha)
+                .uv((float) u, (float) v).uv2(borderU, borderV).endVertex();
     }
 
     private static final class PuffRenderer implements EffectRenderer<ContraptionMistPuff> {
@@ -270,9 +270,9 @@ public final class ContraptionSurfaceMistRenderer {
 
         private void puffVertex(Matrix4f matrix, float x, float y, float u, float v, int edgeX, int edgeY,
                                 float alpha, Material material) {
-            vertices.addVertex(matrix, x, y, 0)
-                    .setColor(material.red, material.green, material.blue, alpha)
-                    .setUv(u, v).setUv2(edgeUv(3, edgeX), edgeUv(3, edgeY));
+            vertices.vertex(matrix, x, y, 0)
+                    .color(material.red, material.green, material.blue, alpha)
+                    .uv(u, v).uv2(edgeUv(3, edgeX), edgeUv(3, edgeY)).endVertex();
         }
 
         @Override

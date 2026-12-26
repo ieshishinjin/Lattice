@@ -392,12 +392,15 @@ public class BlockModelSource extends LayeredModelSource {
 
     /** Vanilla fluid vertices use section-local coordinates and bypass PoseStack. */
     record FluidVertices(VertexConsumer target, PoseStack.Pose pose, int x, int y, int z) implements VertexConsumer {
-        @Override public VertexConsumer addVertex(float vx, float vy, float vz) { target.addVertex(pose, vx - x, vy - y, vz - z); return this; }
-        @Override public VertexConsumer setColor(int r, int g, int b, int a) { target.setColor(r, g, b, a); return this; }
-        @Override public VertexConsumer setUv(float u, float v) { target.setUv(u, v); return this; }
-        @Override public VertexConsumer setUv1(int u, int v) { target.setUv1(u, v); return this; }
-        @Override public VertexConsumer setUv2(int u, int v) { target.setUv2(u, v); return this; }
-        @Override public VertexConsumer setNormal(float nx, float ny, float nz) { target.setNormal(pose, nx, ny, nz); return this; }
+        @Override public VertexConsumer vertex(double vx, double vy, double vz) { target.vertex(pose.pose(), (float)(vx - x), (float)(vy - y), (float)(vz - z)); return this; }
+        @Override public VertexConsumer color(int r, int g, int b, int a) { target.color(r, g, b, a); return this; }
+        @Override public VertexConsumer uv(float u, float v) { target.uv(u, v); return this; }
+        @Override public VertexConsumer overlayCoords(int u, int v) { target.overlayCoords(u, v); return this; }
+        @Override public VertexConsumer uv2(int u, int v) { target.uv2(u, v); return this; }
+        @Override public VertexConsumer normal(float nx, float ny, float nz) { target.normal(pose.normal(), nx, ny, nz); return this; }
+        @Override public void endVertex() { target.endVertex(); }
+        @Override public void defaultColor(int r, int g, int b, int a) { target.defaultColor(r, g, b, a); }
+        @Override public void unsetDefaultColor() { target.unsetDefaultColor(); }
     }
 
     @Override public void close() {

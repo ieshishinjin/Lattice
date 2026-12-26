@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.effect.debug;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.effect.ClientEffectRuntime;
 import cn.kycraft.lattice.rendering.effect.WorldRenderPipelineRegistry;
 import cn.kycraft.lattice.rendering.effect.shader.RenderShaderRegistry;
@@ -106,7 +108,7 @@ public final class EffectDiagnosticsScreen extends Screen {
             case PIPELINES -> refreshPipelines();
         }
         wrappedSummary = wrapSummary(layout());
-        scroll = Math.clamp(scroll, 0, maximumScroll());
+        scroll = Compat.clamp(scroll, 0, maximumScroll());
         if (effectsButton != null) effectsButton.active = tab != Tab.EFFECTS;
         if (shadersButton != null) shadersButton.active = tab != Tab.SHADERS;
         if (pipelinesButton != null) pipelinesButton.active = tab != Tab.PIPELINES;
@@ -247,7 +249,7 @@ public final class EffectDiagnosticsScreen extends Screen {
         int previous = scroll;
         if (scrollY > 0) scroll--;
         if (scrollY < 0) scroll++;
-        scroll = Math.clamp(scroll, 0, maximumScroll());
+        scroll = Compat.clamp(scroll, 0, maximumScroll());
         return previous != scroll || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 

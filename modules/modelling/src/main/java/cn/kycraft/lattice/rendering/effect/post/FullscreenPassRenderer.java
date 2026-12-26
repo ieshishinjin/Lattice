@@ -98,14 +98,13 @@ public final class FullscreenPassRenderer {
                 }
             }
 
-            BufferBuilder builder = RenderSystem.renderThreadTesselator().begin(
-                    VertexFormat.Mode.QUADS, DefaultVertexFormat.BLIT_SCREEN
-            );
-            builder.addVertex(0.0f, 0.0f, 0.0f);
-            builder.addVertex(1.0f, 0.0f, 0.0f);
-            builder.addVertex(1.0f, 1.0f, 0.0f);
-            builder.addVertex(0.0f, 1.0f, 0.0f);
-            BufferUploader.draw(builder.buildOrThrow());
+            BufferBuilder builder = RenderSystem.renderThreadTesselator().getBuilder();
+            builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.BLIT_SCREEN);
+            builder.vertex(0.0f, 0.0f, 0.0f).endVertex();
+            builder.vertex(1.0f, 0.0f, 0.0f).endVertex();
+            builder.vertex(1.0f, 1.0f, 0.0f).endVertex();
+            builder.vertex(0.0f, 1.0f, 0.0f).endVertex();
+            BufferUploader.draw(builder.end());
         } finally {
             try {
                 for (TBOBuffer buffer : boundBuffers.sequencedKeySet().reversed()) buffer.unbind();

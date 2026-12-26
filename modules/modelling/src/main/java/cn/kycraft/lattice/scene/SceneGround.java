@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.scene;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.LatticeApplication;
 import cn.kycraft.lattice.registration.minecraft.block.BlockReg;
 import net.minecraft.core.BlockPos;
@@ -56,7 +58,7 @@ public final class SceneGround extends Block {
     public static int layers(float fractionalHeight) {
         if (!Float.isFinite(fractionalHeight) || fractionalHeight <= 0 || fractionalHeight > 1)
             throw new IllegalArgumentException("Fractional ground height must be finite and in (0, 1]");
-        return Math.clamp(Math.round(fractionalHeight * 16), 1, 16);
+        return Compat.clamp(Math.round(fractionalHeight * 16), 1, 16);
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

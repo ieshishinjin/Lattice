@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.client.weather;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.scene.ScenePose;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -53,7 +55,7 @@ public final class ContraptionWeatherRaycast {
         }
         double hitWorldY = pose.toWorld(localHit).y;
         if (hitWorldY >= minY - 1e-4 && hitWorldY <= maxY + 1e-4) {
-            return OptionalDouble.of(Math.clamp(hitWorldY, minY, maxY));
+            return OptionalDouble.of(Compat.clamp(hitWorldY, minY, maxY));
         }
         return OptionalDouble.empty();
     }
@@ -93,9 +95,9 @@ public final class ContraptionWeatherRaycast {
         double py = start.y + dy * tProbe;
         double pz = start.z + dz * tProbe;
 
-        int vx = Math.clamp(Mth.floor(px), minBX, maxBX);
-        int vy = Math.clamp(Mth.floor(py), minBY, maxBY);
-        int vz = Math.clamp(Mth.floor(pz), minBZ, maxBZ);
+        int vx = Compat.clamp(Mth.floor(px), minBX, maxBX);
+        int vy = Compat.clamp(Mth.floor(py), minBY, maxBY);
+        int vz = Compat.clamp(Mth.floor(pz), minBZ, maxBZ);
 
         int stepX = dx > EPSILON ? 1 : (dx < -EPSILON ? -1 : 0);
         int stepY = dy > EPSILON ? 1 : (dy < -EPSILON ? -1 : 0);

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.data_type.buffer;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.backend.cpu.non_vbo.MappedV3fBuffer;
 import org.joml.Vector3f;
 import org.lwjgl.system.MemoryUtil;
@@ -36,7 +38,7 @@ public class PackedNormalBuffer extends MappedV3fBuffer {
     }
 
     public static byte normalToByte(float value) {
-        return (byte) ((int) (Math.clamp(value, -1.0f, 1.0f) * 127.0f) & 0xFF);
+        return (byte) ((int) (Compat.clamp(value, -1.0f, 1.0f) * 127.0f) & 0xFF);
     }
 
     public static float byteToNormal(byte value) {

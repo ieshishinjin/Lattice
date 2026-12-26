@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.data_type;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -78,7 +80,7 @@ public class LatticeShaderInstance extends ShaderInstance {
     }
 
     public void setEmissiveStrength(float emissiveStrength) {
-        this.emissiveStrength = Math.clamp(emissiveStrength, 0f, 1f);
+        this.emissiveStrength = Compat.clamp(emissiveStrength, 0f, 1f);
     }
 
     public void disableEmissive() {
@@ -90,7 +92,7 @@ public class LatticeShaderInstance extends ShaderInstance {
     }
 
     public void setParallaxScale(float parallaxScale) {
-        this.parallaxScale = Math.clamp(parallaxScale, 0f, 1f);
+        this.parallaxScale = Compat.clamp(parallaxScale, 0f, 1f);
     }
 
     public void resetParallaxScale() {
@@ -102,7 +104,7 @@ public class LatticeShaderInstance extends ShaderInstance {
     }
 
     public void setParallaxSamplerTimes(int times) {
-        this.parallaxSamplerTimes = Math.clamp(times, 1, 64);
+        this.parallaxSamplerTimes = Compat.clamp(times, 1, 64);
     }
 
     public void resetParallaxSamplerTimes() {
@@ -114,7 +116,7 @@ public class LatticeShaderInstance extends ShaderInstance {
     }
 
     public void setAmbientLightEnhancement(float enhancement) {
-        this.ambientLightEnhancement = Math.clamp(enhancement, 0f, 10000f);
+        this.ambientLightEnhancement = Compat.clamp(enhancement, 0f, 10000f);
     }
 
     public void resetAmbientLightEnhancement() {
@@ -127,7 +129,7 @@ public class LatticeShaderInstance extends ShaderInstance {
 
     /** Blends between physically-shaped Lambert lighting and the readable toon ramp. */
     public void setStylizedShadingStrength(float strength) {
-        this.stylizedShadingStrength = Math.clamp(strength, 0f, 1f);
+        this.stylizedShadingStrength = Compat.clamp(strength, 0f, 1f);
     }
 
     public void resetStylizedShadingStrength() {
@@ -150,7 +152,7 @@ public class LatticeShaderInstance extends ShaderInstance {
 
     /** 0 = opaque, 1 = alpha mask, 2 = conventional translucent blend. */
     public void setAlphaMode(int alphaMode) {
-        this.alphaMode = Math.clamp(alphaMode, 0, 2);
+        this.alphaMode = Compat.clamp(alphaMode, 0, 2);
     }
 
     public int getAlphaMode() {
@@ -160,7 +162,7 @@ public class LatticeShaderInstance extends ShaderInstance {
     public void setOitMode(int oitMode) {
         // 3 is the depth-writing opaque coverage of a BLEND material.
         // 5 marks the visible translucent footprint for local depth peeling.
-        this.oitMode = Math.clamp(oitMode, 0, 5);
+        this.oitMode = Compat.clamp(oitMode, 0, 5);
     }
 
     public int getOitMode() {

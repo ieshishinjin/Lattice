@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.mixins.drive;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -118,8 +120,8 @@ public abstract class LoconauticsGhostMixin {
                             ? 0
                             : cab.command().traction() == 0
                                     ? (leader.speed() >= 0
-                                            ? Math.clamp(nativeTarget, 0, leader.speed())
-                                            : Math.clamp(nativeTarget, leader.speed(), 0))
+                                            ? Compat.clamp(nativeTarget, 0, leader.speed())
+                                            : Compat.clamp(nativeTarget, leader.speed(), 0))
                                     : nativeTarget;
             effort = cab.command().brake() > 0 ? cab.command().brake() : 1;
         }

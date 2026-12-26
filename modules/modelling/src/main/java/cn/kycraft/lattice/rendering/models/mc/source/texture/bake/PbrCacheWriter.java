@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.texture.bake;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
 
@@ -44,7 +46,7 @@ final class PbrCacheWriter implements AutoCloseable {
     private static int permits(BufferedImage source) {
         long bytes = 8L * source.getWidth() * source.getHeight();
         // An oversized pair runs alone.
-        return (int) Math.clamp((bytes + 1048575) >>> 20, 1L, BUDGET);
+        return (int) Compat.clamp((bytes + 1048575) >>> 20, 1L, BUDGET);
     }
 
     CompletableFuture<Reservation> reserve(BufferedImage source, Executor background) {

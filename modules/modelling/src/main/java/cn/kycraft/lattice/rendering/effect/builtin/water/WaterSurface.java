@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.effect.builtin.water;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import cn.kycraft.lattice.rendering.water.ShallowWaterGrid;
@@ -127,7 +129,7 @@ public final class WaterSurface implements AutoCloseable {
         if (uploaded != revision) {
             var pixels = texture.getPixels();
             for (int z = 0; z < grid.size(); z++) for (int x = 0; x < grid.size(); x++) {
-                int height = Math.round(Math.clamp((grid.cellDepth(x, z) - grid.restDepth() + .25f) * 2, 0, 1) * 65535);
+                int height = Math.round(Compat.clamp((grid.cellDepth(x, z) - grid.restDepth() + .25f) * 2, 0, 1) * 65535);
                 // ABGR image; red is the high byte, green is the low byte of the encoded displacement.
                 pixels.setPixelRGBA(x, z, 0xFF000000 | (height & 255) << 8 | height >>> 8);
             }

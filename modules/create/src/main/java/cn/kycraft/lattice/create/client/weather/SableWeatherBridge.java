@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.client.weather;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.ryanhcode.sable.companion.ClientSubLevelAccess;
 import dev.ryanhcode.sable.companion.SableCompanion;
@@ -119,7 +121,7 @@ public final class SableWeatherBridge {
         }
         Vector3d hitWorld = renderPose.transformPosition(new Vector3d(hitLocal.x, hitLocal.y, hitLocal.z));
         if (hitWorld.y >= minY - 1e-4 && hitWorld.y <= maxY + 1e-4) {
-            return OptionalDouble.of(Math.clamp(hitWorld.y, minY, maxY));
+            return OptionalDouble.of(Compat.clamp(hitWorld.y, minY, maxY));
         }
         return OptionalDouble.empty();
     }
@@ -304,7 +306,7 @@ public final class SableWeatherBridge {
             Vector3d center = box.center();
             int half = MAX_PLOT_SPAN / 2;
             int minX = Math.max(Mth.floor(box.minX()), Mth.floor(center.x) - half);
-            int minY = Math.clamp(Math.max(Mth.floor(box.minY()), Mth.floor(center.y) - half), minBuildY, maxBuildY);
+            int minY = Compat.clamp(Math.max(Mth.floor(box.minY()), Mth.floor(center.y) - half), minBuildY, maxBuildY);
             int minZ = Math.max(Mth.floor(box.minZ()), Mth.floor(center.z) - half);
             return new BlockPos(minX, minY, minZ);
         }

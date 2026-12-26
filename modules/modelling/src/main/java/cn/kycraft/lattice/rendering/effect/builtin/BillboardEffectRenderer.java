@@ -66,9 +66,10 @@ final class BillboardEffectRenderer implements EffectRenderer<BillboardEffect> {
 
     private static void vertex(VertexConsumer consumer, Matrix4f pose, float x, float y,
                                float u, float v, BillboardEffect.Color color) {
-        consumer.addVertex(pose, x, y, 0)
-                .setColor(color.red(), color.green(), color.blue(), color.alpha())
-                .setUv(u, v)
-                .setLight(LightTexture.FULL_BRIGHT);
+        consumer.vertex(pose, x, y, 0)
+                .color(color.red(), color.green(), color.blue(), color.alpha())
+                .uv(u, v)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
     }
 }

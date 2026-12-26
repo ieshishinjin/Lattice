@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.structure.material.Material;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.data.MaterialAlphaMode;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.data.MaterialData;
@@ -59,6 +61,6 @@ public enum ModelRenderPass {
         if (pass != MASK || material == null || material.getData() == null) return 0f;
 
         float cutoff = material.getData().alphaCutoff();
-        return Float.isFinite(cutoff) ? Math.clamp(cutoff, 0f, 1f) : 0.5f;
+        return Float.isFinite(cutoff) ? Compat.clamp(cutoff, 0f, 1f) : 0.5f;
     }
 }

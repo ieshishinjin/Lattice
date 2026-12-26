@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.effect.builtin.cloud;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import cn.kycraft.lattice.rendering.cloud.gl.CloudVolumeRenderer;
 import cn.kycraft.lattice.rendering.effect.EffectRenderer;
@@ -24,9 +26,9 @@ final class CloudEffectRenderer implements EffectRenderer<CumulonimbusCloud>, Au
         // Match vanilla's sky transform: Y(-90 degrees), then X(sun angle).
         var sun = new Vector3f(-(float) Math.sin(angle), (float) Math.cos(angle), 0);
         float daylight = Math.max(0, sun.y);
-        float twilight = Math.clamp((sun.y + .06f) / .18f, 0, 1);
+        float twilight = Compat.clamp((sun.y + .06f) / .18f, 0, 1);
         float sunlight = twilight * twilight * (3 - 2 * twilight) * (1 - context.level().getRainLevel(partialTick) * .65f);
-        float warm = Math.clamp(sun.y / .28f, 0, 1);
+        float warm = Compat.clamp(sun.y / .28f, 0, 1);
         var sunColor = new Vector3f(.98f, .42f, .19f).lerp(new Vector3f(.90f, .84f, .74f), warm).mul(sunlight);
         var cloudColor = context.level().getCloudColor(partialTick);
         var ambient = new Vector3f((float) cloudColor.x, (float) cloudColor.y, (float) cloudColor.z).mul(.32f);

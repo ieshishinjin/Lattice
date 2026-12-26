@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.content.train.drive;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.compat.createconsist.TrainAssemblyChanged;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceManager;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceSystem;
@@ -329,7 +331,7 @@ public final class TrainDynamicsSystem extends TrainDeviceSystem {
             } else if (car != null) usedReported = true;
             if (car == null) return result;
             double traction = carriageTraction.applyAsDouble(id);
-            double carBrake = Math.clamp(carriageBrake.applyAsDouble(id), 0d, 1d);
+            double carBrake = Compat.clamp(carriageBrake.applyAsDouble(id), 0d, 1d);
             mass += car.massKg();
             // Sum each car's gravity force before dividing by total mass. Different grades
             // are thereby mass-weighted, while other external forces are added exactly once.

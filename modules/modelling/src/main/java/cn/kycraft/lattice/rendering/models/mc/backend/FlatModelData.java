@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
@@ -654,7 +656,7 @@ public class FlatModelData implements AutoCloseable {
     }
 
     public void setBrightness(float brightness) {
-        brightness = Math.clamp(brightness, 0f, 1f);
+        brightness = Compat.clamp(brightness, 0f, 1f);
         if (this.brightness != brightness) {
             this.brightness = brightness;
         }
@@ -815,8 +817,8 @@ public class FlatModelData implements AutoCloseable {
                            boolean clamp, Vector2f dest) {
         // NEW_ENTITY interpolates only the baked atlas coordinates. Wrapping a
         // Blockbench vertex just outside the canvas would stretch the face across the sprite.
-        x = clamp ? Math.clamp(x, 0f, 1f) : wrapOutsideSprite(x);
-        y = clamp ? Math.clamp(y, 0f, 1f) : wrapOutsideSprite(y);
+        x = clamp ? Compat.clamp(x, 0f, 1f) : wrapOutsideSprite(x);
+        y = clamp ? Compat.clamp(y, 0f, 1f) : wrapOutsideSprite(y);
 
         float u0 = materialUvBounds[matIndex];
         float v0 = materialUvBounds[matIndex + 1];
@@ -1029,7 +1031,7 @@ public class FlatModelData implements AutoCloseable {
         // Preserve RGB even for low-alpha BLEND texels. The shader owns the
         // independent near-zero discard; zeroing RGB here would turn visible
         // alpha values such as 0.02 into black weighted-OIT contributions.
-        int af = readAlpha ? Math.round(Math.clamp(a, 0f, 1f) * 255f) : 255;
+        int af = readAlpha ? Math.round(Compat.clamp(a, 0f, 1f) * 255f) : 255;
         int bf = Math.round(b * 255f);
         int gf = Math.round(g * 255f);
         int rf = Math.round(r * 255f);
@@ -1198,14 +1200,14 @@ public class FlatModelData implements AutoCloseable {
         float maxU = Math.max(u0, u1);
         float minV = Math.min(v0, v1);
         float minU = Math.min(u0, u1);
-        u0 = Math.clamp(atlasU0 + rectU * umlSprite.getUv0().x(), minU, maxU);
-        v0 = Math.clamp(atlasV0 + rectV * umlSprite.getUv0().y(), minV, maxV);
-        u1 = Math.clamp(atlasU0 + rectU * umlSprite.getUv1().x(), minU, maxU);
-        v1 = Math.clamp(atlasV0 + rectV * umlSprite.getUv1().y(), minV, maxV);
-        u2 = Math.clamp(atlasU0 + rectU * umlSprite.getUv2().x(), minU, maxU);
-        v2 = Math.clamp(atlasV0 + rectV * umlSprite.getUv2().y(), minV, maxV);
-        u3 = Math.clamp(atlasU0 + rectU * umlSprite.getUv3().x(), minU, maxU);
-        v3 = Math.clamp(atlasV0 + rectV * umlSprite.getUv3().y(), minV, maxV);
+        u0 = Compat.clamp(atlasU0 + rectU * umlSprite.getUv0().x(), minU, maxU);
+        v0 = Compat.clamp(atlasV0 + rectV * umlSprite.getUv0().y(), minV, maxV);
+        u1 = Compat.clamp(atlasU0 + rectU * umlSprite.getUv1().x(), minU, maxU);
+        v1 = Compat.clamp(atlasV0 + rectV * umlSprite.getUv1().y(), minV, maxV);
+        u2 = Compat.clamp(atlasU0 + rectU * umlSprite.getUv2().x(), minU, maxU);
+        v2 = Compat.clamp(atlasV0 + rectV * umlSprite.getUv2().y(), minV, maxV);
+        u3 = Compat.clamp(atlasU0 + rectU * umlSprite.getUv3().x(), minU, maxU);
+        v3 = Compat.clamp(atlasV0 + rectV * umlSprite.getUv3().y(), minV, maxV);
 
         int i = index * 8;
         materialUvBounds[i] = u0;

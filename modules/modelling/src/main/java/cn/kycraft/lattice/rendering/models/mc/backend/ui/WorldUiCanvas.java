@@ -111,10 +111,10 @@ final class WorldUiCanvas implements AutoCloseable {
         RenderSystem.depthMask(false);
         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
         Matrix4f pose = worldGui.pose().last().pose();
-        buffer.addVertex(pose, left, top, 0).setUv(0, topV);
-        buffer.addVertex(pose, left, top + height, 0).setUv(0, bottomV);
-        buffer.addVertex(pose, left + width, top + height, 0).setUv(1, bottomV);
-        buffer.addVertex(pose, left + width, top, 0).setUv(1, topV);
+        buffer.vertex(pose, left, top, 0).uv(0, topV).endVertex();
+        buffer.vertex(pose, left, top + height, 0).uv(0, bottomV).endVertex();
+        buffer.vertex(pose, left + width, top + height, 0).uv(1, bottomV).endVertex();
+        buffer.vertex(pose, left + width, top, 0).uv(1, topV).endVertex();
         BufferUploader.drawWithShader(buffer.buildOrThrow());
     }
 

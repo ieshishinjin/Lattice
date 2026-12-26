@@ -297,10 +297,10 @@ public final class GuiModelPreview implements AutoCloseable {
             RenderSystem.disableCull(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false);
             var buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             var pose = graphics.pose().last().pose();
-            buffer.addVertex(pose, x, y, 0).setUv(0, 1).setColor(opacity, opacity, opacity, opacity);
-            buffer.addVertex(pose, x, y + height, 0).setUv(0, 0).setColor(opacity, opacity, opacity, opacity);
-            buffer.addVertex(pose, x + width, y + height, 0).setUv(1, 0).setColor(opacity, opacity, opacity, opacity);
-            buffer.addVertex(pose, x + width, y, 0).setUv(1, 1).setColor(opacity, opacity, opacity, opacity);
+            buffer.vertex(pose, x, y, 0).uv(0, 1).color(opacity, opacity, opacity, opacity).endVertex();
+            buffer.vertex(pose, x, y + height, 0).uv(0, 0).color(opacity, opacity, opacity, opacity).endVertex();
+            buffer.vertex(pose, x + width, y + height, 0).uv(1, 0).color(opacity, opacity, opacity, opacity).endVertex();
+            buffer.vertex(pose, x + width, y, 0).uv(1, 1).color(opacity, opacity, opacity, opacity).endVertex();
             BufferUploader.drawWithShader(buffer.buildOrThrow());
         }
         currentFrame = frame; renderedFrames++; return true;

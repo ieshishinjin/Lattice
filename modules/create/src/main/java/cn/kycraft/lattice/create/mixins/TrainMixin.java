@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.mixins;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -78,8 +80,8 @@ public abstract class TrainMixin implements TrainDeviceProvider {
                 if (train.navigation.destination != null) {
                     demand =
                             speed >= 0
-                                    ? Math.clamp(demand, 0, speed)
-                                    : Math.clamp(demand, speed, 0);
+                                    ? Compat.clamp(demand, 0, speed)
+                                    : Compat.clamp(demand, speed, 0);
                 } else if (train.getCurrentStation() != null
                         && train.runtime.schedule != null
                         && !train.runtime.paused

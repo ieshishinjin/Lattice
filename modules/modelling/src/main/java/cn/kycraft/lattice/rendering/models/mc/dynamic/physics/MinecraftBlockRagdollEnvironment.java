@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.dynamic.physics;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.client.ClientBlockUpdateHooks;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.CollisionEnvironment;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.EnvironmentBox;
@@ -92,7 +94,7 @@ public final class MinecraftBlockRagdollEnvironment
         this.refreshIntervalTicks = refreshIntervalTicks;
         this.padding = padding;
         this.friction = Math.max(0f, friction);
-        this.restitution = Math.clamp(restitution, 0f, 1f);
+        this.restitution = Compat.clamp(restitution, 0f, 1f);
         this.maxScannedBlocks = maxScannedBlocks;
         // Live block updates reach the mesh immediately; the periodic diff
         // remains as a fallback for bulk section updates and missed events.

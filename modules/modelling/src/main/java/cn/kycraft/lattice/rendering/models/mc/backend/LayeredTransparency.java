@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import cn.kycraft.lattice.rendering.models.uml.backend.gpu.GlslProgram;
@@ -174,8 +176,8 @@ public final class LayeredTransparency implements AutoCloseable {
                 capture.target("scene", scene);
                 capture.capture("main-before", main.frameBufferId, main.width, main.height, true, false);
             }
-            int limit = Math.clamp(Integer.getInteger("lattice.transparencyLayers", 32), 1, 256);
-            int queryBatch = Math.clamp(Integer.getInteger("lattice.transparencyQueryBatch", 4), 1, 16);
+            int limit = Compat.clamp(Integer.getInteger("lattice.transparencyLayers", 32), 1, 256);
+            int queryBatch = Compat.clamp(Integer.getInteger("lattice.transparencyQueryBatch", 4), 1, 16);
             long peelingStarted = System.nanoTime();
             active = this;
             phase = FOOTPRINT;

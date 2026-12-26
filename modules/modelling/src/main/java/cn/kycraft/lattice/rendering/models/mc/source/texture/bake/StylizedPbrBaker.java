@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.texture.bake;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.awt.image.BufferedImage;
 
 /**
@@ -18,7 +20,7 @@ public final class StylizedPbrBaker implements PbrBaker {
         int smoothness = toByte(profile.smoothness());
         int sss = profile.sssStrength() <= 0.0f
                 ? 0
-                : Math.clamp(Math.round(65 + profile.sssStrength() * 190), 65, 255);
+                : Compat.clamp(Math.round(65 + profile.sssStrength() * 190), 65, 255);
         int emission = toByte(profile.emissionStrength());
 
         for (int y = 0; y < height; y++) {
@@ -27,8 +29,8 @@ public final class StylizedPbrBaker implements PbrBaker {
                 float right = luminance(source.getRGB(wrap(x + 1, width), y));
                 float up = luminance(source.getRGB(x, wrap(y - 1, height)));
                 float down = luminance(source.getRGB(x, wrap(y + 1, height)));
-                float nx = Math.clamp((left - right) * profile.normalStrength(), -1.0f, 1.0f);
-                float ny = Math.clamp((up - down) * profile.normalStrength(), -1.0f, 1.0f);
+                float nx = Compat.clamp((left - right) * profile.normalStrength(), -1.0f, 1.0f);
+                float ny = Compat.clamp((up - down) * profile.normalStrength(), -1.0f, 1.0f);
                 int encodedX = toByte(nx * 0.5f + 0.5f);
                 int encodedY = toByte(ny * 0.5f + 0.5f);
 
@@ -55,7 +57,7 @@ public final class StylizedPbrBaker implements PbrBaker {
     }
 
     private static int toByte(float value) {
-        return Math.clamp(Math.round(value * 255.0f), 0, 255);
+        return Compat.clamp(Math.round(value * 255.0f), 0, 255);
     }
 
     private static int argb(int a, int r, int g, int b) {

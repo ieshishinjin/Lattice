@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.scene.display;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope.*;
 import java.util.List;
 
@@ -96,8 +98,8 @@ public final class LayerStackAnimation implements RuntimeController<Void> {
      */
     public double progress(float partialTick) {
         if(state==State.COMPLETE)return layers;
-        double t=state==State.PAUSED?elapsed:previous+(elapsed-previous)*Math.clamp(partialTick,0,1);
-        return Math.clamp(t/secondsPerLayer,0,layers);
+        double t=state==State.PAUSED?elapsed:previous+(elapsed-previous)*Compat.clamp(partialTick,0,1);
+        return Compat.clamp(t/secondsPerLayer,0,layers);
     }
     /**
      * Captures the current and previous elapsed times and playback state for rollback of a controller

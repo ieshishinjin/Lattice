@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.texture.bake;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.source.texture.ArgbRows;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
@@ -148,7 +150,7 @@ public final class GpuStylizedPbrBaker implements PbrBaker, AutoCloseable {
                 GL20.glUniform1f(GL20.glGetUniformLocation(program, "f0Code"), profile.f0Code() / 255.0f);
                 float sssCode = profile.sssStrength() <= 0.0f
                         ? 0.0f
-                        : Math.clamp((65.0f + profile.sssStrength() * 190.0f) / 255.0f, 65.0f / 255.0f, 1.0f);
+                        : Compat.clamp((65.0f + profile.sssStrength() * 190.0f) / 255.0f, 65.0f / 255.0f, 1.0f);
                 GL20.glUniform1f(GL20.glGetUniformLocation(program, "sssCode"), sssCode);
                 GL20.glUniform1f(GL20.glGetUniformLocation(program, "normalStrength"), profile.normalStrength());
                 GL20.glUniform1f(GL20.glGetUniformLocation(program, "emission"), profile.emissionStrength());

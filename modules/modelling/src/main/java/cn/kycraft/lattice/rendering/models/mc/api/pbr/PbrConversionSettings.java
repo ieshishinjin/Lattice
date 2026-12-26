@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.api.pbr;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 /**
  * Immutable output settings consumed by Lattice's stylized PBR baker.
  *
@@ -27,11 +29,11 @@ public record PbrConversionSettings(
      * @param emission emission strength
      */
     public PbrConversionSettings {
-        smoothness = Math.clamp(smoothness, 0.0f, 1.0f);
-        f0Code = Math.clamp(f0Code, 0, 255);
-        subsurface = Math.clamp(subsurface, 0.0f, 1.0f);
-        normalStrength = Math.clamp(normalStrength, 0.0f, 1.0f);
-        emission = Math.clamp(emission, 0.0f, 1.0f);
+        smoothness = Compat.clamp(smoothness, 0.0f, 1.0f);
+        f0Code = Compat.clamp(f0Code, 0, 255);
+        subsurface = Compat.clamp(subsurface, 0.0f, 1.0f);
+        normalStrength = Compat.clamp(normalStrength, 0.0f, 1.0f);
+        emission = Compat.clamp(emission, 0.0f, 1.0f);
     }
 
     /**
@@ -62,7 +64,7 @@ public record PbrConversionSettings(
      * @return new settings with the encoded dielectric value in the specular G channel
      */
     public PbrConversionSettings withDielectricF0(float value) {
-        return withF0Code(Math.clamp(Math.round(value * 255.0f), 0, 229));
+        return withF0Code(Compat.clamp(Math.round(value * 255.0f), 0, 229));
     }
 
     /**

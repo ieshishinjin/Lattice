@@ -45,12 +45,13 @@ public final class OitCompositeShaderInstance extends ShaderInstance {
             GL11.glBindTexture(GL11.GL_TEXTURE_2D, revealageTexture);
             GL13.glActiveTexture(GL13.GL_TEXTURE0);
             GL11.glBindTexture(GL11.GL_TEXTURE_2D, accumulationTexture);
-            BufferBuilder builder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, getVertexFormat());
-            builder.addVertex(0, 0, 0);
-            builder.addVertex(1, 0, 0);
-            builder.addVertex(1, 1, 0);
-            builder.addVertex(0, 1, 0);
-            BufferUploader.draw(builder.buildOrThrow());
+            BufferBuilder builder = RenderSystem.renderThreadTesselator().getBuilder();
+            builder.begin(VertexFormat.Mode.QUADS, getVertexFormat());
+            builder.vertex(0.0f, 0.0f, 0.0f).endVertex();
+            builder.vertex(1.0f, 0.0f, 0.0f).endVertex();
+            builder.vertex(1.0f, 1.0f, 0.0f).endVertex();
+            builder.vertex(0.0f, 1.0f, 0.0f).endVertex();
+            BufferUploader.draw(builder.end());
         } finally {
             // Raw bindings leave Minecraft's and Iris' state caches untouched. Put the actual
             // GL state back before either renderer uses its cached bindings again.

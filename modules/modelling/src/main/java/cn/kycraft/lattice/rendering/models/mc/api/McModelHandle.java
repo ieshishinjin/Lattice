@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.api;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.backend.schedule.ModelRenderScheduler;
 import cn.kycraft.lattice.rendering.models.mc.backend.schedule.RenderScheduleMode;
 import cn.kycraft.lattice.rendering.models.mc.component.ModelComponentsHolder;
@@ -726,7 +728,7 @@ public final class McModelHandle {
         if (!Float.isFinite(enhancement)) {
             throw new IllegalArgumentException("ambient light enhancement must be finite");
         }
-        ambientLightEnhancement = Math.clamp(enhancement, 0f, 10000f);
+        ambientLightEnhancement = Compat.clamp(enhancement, 0f, 10000f);
         if (instance != null) instance.setAmbientLightEnhancement(ambientLightEnhancement);
         return this;
     }

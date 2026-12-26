@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.dynamic;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.effect.EffectHandle;
 import cn.kycraft.lattice.rendering.effect.builtin.light.WorldLight;
 import cn.kycraft.lattice.rendering.effect.builtin.light.WorldLights;
@@ -117,7 +119,7 @@ public final class ModelLightRuntime {
 
     static float daylightScale(float daylightFactor, float skyBrightness, int skyLight) {
         // Vanilla's sky brightness includes a 0.2 night floor. Sky light alone stays at 15 outdoors at night.
-        float sun = Math.clamp((skyBrightness - .2f) / .8f, 0f, 1f);
+        float sun = Compat.clamp((skyBrightness - .2f) / .8f, 0f, 1f);
         float exposure = sun * (skyLight / 15f);
         // Keep strong emitters subdued even under overcast skies, fading back in near dusk or in cover.
         return daylightFactor + (1f - daylightFactor) * (float) Math.pow(1f - exposure, 6);

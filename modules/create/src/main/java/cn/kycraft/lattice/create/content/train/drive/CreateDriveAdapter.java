@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.content.train.drive;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.compat.createconsist.TrainAssemblies;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceManager;
 
@@ -53,8 +55,8 @@ public final class CreateDriveAdapter {
         if (control.tractionBlocked()) {
             permitted =
                     previousSpeed >= 0
-                            ? Math.clamp(permitted, 0, previousSpeed)
-                            : Math.clamp(permitted, previousSpeed, 0);
+                            ? Compat.clamp(permitted, 0, previousSpeed)
+                            : Compat.clamp(permitted, previousSpeed, 0);
         }
         return Math.copySign(
                 Math.max(

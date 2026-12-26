@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.content.train.circuit;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.lattice.create.content.train.circuit.CircuitLines.*;
 
 import cn.kycraft.lattice.create.content.train.device.*;
@@ -401,7 +403,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
             double carBrake = local.resolution().command().brake();
             if (local.lines.driven(APPLIED_BRAKE)) {
                 measured = true;
-                carBrake = Math.clamp(local.lines.read(APPLIED_BRAKE), 0, 1);
+                carBrake = Compat.clamp(local.lines.read(APPLIED_BRAKE), 0, 1);
             }
             weightSum += weight;
             brakeSum += carBrake * weight;
@@ -421,7 +423,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
 
     private static Resolution withBrake(Resolution demand, double force, boolean blockTraction) {
         var cmd = demand.command();
-        force = Math.clamp(force, 0, 1);
+        force = Compat.clamp(force, 0, 1);
         boolean braking = force > 0;
         return new Resolution(
                 demand.controlled() || braking,
@@ -1566,7 +1568,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
 
         public Resolution resolution() {
             if (!lines.driven(APPLIED_BRAKE)) return resolution;
-            double force = Math.clamp(lines.read(APPLIED_BRAKE), 0, 1);
+            double force = Compat.clamp(lines.read(APPLIED_BRAKE), 0, 1);
             return withBrake(resolution, force, force > 0);
         }
 
@@ -1716,7 +1718,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
                             role == Role.MONITOR && d.latched && t.getBoolean("AutomaticLatch");
                     double minBrake = t.getDouble("MinimumBrake");
                     if (!Double.isFinite(minBrake)) minBrake = 0d;
-                    minBrake = Math.clamp(minBrake, 0d, 1d);
+                    minBrake = Compat.clamp(minBrake, 0d, 1d);
                     d.output =
                             new MonitorOutput(
                                     t.getBoolean("TractionBlocked"),

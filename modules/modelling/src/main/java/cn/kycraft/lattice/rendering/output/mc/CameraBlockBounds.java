@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output.mc;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import it.unimi.dsi.fastutil.longs.LongSets;
@@ -39,7 +41,7 @@ record CameraBlockBounds(int minX, int minY, int minZ, int maxX, int maxY, int m
     }
 
     private static int grid(double boundary, int min, int max) {
-        return (int) Math.clamp(Math.ceil(boundary), min, max);
+        return (int) Compat.clamp(Math.ceil(boundary), min, max);
     }
 
     private CameraBlockBounds pad(int blocks) {

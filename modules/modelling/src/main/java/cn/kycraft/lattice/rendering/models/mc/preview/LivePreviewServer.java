@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.preview;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -165,7 +167,7 @@ final class LivePreviewServer {
     }
 
     static int clampRemoveRadius(int radius) {
-        return Math.clamp(radius, 1, MAX_REMOVE_RADIUS);
+        return Compat.clamp(radius, 1, MAX_REMOVE_RADIUS);
     }
 
     static boolean validClearRadius(int radius) {

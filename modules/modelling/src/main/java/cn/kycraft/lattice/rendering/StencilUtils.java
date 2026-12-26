@@ -37,9 +37,9 @@ public class StencilUtils {
         var builder = buffer.getBuffer(StencilMultiBuffer.STENCIL);
         var matrix = pose.last().pose();
 
-        builder.addVertex(matrix, (float)minX, (float)minY, (float)z).setColor(0);
-        builder.addVertex(matrix, (float)minX, (float)maxY, (float)z).setColor(0);
-        builder.addVertex(matrix, (float)maxX, (float)maxY, (float)z).setColor(0);
-        builder.addVertex(matrix, (float)maxX, (float)minY, (float)z).setColor(0);
+        builder.vertex(matrix, (float)minX, (float)minY, (float)z).color(0).endVertex();
+        builder.vertex(matrix, (float)minX, (float)maxY, (float)z).color(0).endVertex();
+        builder.vertex(matrix, (float)maxX, (float)maxY, (float)z).color(0).endVertex();
+        builder.vertex(matrix, (float)maxX, (float)minY, (float)z).color(0).endVertex();
     }
 }

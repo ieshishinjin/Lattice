@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.scene;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.rendering.models.mc.Constants;
 import net.minecraft.client.Minecraft;
@@ -135,7 +137,7 @@ public final class SceneOverlay implements AutoCloseable {
             gui.drawString(font, artist + "  /  " + album, left + 18, top + 14, 0xD6DBE8F7, false);
             int width = Math.min(216, widthAvailable - left * 2);
             gui.fill(left, top + 33, left + width, top + 34, 0x507A9ABF);
-            gui.fill(left, top + 33, left + Math.round(width * Math.clamp(seconds / Math.max(duration, 1), 0, 1)), top + 34, 0xEAF4F8FF);
+            gui.fill(left, top + 33, left + Math.round(width * Compat.clamp(seconds / Math.max(duration, 1), 0, 1)), top + 34, 0xEAF4F8FF);
             gui.pose().popPose();
         }
     }
@@ -162,7 +164,7 @@ public final class SceneOverlay implements AutoCloseable {
 
         public float alpha() {
             if (closed) return 0f;
-            float t = Math.clamp(elapsed / duration, 0f, 1f);
+            float t = Compat.clamp(elapsed / duration, 0f, 1f);
             float eased = t * t * t * (t * (t * 6f - 15f) + 10f);
             return 1f - eased;
         }
@@ -170,7 +172,7 @@ public final class SceneOverlay implements AutoCloseable {
         public boolean visible() { return !closed && alpha() > 0f; }
 
         private void render(GuiGraphics gui) {
-            int alpha = Math.clamp(Math.round(alpha() * 255f), 0, 255);
+            int alpha = Compat.clamp(Math.round(alpha() * 255f), 0, 255);
             if (alpha > 0) gui.fill(0, 0, gui.guiWidth(), gui.guiHeight(), alpha << 24);
         }
 
@@ -178,7 +180,7 @@ public final class SceneOverlay implements AutoCloseable {
     }
     private static void ring(GuiGraphics gui, int cx, int cy, int radius, int color) {
         for (int y = -radius - 1; y <= radius + 1; y++) for (int x = -radius - 1; x <= radius + 1; x++) {
-            float coverage = Math.clamp(1.2f - Math.abs((float) Math.sqrt(x * x + y * y) - radius), 0, 1);
+            float coverage = Compat.clamp(1.2f - Math.abs((float) Math.sqrt(x * x + y * y) - radius), 0, 1);
             if (coverage > 0) gui.fill(cx + x, cy + y, cx + x + 1, cy + y + 1,
                     Math.round(coverage * (color >>> 24)) << 24 | color & 0xFFFFFF);
         }

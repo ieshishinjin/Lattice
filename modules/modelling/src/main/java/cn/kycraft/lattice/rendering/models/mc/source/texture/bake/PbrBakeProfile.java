@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.source.texture.bake;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.api.pbr.PbrConversionSettings;
 import cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance.data.material.PmxMaterial;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +21,7 @@ public record PbrBakeProfile(
     public static final int VERSION = 2;
 
     public static PbrBakeProfile from(PmxMaterial material) {
-        float normalizedShininess = Math.clamp(material.shininess / 128.0f, 0.0f, 1.0f);
+        float normalizedShininess = Compat.clamp(material.shininess / 128.0f, 0.0f, 1.0f);
         float smoothness = 0.18f + (float) Math.sqrt(normalizedShininess) * 0.72f;
 
         // PMX has no reliable metalness, SSS or emission semantics. Material
@@ -29,7 +31,7 @@ public record PbrBakeProfile(
         // are reserved for LabPBR's predefined metals and are never generated
         // automatically.
         float specular = (material.specularColor.x + material.specularColor.y + material.specularColor.z) / 3.0f;
-        int f0Code = Math.clamp(Math.round(specular * 255.0f), 4, 90);
+        int f0Code = Compat.clamp(Math.round(specular * 255.0f), 4, 90);
         return new PbrBakeProfile(smoothness, f0Code, 0.0f, 0.08f, 0.0f);
     }
 

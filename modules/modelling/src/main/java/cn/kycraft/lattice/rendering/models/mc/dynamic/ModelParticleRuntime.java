@@ -336,6 +336,6 @@ public final class ModelParticleRuntime {
         } finally { for (RenderType type : used) context.bufferSource().endBatch(type); }
     }
     private static void vertex(VertexConsumer buffer, Matrix4f pose, float x, float y, float u, float v, Vector4f color) {
-        buffer.addVertex(pose,x,y,0).setColor(color.x,color.y,color.z,color.w).setUv(u,v).setLight(LightTexture.FULL_BRIGHT);
+        buffer.vertex(pose, x, y, 0).color(color.x, color.y, color.z, color.w).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
     }
 }

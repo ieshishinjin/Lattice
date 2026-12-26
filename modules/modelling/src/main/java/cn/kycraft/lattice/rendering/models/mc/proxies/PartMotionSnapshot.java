@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.proxies;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.TransformLerp;
 import cn.kycraft.lattice.rendering.models.uml.math.Transform;
 import org.jetbrains.annotations.Nullable;
@@ -111,7 +113,7 @@ sealed interface PartMotionSnapshot {
 
     private static float clampAlpha(float partialTick) {
         requireFiniteAlpha(partialTick);
-        return Math.clamp(partialTick, 0f, 1f);
+        return Compat.clamp(partialTick, 0f, 1f);
     }
 
     private static void requireFiniteAlpha(float partialTick) {

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.scene;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.rendering.effect.RenderPipelineRegistrar;
 import cn.kycraft.lattice.rendering.effect.WorldRenderPipelineContext;
@@ -87,12 +89,12 @@ public final class SceneProps implements AutoCloseable {
         if (hit == null || !physics.beginDrag(hit)) return Optional.empty();
         held = props.stream().filter(prop -> prop.body == hit.body()).findFirst().orElse(null);
         if (held == null) { physics.endDrag(); return Optional.empty(); }
-        holdDistance = Math.clamp(hit.distance(), 1.2f, 4);
+        holdDistance = Compat.clamp(hit.distance(), 1.2f, 4);
         physics.setGravityScale(held.body, 0);
         return Optional.of(held);
     }
     public boolean holding() { return held != null; }
-    public void holdDistance(float distance) { holdDistance = Math.clamp(distance, 1.2f, 4); }
+    public void holdDistance(float distance) { holdDistance = Compat.clamp(distance, 1.2f, 4); }
     public float holdDistance() { return holdDistance; }
     public void drag(Vec3 eye, Vec3 direction, float seconds) {
         if (held != null) physics.updateDragTarget(vector(eye.add(direction.normalize().scale(holdDistance))), seconds);

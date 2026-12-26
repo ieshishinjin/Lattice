@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.client.loading;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Thread-safe detail indicator rendered on top of Minecraft's reload overlay. */
@@ -35,7 +37,7 @@ public final class LoadingIndicator {
 
     public record Snapshot(boolean active, String label, int current, int total) {
         public float progress() {
-            return Math.clamp((float) current / total, 0.0f, 1.0f);
+            return Compat.clamp((float) current / total, 0.0f, 1.0f);
         }
     }
 }

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.create.compat.drive;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.trainphysics.state.CreateTrainShadow;
 import com.simibubi.create.content.trains.entity.Train;
@@ -121,8 +123,8 @@ public final class LoconauticsDriveAdapter {
             double speed = cart.speed();
             cart.setTargetSpeed(
                     speed >= 0
-                            ? Math.clamp(cart.targetSpeed(), 0, speed)
-                            : Math.clamp(cart.targetSpeed(), speed, 0));
+                            ? Compat.clamp(cart.targetSpeed(), 0, speed)
+                            : Compat.clamp(cart.targetSpeed(), speed, 0));
         }
     }
 
@@ -158,7 +160,7 @@ public final class LoconauticsDriveAdapter {
     }
 
     public static double withinScheduleTarget(double demand, double target) {
-        return Math.clamp(demand, Math.min(0, target), Math.max(0, target));
+        return Compat.clamp(demand, Math.min(0, target), Math.max(0, target));
     }
 
     /** Apply the demand immediately before Loconautics calculates logical or rigid-body effort. */

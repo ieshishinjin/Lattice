@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 /** Pure reference equations shared by OIT tests and renderer documentation. */
 final class OitMath {
 
@@ -43,11 +45,11 @@ final class OitMath {
 
     static float depthWeight(float depth) {
         float normalizedDepth = 1f - clamp01(depth);
-        return Math.clamp((float) (Math.pow(Math.max(0f, normalizedDepth), 3.0) * 8.0 + 0.01),
+        return Compat.clamp((float) (Math.pow(Math.max(0f, normalizedDepth), 3.0) * 8.0 + 0.01),
                 0.01f, 8f);
     }
 
     private static float clamp01(float value) {
-        return Math.clamp(value, 0f, 1f);
+        return Compat.clamp(value, 0f, 1f);
     }
 }

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -1237,7 +1239,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             if (numVertices < MULTI_THREADED_SKINNING_THRESHOLD) {
                 byteBufferBuilder = fillIrisGpuCache(null, builder, brightness, packedLight, packedOverlay, readAlpha, 0, numVertices);
             } else {
-                int taskCount = Math.ceilDiv(numVertices, MULTI_THREADED_SKINNING_THRESHOLD);
+                int taskCount = Compat.ceilDiv(numVertices, MULTI_THREADED_SKINNING_THRESHOLD);
                 if (multiThreadedUploadCaches == null || multiThreadedUploadCaches.length != taskCount) {
                     if (multiThreadedUploadCaches != null) {
                         for (ByteBufferBuilder bbb : multiThreadedUploadCaches) {

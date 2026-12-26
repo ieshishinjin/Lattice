@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.backend.GuiModelPreview;
 import cn.kycraft.lattice.rendering.models.mc.scene.display.*;
 import net.minecraft.client.gui.GuiGraphics;
@@ -64,7 +66,7 @@ public final class WorldDisplayScreen extends Screen {
      * Lays out the right-hand control panel and Back button for the current GUI width and height.
      */
     @Override protected void init() {
-        int reserved=Math.clamp((int)(width*.37),120,280);
+        int reserved=Compat.clamp((int)(width*.37),120,280);
         panelScale=Math.min(1,reserved/260f);panelLeft=width-reserved-8;
         panel=new ModelDisplayPanel(selected,260,Math.max(130,(int)((height-48)/panelScale)));
         addRenderableWidget(Button.builder(Component.literal("Back / 返回"),button->onClose()).bounds(width-98,height-22,90,20).build());
@@ -124,7 +126,7 @@ public final class WorldDisplayScreen extends Screen {
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy) {
         if(dragging==button) {
             dragDistance+=Math.hypot(dx,dy);
-            if(button==0){yaw+=(float)dx*.01f;pitch=Math.clamp(pitch+(float)dy*.01f,-1.5f,1.5f);}
+            if(button==0){yaw+=(float)dx*.01f;pitch=Compat.clamp(pitch+(float)dy*.01f,-1.5f,1.5f);}
             else{panX+=(float)(dx/viewerWidth());panY+=(float)(dy/Math.max(1,height-40));}
             preview.setView(yaw,pitch,zoom,panX,panY);return true;
         }
@@ -157,7 +159,7 @@ public final class WorldDisplayScreen extends Screen {
      */
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
         if(panel.mouseScrolled((x-panelLeft)/panelScale,(y-24)/panelScale,horizontal,vertical))return true;
-        if(inViewer(x,y)){zoom=Math.clamp(zoom*(float)Math.exp(vertical*.1),.1f,10);preview.setView(yaw,pitch,zoom,panX,panY);return true;}
+        if(inViewer(x,y)){zoom=Compat.clamp(zoom*(float)Math.exp(vertical*.1),.1f,10);preview.setView(yaw,pitch,zoom,panX,panY);return true;}
         return super.mouseScrolled(x,y,horizontal,vertical);
     }
     /**

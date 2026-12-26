@@ -229,31 +229,31 @@ final class GenericEntityWeatherOccluder implements WeatherOccluder {
         float z1 = (float) (box.maxZ() - camera.z);
 
         // Top face (+Y)
-        consumer.addVertex(x0, y1, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y1, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z0).setColor(255, 255, 255, 255);
+        consumer.vertex(x0, y1, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y1, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z0).color(255, 255, 255, 255).endVertex();
 
         // North/South/West/East walls for tilted edges
-        consumer.addVertex(x0, y0, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y1, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y0, z0).setColor(255, 255, 255, 255);
+        consumer.vertex(x0, y0, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y1, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y0, z0).color(255, 255, 255, 255).endVertex();
 
-        consumer.addVertex(x0, y0, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y0, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y1, z1).setColor(255, 255, 255, 255);
+        consumer.vertex(x0, y0, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y0, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y1, z1).color(255, 255, 255, 255).endVertex();
 
-        consumer.addVertex(x0, y0, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y0, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y1, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x0, y1, z0).setColor(255, 255, 255, 255);
+        consumer.vertex(x0, y0, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y0, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y1, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x0, y1, z0).color(255, 255, 255, 255).endVertex();
 
-        consumer.addVertex(x1, y0, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z0).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y1, z1).setColor(255, 255, 255, 255);
-        consumer.addVertex(x1, y0, z1).setColor(255, 255, 255, 255);
+        consumer.vertex(x1, y0, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z0).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y1, z1).color(255, 255, 255, 255).endVertex();
+        consumer.vertex(x1, y0, z1).color(255, 255, 255, 255).endVertex();
     }
 
     private static boolean isEligible(Entity entity, @Nullable Entity cameraEntity) {

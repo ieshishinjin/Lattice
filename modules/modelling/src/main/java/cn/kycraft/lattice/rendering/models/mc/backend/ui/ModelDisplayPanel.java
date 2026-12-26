@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.scene.*;
 import cn.kycraft.lattice.rendering.models.mc.scene.display.*;
 import net.minecraft.client.Minecraft;
@@ -65,11 +67,11 @@ public final class ModelDisplayPanel extends AbstractContainerEventHandler imple
         if(target.stacking().state()!=LayerStackAnimation.State.COMPLETE) {
             int next=Math.min(layers.size()-1,(int)target.stacking().progress(1));return layers.get(next);
         }
-        index=Math.clamp(index,0,layers.size()-1);return layers.get(index);
+        index=Compat.clamp(index,0,layers.size()-1);return layers.get(index);
     }
     private void select(int step) {
         if(target.coordinates().isEmpty())return;
-        index=Math.clamp(index+step,0,target.coordinates().size()-1);scroll=0;
+        index=Compat.clamp(index+step,0,target.coordinates().size()-1);scroll=0;
         target.stacking().showAll();target.layers(target.layers().range(Integer.MIN_VALUE,currentLayer()));
     }
     /**
@@ -94,7 +96,7 @@ public final class ModelDisplayPanel extends AbstractContainerEventHandler imple
         int total=counts.values().stream().mapToInt(Integer::intValue).sum();
         graphics.drawString(font,"Layer "+currentLayer()+" | "+total+" blocks | "+counts.size()+" types",x+8,y+98,0xFFB8CBE0);
         var rows=counts.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList();
-        int visible=Math.max(0,(height-116)/12);scroll=Math.clamp(scroll,0,Math.max(0,rows.size()-visible));
+        int visible=Math.max(0,(height-116)/12);scroll=Compat.clamp(scroll,0,Math.max(0,rows.size()-visible));
         // Limit rows and text in panel-local space. A screen-space scissor would be wrong when
         // a host scales/translates this panel, and a world canvas already clips its whole surface.
         for(int i=scroll;i<Math.min(rows.size(),scroll+visible);i++) {

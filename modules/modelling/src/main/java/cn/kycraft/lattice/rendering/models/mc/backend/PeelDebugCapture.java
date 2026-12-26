@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
@@ -134,5 +136,5 @@ final class PeelDebugCapture {
     private static int abgr(float r, float g, float b) {
         return 0xff000000 | channel(b) << 16 | channel(g) << 8 | channel(r);
     }
-    private static int channel(float value) { return Math.clamp(Math.round(value * 255), 0, 255); }
+    private static int channel(float value) { return Compat.clamp(Math.round(value * 255), 0, 255); }
 }
