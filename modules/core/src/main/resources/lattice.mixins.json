@@ -36,5 +36,6 @@
     "client.MixinScreen",
     "client.FluidTypeClientExtensionsMixin",
     "client.RenderFrameDispatcherMixin"
-  ]
+  ],
+  "refmap": "lattice.refmap.json"
 }

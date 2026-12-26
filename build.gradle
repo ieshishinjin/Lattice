@@ -121,8 +121,8 @@ dependencies {
 
     // Libraries embedded by the Lattice 1.21.1 build.
     implementation 'org.joml:joml:1.10.5'
-    implementation 'com.mojang:datafixerupper:8.0.16'
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.mojang:datafixerupper:6.0.8'
+    implementation 'com.google.code.gson:gson:2.10'
     implementation 'com.google.guava:guava:32.1.2-jre'
     implementation 'org.apache.logging.log4j:log4j-api:2.22.1'
     implementation 'org.slf4j:slf4j-api:2.0.9'
@@ -208,6 +208,7 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties replaceProperties
     from('forge') {
         include 'META-INF/mods.toml'
+        include 'pack.mcmeta'
         expand replaceProperties
         into ''
     }

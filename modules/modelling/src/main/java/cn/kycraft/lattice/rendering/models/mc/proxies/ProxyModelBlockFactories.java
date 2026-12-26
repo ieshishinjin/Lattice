@@ -84,7 +84,7 @@ public final class ProxyModelBlockFactories {
     }
 
     static void validateBlockParams(@Nullable JsonObject params) {
-        if (params != null && !params.isEmpty()) {
+        if (params != null && !params.entrySet().isEmpty()) {
             throw new IllegalArgumentException(
                     "proxy_model does not accept block-level params; "
                             + "implement content-specific interactions in a dedicated block class and factory"

@@ -23,8 +23,8 @@ dependencies {
     api(project(':modules:formula')) { transitive = false }
     api(project(':modules:utils')) { transitive = false }
     api 'org.joml:joml:1.10.5'
-    api 'com.mojang:datafixerupper:8.0.16'
-    api 'com.google.code.gson:gson:2.10.1'
+    api 'com.mojang:datafixerupper:6.0.8'
+    api 'com.google.code.gson:gson:2.10'
     api 'com.google.guava:guava:32.1.2-jre'
     implementation 'com.mojang:logging:1.2.7'
     implementation 'org.slf4j:slf4j-api:2.0.9'
