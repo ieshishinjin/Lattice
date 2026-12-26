@@ -26,12 +26,12 @@ public final class BillboardEffects {
         if (translucent != null) return;
         java.util.Objects.requireNonNull(registrar, "registrar");
         RenderPipelineDescriptor translucentDescriptor = billboardDescriptor(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "effects/billboard_translucent"),
+                new ResourceLocation(Lattice.MODID, "effects/billboard_translucent"),
                 0,
                 PipelineBlendMode.TRANSLUCENT
         );
         RenderPipelineDescriptor additiveDescriptor = billboardDescriptor(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "effects/billboard_additive"),
+                new ResourceLocation(Lattice.MODID, "effects/billboard_additive"),
                 100,
                 PipelineBlendMode.ADDITIVE
         );

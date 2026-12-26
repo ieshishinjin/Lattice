@@ -4,8 +4,8 @@ import cn.kycraft.lattice.Lattice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 /**
  * Registers the preview command payload channels and dispatches them to the server handler on

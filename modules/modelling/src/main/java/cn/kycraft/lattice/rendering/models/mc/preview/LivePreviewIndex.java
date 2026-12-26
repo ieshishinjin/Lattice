@@ -235,7 +235,7 @@ public final class LivePreviewIndex {
      */
     public static ResolvedModel defaultModel() {
         return new ResolvedModel(
-                ResourceLocation.fromNamespaceAndPath(LIVE_NAMESPACE, PREVIEW_PATH),
+                new ResourceLocation(LIVE_NAMESPACE, PREVIEW_PATH),
                 RESERVED_PREVIEW,
                 null
         );
@@ -279,7 +279,7 @@ public final class LivePreviewIndex {
                     "项目名只能使用英文小写字母、数字、下划线、点和连字符：" + raw);
         }
         String mapped = mapReservedSlug(slug);
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
+        ResourceLocation location = new ResourceLocation(
                 LIVE_NAMESPACE, "models/" + mapped + ".bbmodel");
         return new ResolvedModel(location, mapped, mapped);
     }

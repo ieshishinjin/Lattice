@@ -308,7 +308,7 @@ public final class BlackHoleEffects {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Lattice.MODID, path);
+        return new ResourceLocation(Lattice.MODID, path);
     }
 
     private static void refreshSnapshotLocked() {

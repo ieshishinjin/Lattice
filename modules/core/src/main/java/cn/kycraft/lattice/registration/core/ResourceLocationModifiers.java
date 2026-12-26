@@ -29,6 +29,6 @@ public class ResourceLocationModifiers {
     }
 
     public static Modifier<ResourceLocation> withNamespace(String namespace) {
-        return id((loc)->ResourceLocation.fromNamespaceAndPath(namespace, loc.getPath()));
+        return id((loc)->new ResourceLocation(namespace, loc.getPath()));
     }
 }

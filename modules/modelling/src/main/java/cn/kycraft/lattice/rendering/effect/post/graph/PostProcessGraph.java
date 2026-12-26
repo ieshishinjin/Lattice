@@ -130,7 +130,7 @@ public final class PostProcessGraph {
     public ResourceLocation allocatedTargetId(PostProcessGraphTarget target) {
         if (!targets.containsKey(target)) throw new IllegalArgumentException("Undeclared managed target: " + target);
         ResourceLocation logical = Objects.requireNonNull(target.id());
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 id.getNamespace(), id.getPath() + "/targets/" + logical.getNamespace() + "/" + logical.getPath()
         );
     }

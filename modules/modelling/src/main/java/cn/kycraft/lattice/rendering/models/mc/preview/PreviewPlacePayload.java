@@ -2,8 +2,8 @@ package cn.kycraft.lattice.rendering.models.mc.preview;
 
 import cn.kycraft.lattice.Lattice;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,9 +18,9 @@ import java.util.Objects;
 public record PreviewPlacePayload(ResourceLocation model, String displayName) implements CustomPacketPayload {
     /** Payload channel id. */
     public static final ResourceLocation ID =
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "preview_place");
+            new ResourceLocation(Lattice.MODID, "preview_place");
     /** Payload type registered with NeoForge networking. */
-    public static final CustomPacketPayload.Type<PreviewPlacePayload> TYPE = new Type<>(ID);
+    public static final CustomPacketPayload.Type<PreviewPlacePayload> TYPE = new Type<>(ID, PreviewPlacePayload.class);
     /** Shared binary codec. */
     public static final StreamCodec<FriendlyByteBuf, PreviewPlacePayload> CODEC =
             StreamCodec.of(PreviewPlacePayload::write, PreviewPlacePayload::read);

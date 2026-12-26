@@ -141,7 +141,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
     private static final int IRIS_GPU_SKINNING_TEXTURE_UNIT = GL13.GL_TEXTURE7;
 
     private static final ResourceLocation IRIS_GPU_SKINNING_VERTEX_SHADER_LOCATION =
-            ResourceLocation.parse("lattice:shaders/ksg_skinning.transform.glsl");
+            new ResourceLocation("lattice:shaders/ksg_skinning.transform.glsl");
 
     public interface ElementUploader {
         void upload(BufferBuilder builder, long pointer, int vertexIndex,

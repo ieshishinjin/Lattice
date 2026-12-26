@@ -638,8 +638,8 @@ public final class FsmAnimatedModel {
         }
         ResourceLocation base = modelLoc != null
                 ? modelLoc
-                : ResourceLocation.fromNamespaceAndPath("lattice", "unknown");
-        return ResourceLocation.fromNamespaceAndPath(base.getNamespace(), "fsm_" + ownerDiscriminator);
+                : new ResourceLocation("lattice", "unknown");
+        return new ResourceLocation(base.getNamespace(), "fsm_" + ownerDiscriminator);
     }
 
     private void unbindClientModel(Level level) {

@@ -5,7 +5,7 @@ import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -22,9 +22,9 @@ import java.util.Set;
 public final class WeatherFilterConfig implements Configurable {
     private static volatile @Nullable WeatherFilterConfig instance;
 
-    private @Nullable ModConfigSpec.BooleanValue enableWeatherFilter;
-    private @Nullable ModConfigSpec.ConfigValue<List<? extends String>> includedEntityTypes;
-    private @Nullable ModConfigSpec.ConfigValue<List<? extends String>> excludedEntityTypes;
+    private @Nullable ForgeConfigSpec.BooleanValue enableWeatherFilter;
+    private @Nullable ForgeConfigSpec.ConfigValue<List<? extends String>> includedEntityTypes;
+    private @Nullable ForgeConfigSpec.ConfigValue<List<? extends String>> excludedEntityTypes;
 
     private volatile @Nullable List<? extends String> cachedIncludedSource;
     private volatile Set<ResourceLocation> cachedIncludedIds = Set.of();
@@ -93,7 +93,7 @@ public final class WeatherFilterConfig implements Configurable {
     }
 
     private Set<ResourceLocation> includedIds() {
-        ModConfigSpec.ConfigValue<List<? extends String>> spec = this.includedEntityTypes;
+        ForgeConfigSpec.ConfigValue<List<? extends String>> spec = this.includedEntityTypes;
         if (spec == null) {
             return Set.of();
         }
@@ -112,7 +112,7 @@ public final class WeatherFilterConfig implements Configurable {
     }
 
     private Set<ResourceLocation> excludedIds() {
-        ModConfigSpec.ConfigValue<List<? extends String>> spec = this.excludedEntityTypes;
+        ForgeConfigSpec.ConfigValue<List<? extends String>> spec = this.excludedEntityTypes;
         if (spec == null) {
             return Set.of();
         }
@@ -152,7 +152,7 @@ public final class WeatherFilterConfig implements Configurable {
     }
 
     @Override
-    public void configureClient(ModConfigSpec.Builder builder) {
+    public void configureClient(ForgeConfigSpec.Builder builder) {
         enableWeatherFilter = builder
                 .comment("Enable 3D weather occlusion for indoor entity/scene spaces (rain, snow, splashes, and muffled rain audio).")
                 .define("enable_weather_filter", true);

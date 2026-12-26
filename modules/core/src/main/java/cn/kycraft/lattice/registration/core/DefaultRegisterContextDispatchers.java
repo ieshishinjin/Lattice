@@ -11,7 +11,7 @@ import cn.kycraft.lattice.registration.stages.RegistrationStage;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 import net.minecraftforge.registries.NewRegistryEvent;
 import net.minecraftforge.registries.RegisterEvent;
 

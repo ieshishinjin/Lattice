@@ -258,7 +258,7 @@ public final class KsgBbModelLoader implements ModelLoader<String, ResourceLocat
             }
         }
         ResourceLocation defaultTextureId =
-                ResourceLocation.fromNamespaceAndPath(identifier.getNamespace(), "bbmodel/default_white");
+                new ResourceLocation(identifier.getNamespace(), "bbmodel/default_white");
         Object defaultSource = Pair.of(defaultTextureId, defaultImage);
         Constants.TEXTURE_BASIC.load(defaultSource);
         MCTexture defaultTexture = new MCTexture("default_white",
@@ -307,7 +307,7 @@ public final class KsgBbModelLoader implements ModelLoader<String, ResourceLocat
             return decodeImage(texture.source(), modelIdentifier);
         }
         ResourceLocation sprite = resolveTextureLocation(modelIdentifier, texture.source(), texture.name());
-        ResourceLocation imageLocation = ResourceLocation.fromNamespaceAndPath(
+        ResourceLocation imageLocation = new ResourceLocation(
                 sprite.getNamespace(), "textures/" + sprite.getPath() + ".png");
         var stream = IdentifierHelper.getInputStream(imageLocation);
         if (stream.isEmpty()) {
@@ -583,19 +583,19 @@ public final class KsgBbModelLoader implements ModelLoader<String, ResourceLocat
 
     static ResourceLocation resolveTextureLocation(ResourceLocation model, String source, String name) {
         ResourceLocation sourceLocation = source.contains(":")
-                ? ResourceLocation.parse(source)
-                : ResourceLocation.fromNamespaceAndPath(model.getNamespace(), source.isBlank() ? name : source);
+                ? new ResourceLocation(source)
+                : new ResourceLocation(model.getNamespace(), source.isBlank() ? name : source);
         String path = sourceLocation.getPath();
         if (path.startsWith("textures/")) path = path.substring("textures/".length());
         if (path.endsWith(".png")) path = path.substring(0, path.length() - ".png".length());
-        return ResourceLocation.fromNamespaceAndPath(sourceLocation.getNamespace(), path);
+        return new ResourceLocation(sourceLocation.getNamespace(), path);
     }
 
     private static ResourceLocation embeddedTextureLocation(ResourceLocation model, int index) {
         String path = model.getPath().replaceAll("[^a-z0-9_./-]", "_").replace(".bbmodel", "");
         // Atlas sprite identifiers omit the conventional textures/ directory and .png suffix.
         // Keeping those filesystem markers here makes the stitched sprite lookup miss.
-        return ResourceLocation.fromNamespaceAndPath(model.getNamespace(), "bbmodel/" + path + "_" + index);
+        return new ResourceLocation(model.getNamespace(), "bbmodel/" + path + "_" + index);
     }
 
     static BufferedImage decodeImage(String source, ResourceLocation model) {

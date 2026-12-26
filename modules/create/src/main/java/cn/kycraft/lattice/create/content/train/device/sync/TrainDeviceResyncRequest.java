@@ -1,22 +1,24 @@
 package cn.kycraft.lattice.create.content.train.device.sync;
 
+
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 import java.util.UUID;
 
 /** The client has lost the baseline for one subscribed device. */
 public record TrainDeviceResyncRequest(UUID trainId, ResourceLocation systemId) implements CustomPacketPayload {
     public static final Type<TrainDeviceResyncRequest> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath("lattice", "train_device_resync"));
+            new Type<>(new ResourceLocation("lattice", "train_device_resync"), TrainDeviceResyncRequest.class);
     public static final StreamCodec<FriendlyByteBuf, TrainDeviceResyncRequest> CODEC = StreamCodec.composite(
-            UUIDUtil.STREAM_CODEC, TrainDeviceResyncRequest::trainId,
-            ResourceLocation.STREAM_CODEC, TrainDeviceResyncRequest::systemId,
+            ByteBufCodecs.UUID, TrainDeviceResyncRequest::trainId,
+            ByteBufCodecs.RESOURCE_LOCATION, TrainDeviceResyncRequest::systemId,
             TrainDeviceResyncRequest::new);
 
     public static void handle(TrainDeviceResyncRequest request, IPayloadContext context) {

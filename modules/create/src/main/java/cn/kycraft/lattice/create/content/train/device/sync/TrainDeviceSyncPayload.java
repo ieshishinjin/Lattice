@@ -4,10 +4,10 @@ import com.mojang.logging.LogUtils;
 import com.simibubi.create.Create;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
@@ -43,8 +43,8 @@ public record TrainDeviceSyncPayload(
         CLEAR
     }
 
-    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("lattice", "train_device_sync");
-    public static final CustomPacketPayload.Type<TrainDeviceSyncPayload> TYPE = new CustomPacketPayload.Type<>(ID);
+    public static final ResourceLocation ID = new ResourceLocation("lattice", "train_device_sync");
+    public static final CustomPacketPayload.Type<TrainDeviceSyncPayload> TYPE = new CustomPacketPayload.Type<>(ID, TrainDeviceSyncPayload.class);
 
     public static final StreamCodec<FriendlyByteBuf, TrainDeviceSyncPayload> CODEC =
             StreamCodec.of(TrainDeviceSyncPayload::encode, TrainDeviceSyncPayload::decode);

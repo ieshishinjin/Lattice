@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.rendering.output.mc.stream;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import java.util.UUID;
 /**
  * Encoded entity packet routed to one isolated camera level.

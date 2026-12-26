@@ -8,7 +8,7 @@ import cn.kycraft.lattice.create.content.train.device.TrainDeviceSystem;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceSystemType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;

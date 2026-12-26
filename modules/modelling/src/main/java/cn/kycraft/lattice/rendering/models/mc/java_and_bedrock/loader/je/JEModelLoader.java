@@ -180,7 +180,7 @@ public class JEModelLoader extends Loader<JsonObject, ResourceLocation, String> 
 
             String parentPath = ModelJson.GSON.fromJson(input, ParentInput.class).parent;
             if (parentPath != null) {
-                ResourceLocation parentLoc = ResourceLocation.parse(parentPath);
+                ResourceLocation parentLoc = new ResourceLocation(parentPath);
 
                 if (modelSourceManager == null) {
                     throw new IllegalStateException("modelSourceManager not set - parent loading is unavailable");

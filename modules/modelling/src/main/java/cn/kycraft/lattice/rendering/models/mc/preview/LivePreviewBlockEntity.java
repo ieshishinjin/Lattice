@@ -31,7 +31,7 @@ import java.util.Objects;
 public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionHost {
     /** The default preview model written by {@code live start}. */
     public static final ResourceLocation DEFAULT_MODEL =
-            ResourceLocation.fromNamespaceAndPath("lattice_live", "models/preview.bbmodel");
+            new ResourceLocation("lattice_live", "models/preview.bbmodel");
     /** Default display name for the default preview model. */
     public static final String DEFAULT_DISPLAY_NAME = "preview";
     /** NBT key holding the model resource id. */

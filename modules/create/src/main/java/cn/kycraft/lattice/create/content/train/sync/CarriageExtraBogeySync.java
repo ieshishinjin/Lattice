@@ -15,13 +15,13 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,8 +51,8 @@ public final class CarriageExtraBogeySync {
     public record Entry(BlockPos position, ResourceLocation type, boolean upsideDown, CompoundTag bogeyData) {
 
         public static final StreamCodec<FriendlyByteBuf, Entry> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, Entry::position,
-                ResourceLocation.STREAM_CODEC, Entry::type,
+                ByteBufCodecs.BLOCK_POS, Entry::position,
+                ByteBufCodecs.RESOURCE_LOCATION, Entry::type,
                 ByteBufCodecs.BOOL, Entry::upsideDown,
                 ByteBufCodecs.COMPOUND_TAG, Entry::bogeyData,
                 Entry::new);
@@ -65,7 +65,7 @@ public final class CarriageExtraBogeySync {
     public static final Rpc.RpcV3<UUID, Integer, List<Entry>> SYNC = Rpc.wrap(
                     "train/carriage_extra_bogeys",
                     CarriageExtraBogeySync::handle,
-                    UUIDUtil.STREAM_CODEC,
+                    ByteBufCodecs.UUID,
                     ByteBufCodecs.VAR_INT,
                     Entry.LIST_CODEC)
             .executeOnClient()

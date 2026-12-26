@@ -59,7 +59,7 @@ public final class KsgGltfLoader implements ModelLoader<byte[], ResourceLocation
             GltfAsset asset = GltfLoader.loadAllAnimations(new ByteArrayInputStream(input));
             Model model = GltfModelConverter.convert(asset, manifest.modelScale(), (imageIndex, texture) -> {
                 String base = identifier.getPath().replaceAll("[^a-z0-9/._-]", "_");
-                ResourceLocation textureLocation = ResourceLocation.fromNamespaceAndPath(identifier.getNamespace(),
+                ResourceLocation textureLocation = new ResourceLocation(identifier.getNamespace(),
                         "textures/gltf/" + Integer.toUnsignedString(base.hashCode()) + "/" + imageIndex);
                 Pair<ResourceLocation, java.awt.image.BufferedImage> source = Pair.of(textureLocation, texture.image());
                 Constants.TEXTURE_BASIC.load(source);

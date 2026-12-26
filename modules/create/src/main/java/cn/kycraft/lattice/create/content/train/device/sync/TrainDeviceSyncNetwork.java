@@ -8,8 +8,8 @@ import cn.kycraft.lattice.create.CreateModBeans;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.PayloadRegistrar;
 
 /**
  * 注册设备状态同步包。

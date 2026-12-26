@@ -43,7 +43,7 @@ import java.util.UUID;
 
 /** Renders the server's simplified snapshots after native entity rendering and against the same terrain depth. */
 public final class ContraptionLodClient implements AutoCloseable {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "create/contraption_lod");
+    private static final ResourceLocation ID = new ResourceLocation(Lattice.MODID, "create/contraption_lod");
     private static ContraptionLodClient active;
 
     private final ClientLevel level;

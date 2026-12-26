@@ -60,7 +60,7 @@ public record PbrBakeProfile(
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] hash = digest.digest(cacheDescriptor().getBytes(StandardCharsets.UTF_8));
             String suffix = HexFormat.of().formatHex(hash, 0, 8);
-            return ResourceLocation.fromNamespaceAndPath(
+            return new ResourceLocation(
                     source.getNamespace(), source.getPath() + "__pbr_" + suffix
             );
         } catch (NoSuchAlgorithmException exception) {

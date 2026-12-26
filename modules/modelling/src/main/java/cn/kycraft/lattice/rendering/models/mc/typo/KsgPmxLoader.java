@@ -333,7 +333,7 @@ public class KsgPmxLoader extends PMXLoader<ZipHelper, ResourceLocation, ZipReso
     static ResourceLocation textureLocation(Object archive, String modelEntry, String textureEntry) {
         String key = Objects.requireNonNull(archive) + "\0" + Objects.requireNonNull(modelEntry) + "\0"
                 + Objects.requireNonNull(textureEntry);
-        return ResourceLocation.fromNamespaceAndPath("lattice", "textures/pmx/"
+        return new ResourceLocation("lattice", "textures/pmx/"
                 + Hashing.sha256().hashString(key, StandardCharsets.UTF_8));
     }
 

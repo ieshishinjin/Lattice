@@ -4,8 +4,8 @@ import io.netty.handler.codec.DecoderException;
 import cn.kycraft.lattice.Lattice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +18,7 @@ import java.util.UUID;
 public record ContraptionLodPayload(ResourceLocation dimension, UUID entity,
                                    @Nullable Pose pose, @Nullable ContraptionLodMesh mesh) implements CustomPacketPayload {
     public static final Type<ContraptionLodPayload> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "create/contraption_lod_full"));
+            new ResourceLocation(Lattice.MODID, "create/contraption_lod_full"), ContraptionLodPayload.class);
     static final StreamCodec<FriendlyByteBuf, ContraptionLodPayload> CODEC =
             StreamCodec.ofMember((payload, buffer) -> payload.write(buffer, true), buffer -> read(buffer, true, 1));
 
@@ -35,7 +35,7 @@ public record ContraptionLodPayload(ResourceLocation dimension, UUID entity,
     /** Previous channel, whose clients require a coarse body even when they support bogeys. */
     record Coarse(ContraptionLodPayload payload) implements CustomPacketPayload {
         static final Type<Coarse> TYPE = new Type<>(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "create/contraption_lod_bogeys"));
+                new ResourceLocation(Lattice.MODID, "create/contraption_lod_bogeys"), Coarse.class);
         static final StreamCodec<FriendlyByteBuf, Coarse> CODEC = StreamCodec.ofMember(
                 (coarse, buffer) -> coarse.payload.write(buffer, true),
                 buffer -> new Coarse(read(buffer, true, 2)));
@@ -48,7 +48,7 @@ public record ContraptionLodPayload(ResourceLocation dimension, UUID entity,
     /** Original body-only channel for clients and servers that have not updated together. */
     record Legacy(ContraptionLodPayload payload) implements CustomPacketPayload {
         static final Type<Legacy> TYPE = new Type<>(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "create/contraption_lod"));
+                new ResourceLocation(Lattice.MODID, "create/contraption_lod"), Legacy.class);
         static final StreamCodec<FriendlyByteBuf, Legacy> CODEC = StreamCodec.ofMember(
                 (legacy, buffer) -> legacy.payload.write(buffer, false),
                 buffer -> new Legacy(read(buffer, false, 2)));

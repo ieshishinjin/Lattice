@@ -199,7 +199,7 @@ public class ProxyInstance<T> implements AutoCloseable{
         ResourceLocation base = identity == null ? null : identity.key();
         ResourceLocation instanceBase = base != null
                 ? base
-                : ResourceLocation.fromNamespaceAndPath("lattice", "proxy/unresolved");
+                : new ResourceLocation("lattice", "proxy/unresolved");
         RigidPartVisualStage stage = new RigidPartVisualStage(
                 instanceBase, specs, this::machine, rootTransform(), factory);
         this.partStage = stage;
@@ -285,7 +285,7 @@ public class ProxyInstance<T> implements AutoCloseable{
     static ResourceLocation partInstanceKey(@Nullable ResourceLocation proxyKey, int index) {
         ResourceLocation base = proxyKey != null
                 ? proxyKey
-                : ResourceLocation.fromNamespaceAndPath("lattice", "proxy/unresolved");
+                : new ResourceLocation("lattice", "proxy/unresolved");
         return RigidPartVisualStage.partInstanceKey(base, index);
     }
 

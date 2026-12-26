@@ -3,7 +3,7 @@ package cn.kycraft.lattice.create;
 import io.micronaut.context.annotation.Context;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
-import net.minecraftforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.util.Lazy;
 
 /**
@@ -16,15 +16,15 @@ public final class CreateConfig implements Configurable {
 
     private static final Lazy<CreateConfig> INSTANCE = Lazy.of(() -> Lattice.getBean(CreateConfig.class));
 
-    private ModConfigSpec.BooleanValue contraptionLod;
-    private ModConfigSpec.BooleanValue multiBogeyCarriage;
-    private ModConfigSpec.BooleanValue carriageYOffset;
-    private ModConfigSpec.BooleanValue derailedOnBogeyOffsetOverflow;
-    private ModConfigSpec.BooleanValue contraptionWeatherFilter;
-    private ModConfigSpec.BooleanValue sableWeatherFilter;
+    private ForgeConfigSpec.BooleanValue contraptionLod;
+    private ForgeConfigSpec.BooleanValue multiBogeyCarriage;
+    private ForgeConfigSpec.BooleanValue carriageYOffset;
+    private ForgeConfigSpec.BooleanValue derailedOnBogeyOffsetOverflow;
+    private ForgeConfigSpec.BooleanValue contraptionWeatherFilter;
+    private ForgeConfigSpec.BooleanValue sableWeatherFilter;
 
-    private ModConfigSpec.DoubleValue maxBogeyOffset;
-    private ModConfigSpec.DoubleValue maxCarriageYOffset;
+    private ForgeConfigSpec.DoubleValue maxBogeyOffset;
+    private ForgeConfigSpec.DoubleValue maxCarriageYOffset;
 
     /** Whether carriages may capture and use more than the vanilla two bogeys. */
     public static boolean isMultiBogeyCarriageEnabled() {
@@ -73,7 +73,7 @@ public final class CreateConfig implements Configurable {
     }
 
     @Override
-    public void configureCommon(ModConfigSpec.Builder builder) {
+    public void configureCommon(ForgeConfigSpec.Builder builder) {
         multiBogeyCarriage = builder
                 .comment("Allow carriages to be assembled with more than two bogeys.",
                         "When false, assembly, persistence, sync and rendering use the vanilla two-bogey path.")

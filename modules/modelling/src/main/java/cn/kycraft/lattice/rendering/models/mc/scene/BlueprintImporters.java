@@ -29,9 +29,9 @@ public final class BlueprintImporters {
     private record Format(ResourceLocation id, Predicate<CompoundTag> matches, Decoder decoder) {}
     private static final List<Format> FORMATS=new ArrayList<>();
     static {
-        register(ResourceLocation.parse("minecraft:structure"),r->r.contains("blocks",Tag.TAG_LIST)&&r.contains("size",Tag.TAG_LIST),(r,b)->SchematicModelData.structure(r,b,0));
-        register(ResourceLocation.parse("lattice:litematic"),r->r.contains("Regions",Tag.TAG_COMPOUND),SchematicModelData::litematic);
-        register(ResourceLocation.parse("lattice:sponge"),r->r.contains("Schematic",Tag.TAG_COMPOUND)||r.contains("Width",Tag.TAG_SHORT),SpongeSchematicData::decode);
+        register(new ResourceLocation("minecraft:structure"),r->r.contains("blocks",Tag.TAG_LIST)&&r.contains("size",Tag.TAG_LIST),(r,b)->SchematicModelData.structure(r,b,0));
+        register(new ResourceLocation("lattice:litematic"),r->r.contains("Regions",Tag.TAG_COMPOUND),SchematicModelData::litematic);
+        register(new ResourceLocation("lattice:sponge"),r->r.contains("Schematic",Tag.TAG_COMPOUND)||r.contains("Width",Tag.TAG_SHORT),SpongeSchematicData::decode);
     }
     private BlueprintImporters() {}
     /**

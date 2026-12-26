@@ -2,8 +2,8 @@ package cn.kycraft.lattice.rendering.models.mc.preview;
 
 import cn.kycraft.lattice.Lattice;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -14,9 +14,9 @@ import net.minecraft.resources.ResourceLocation;
 public record PreviewClearPayload(int radius) implements CustomPacketPayload {
     /** Payload channel id. */
     public static final ResourceLocation ID =
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "preview_clear");
+            new ResourceLocation(Lattice.MODID, "preview_clear");
     /** Payload type registered with NeoForge networking. */
-    public static final CustomPacketPayload.Type<PreviewClearPayload> TYPE = new Type<>(ID);
+    public static final CustomPacketPayload.Type<PreviewClearPayload> TYPE = new Type<>(ID, PreviewClearPayload.class);
     /** Shared binary codec. */
     public static final StreamCodec<FriendlyByteBuf, PreviewClearPayload> CODEC =
             StreamCodec.of(PreviewClearPayload::write, PreviewClearPayload::read);

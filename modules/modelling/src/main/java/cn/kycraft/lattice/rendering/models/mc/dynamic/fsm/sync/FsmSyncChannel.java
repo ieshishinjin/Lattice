@@ -13,7 +13,7 @@ import cn.kycraft.lattice.registration.minecraft.payload.PayloadStage;
  */
 public final class FsmSyncChannel {
 
-    public static final PayloadReg<FsmSyncPayload> PAYLOAD = new PayloadReg<>("fsm/sync", FsmSyncPayload.CODEC)
+    public static final PayloadReg<FsmSyncPayload> PAYLOAD = new PayloadReg<>("fsm/sync", FsmSyncPayload.class, FsmSyncPayload.CODEC)
             .stage(PayloadStage.PLAY)
             .version("2")
             .client(() -> (payload, context) -> context.enqueueWork(() -> FsmSyncClient.INSTANCE.apply(payload)))

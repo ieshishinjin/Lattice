@@ -7,9 +7,9 @@ import java.util.UUID;
 
 /** Identity of the vehicle whose axle supplies a contact; the UUID belongs to its type. */
 public record RailContactOwner(ResourceLocation type, UUID id) {
-    public static final ResourceLocation CREATE_TRAIN = ResourceLocation.parse("create:train");
-    public static final ResourceLocation LOCONAUTICS_TRAIN = ResourceLocation.parse("loconautics:train");
-    public static final ResourceLocation SIMURAIL_BODY = ResourceLocation.parse("simurail:body");
+    public static final ResourceLocation CREATE_TRAIN = new ResourceLocation("create:train");
+    public static final ResourceLocation LOCONAUTICS_TRAIN = new ResourceLocation("loconautics:train");
+    public static final ResourceLocation SIMURAIL_BODY = new ResourceLocation("simurail:body");
 
     public RailContactOwner {
         Objects.requireNonNull(type);

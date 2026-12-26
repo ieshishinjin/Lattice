@@ -30,7 +30,7 @@ import java.util.function.Supplier;
  * {@link DeferredHolder}, dereferenced on first use, after registry freeze.
  * <p>
  * This is the 2.0 counterpart of the 1.0 {@code FluidReg}, on NeoForge 1.21.1 where
- * {@code ForgeFlowingFluid} was replaced by {@link BaseFlowingFluid}.
+ * {@code ForgeFlowingFluid} was replaced by {@link ForgeFlowingFluid}.
  * <p>
  * <b>The liquid block is deliberately not part of this registration.</b> {@code LiquidBlock}
  * resolves {@code getSource(false)} inside its constructor, which cannot be deferred past the
@@ -41,7 +41,7 @@ import java.util.function.Supplier;
  * @param <F> the flowing fluid class.
  */
 @CodeTemplate(generator = "Reg")
-public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFluid.Flowing> extends Reg<FluidReg<S, F>, FluidType> {
+public class FluidReg<S extends ForgeFlowingFluid.Source, F extends ForgeFlowingFluid.Flowing> extends Reg<FluidReg<S, F>, FluidType> {
 
     public static final String DEFAULT_FLOWING_SUFFIX = "_flowing";
 
@@ -53,8 +53,8 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
     private DeferredHolder<Fluid, Fluid> sourceHolder;
     private DeferredHolder<Fluid, Fluid> flowingHolder;
 
-    private Function<BaseFlowingFluid.Properties, S> sourceFactory;
-    private Function<BaseFlowingFluid.Properties, F> flowingFactory;
+    private Function<ForgeFlowingFluid.Properties, S> sourceFactory;
+    private Function<ForgeFlowingFluid.Properties, F> flowingFactory;
 
     private FluidBlockReg<?> blockReg;
     private cn.kycraft.lattice.registration.minecraft.item.ItemReg<?> bucketReg;
@@ -91,11 +91,11 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
     /* ---------------------------------------------------------------- fluid instances */
 
     /**
-     * @param sourceFactory  builds the source fluid from {@link BaseFlowingFluid.Properties}.
-     * @param flowingFactory builds the flowing fluid from {@link BaseFlowingFluid.Properties}.
+     * @param sourceFactory  builds the source fluid from {@link ForgeFlowingFluid.Properties}.
+     * @param flowingFactory builds the flowing fluid from {@link ForgeFlowingFluid.Properties}.
      */
-    public FluidReg<S, F> instances(Function<BaseFlowingFluid.Properties, S> sourceFactory,
-                                    Function<BaseFlowingFluid.Properties, F> flowingFactory) {
+    public FluidReg<S, F> instances(Function<ForgeFlowingFluid.Properties, S> sourceFactory,
+                                    Function<ForgeFlowingFluid.Properties, F> flowingFactory) {
         this.sourceFactory = sourceFactory;
         this.flowingFactory = flowingFactory;
         return this;
@@ -139,7 +139,7 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
      *
      * <pre>{@code
      * FluidReg.create("crude_oil")
-     *     .instances(BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new)
+     *     .instances(ForgeFlowingFluid.Source::new, ForgeFlowingFluid.Flowing::new)
      *     .numericProperties(2, 3, 10, 100f)
      *     .type(t -> t.viscosity(3000).density(1400).defaultBucketSounds()
      *                 .still("block/crude_oil_still").flowing("block/crude_oil_flow"));
@@ -180,7 +180,7 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
      * Attaches a default {@link net.minecraft.world.item.BucketItem} for this fluid.
      * <p>
      * The bucket is registered in the ITEM registry and wired into
-     * {@link BaseFlowingFluid.Properties#bucket} so the fluid can actually be picked up.
+     * {@link ForgeFlowingFluid.Properties#bucket} so the fluid can actually be picked up.
      *
      * @param name the item registration name, relative to the {@link FluidReg} namespace.
      */
@@ -189,7 +189,7 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
     }
 
     /**
-     * Attaches a custom bucket item and wires it into {@link BaseFlowingFluid.Properties#bucket}.
+     * Attaches a custom bucket item and wires it into {@link ForgeFlowingFluid.Properties#bucket}.
      *
      * @param bucket the item registration to attach.
      */
@@ -228,9 +228,9 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
 
     private void registerFluids(RegisterStageContext context) {
         ResourceLocation sid = applyProperties(ResourceLocation.class,
-                ResourceLocation.fromNamespaceAndPath("minecraft", sourceName));
+                new ResourceLocation("minecraft", sourceName));
         ResourceLocation fid = applyProperties(ResourceLocation.class,
-                ResourceLocation.fromNamespaceAndPath("minecraft", flowingName));
+                new ResourceLocation("minecraft", flowingName));
         this.sourceId = sid;
         this.flowingId = fid;
 
@@ -245,7 +245,7 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
             Supplier<Fluid> sourceSupplier = () -> sourceHolder.get();
             Supplier<Fluid> flowingSupplier = () -> flowingHolder.get();
 
-            BaseFlowingFluid.Properties fluidProperties = new BaseFlowingFluid.Properties(
+            ForgeFlowingFluid.Properties fluidProperties = new ForgeFlowingFluid.Properties(
                     typeSupplier,
                     sourceSupplier,
                     flowingSupplier
@@ -256,7 +256,7 @@ public class FluidReg<S extends BaseFlowingFluid.Source, F extends BaseFlowingFl
                     .tickRate(tickRate)
                     .explosionResistance(explosionResistance);
 
-            // Both suppliers are evaluated lazily by BaseFlowingFluid:
+            // Both suppliers are evaluated lazily by ForgeFlowingFluid:
             // getBucket() and createLegacyBlock() run when a fluid is placed or picked up,
             // which is always after the BLOCK and ITEM registries are frozen. Without these,
             // the fluid places air and a bucket returns Items.AIR.

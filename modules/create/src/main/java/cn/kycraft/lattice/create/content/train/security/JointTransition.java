@@ -14,7 +14,7 @@ public record JointTransition(long sequence, boolean previous, boolean current)
         implements TrainSignalMessage {
     /** Namespaced message type for an insulated-joint level transition. */
     public static final ResourceLocation TYPE =
-            ResourceLocation.fromNamespaceAndPath("lattice", "insulated_joint_transition");
+            new ResourceLocation("lattice", "insulated_joint_transition");
 
     /**
      * Creates an indication change from the previous level to the current level.

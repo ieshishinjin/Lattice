@@ -257,7 +257,7 @@ public abstract class RegTypeHandler<T> implements TypeHandler<T> {
 
             if (rawId.indexOf(':') >= 0 && (context.isStrict() || !namespace.equals("minecraft"))) {
                 reg.withProperty(ResourceLocation.class,
-                    loc -> ResourceLocation.fromNamespaceAndPath(namespace, loc.getPath()));
+                    loc -> new ResourceLocation(namespace, loc.getPath()));
             }
 
             String registryGroupId = resolveRegistryGroup(definition);

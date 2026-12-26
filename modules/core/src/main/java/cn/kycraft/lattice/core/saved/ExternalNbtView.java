@@ -7,14 +7,14 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 import org.slf4j.Logger;
 
@@ -628,7 +628,7 @@ public final class ExternalNbtView<T> {
             byte[] bytes)
             implements CustomPacketPayload {
         static final Type<Part> TYPE =
-                new Type<>(ResourceLocation.parse("lattice:external_nbt_view"));
+                new Type<>(new ResourceLocation("lattice:external_nbt_view"), Part.class);
 
         @Override
         public Type<Part> type() {
@@ -636,7 +636,7 @@ public final class ExternalNbtView<T> {
         }
     }
 
-    static StreamCodec<RegistryFriendlyByteBuf, Part> codec() {
+    static StreamCodec<FriendlyByteBuf, Part> codec() {
         return StreamCodec.of(
                 (b, p) -> {
                     b.writeResourceLocation(p.document);

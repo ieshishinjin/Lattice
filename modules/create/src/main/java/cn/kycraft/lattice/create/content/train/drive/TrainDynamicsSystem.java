@@ -26,7 +26,7 @@ public final class TrainDynamicsSystem extends TrainDeviceSystem {
      */
     public static final TrainDeviceSystemType<TrainDynamicsSystem> TYPE =
             TrainDeviceSystemType.of(
-                    ResourceLocation.fromNamespaceAndPath("lattice", "train_dynamics"),
+                    new ResourceLocation("lattice", "train_dynamics"),
                     TrainDynamicsSystem::new);
 
     /**

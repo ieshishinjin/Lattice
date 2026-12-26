@@ -11,12 +11,12 @@ import cn.kycraft.lattice.registration.core.ResourceLocationModifiers;
 import cn.kycraft.lattice.registration.minecraft.payload.PayloadStage;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.handling.DirectionalPayloadHandler;
-import net.neoforged.neoforge.network.handling.IPayloadHandler;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import cn.kycraft.lattice.compat.network.DirectionalPayloadHandler;
+import cn.kycraft.lattice.compat.network.IPayloadHandler;
+import cn.kycraft.lattice.compat.network.PayloadRegistrar;
 import org.slf4j.Logger;
 
 import java.util.function.Supplier;
@@ -52,17 +52,19 @@ public class PayloadReg<T extends CustomPacketPayload> extends Reg<PayloadReg<T>
 
     private final Supplier<StreamCodec<FriendlyByteBuf, T>> codec;
     private CustomPacketPayload.Type<T> entry;
+    private final Class<T> payloadClass;
     private Supplier<IPayloadHandler<T>> serverHandlerSupplier;
     private Supplier<IPayloadHandler<T>> clientHandlerSupplier;
 
     /** Creates a payload registration from a concrete codec. */
-    public PayloadReg(String name, StreamCodec<FriendlyByteBuf, T> codec) {
-        this(name, ()->codec);
+    public PayloadReg(String name, Class<T> payloadClass, StreamCodec<FriendlyByteBuf, T> codec) {
+        this(name, payloadClass, ()->codec);
     }
 
     /** Creates a payload registration from a lazily resolved codec. */
-    public PayloadReg(String name, Supplier<StreamCodec<FriendlyByteBuf, T>> codec) {
+    public PayloadReg(String name, Class<T> payloadClass, Supplier<StreamCodec<FriendlyByteBuf, T>> codec) {
         this.name = name;
+        this.payloadClass = payloadClass;
         this.codec = codec;
     }
 
@@ -117,13 +119,13 @@ public class PayloadReg<T extends CustomPacketPayload> extends Reg<PayloadReg<T>
 
     private synchronized void ensureEntry() {
         if(this.entry == null) {
-            ResourceLocation location = transform(ResourceLocationModifiers.ID, ResourceLocation.fromNamespaceAndPath("minecraft",name));
+            ResourceLocation location = transform(ResourceLocationModifiers.ID, new ResourceLocation("minecraft",name));
             if(location.getNamespace().equals("minecraft")) {
                 throw new IllegalStateException(
                         "Payload '" + name + "' resolved to the reserved 'minecraft' namespace — register it into a "
                         + "registration tree that supplies a namespace (e.g. registry.register(...) / .setParent(...))");
             }
-            this.entry = new CustomPacketPayload.Type<>(location);
+            this.entry = new CustomPacketPayload.Type<>(location, payloadClass);
         }
     }
 

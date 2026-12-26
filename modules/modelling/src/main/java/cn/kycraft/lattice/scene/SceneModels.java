@@ -68,7 +68,7 @@ public final class SceneModels implements AutoCloseable {
 
     private SceneModels(ClientLevel level) {
         this.level = java.util.Objects.requireNonNull(level);
-        id = ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "scene/models/" + IDS.incrementAndGet());
+        id = new ResourceLocation(Lattice.MODID, "scene/models/" + IDS.incrementAndGet());
         scope = RenderPipelineScope.create(id);
         scope.world(RenderPipelineDescriptor.builder(id, RenderPhase.AFTER_BLOCK_ENTITIES).build(), this::render);
         ACTIVE.add(this);

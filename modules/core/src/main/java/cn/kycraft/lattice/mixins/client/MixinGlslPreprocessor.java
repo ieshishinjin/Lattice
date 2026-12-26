@@ -21,7 +21,7 @@ public class MixinGlslPreprocessor {
     @Redirect(method = "processImports", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/preprocessor/GlslPreprocessor;applyImport(ZLjava/lang/String;)Ljava/lang/String;"))
     private String lattice$applyImport(GlslPreprocessor instance, boolean pIsVertex, String pImport) {
         boolean debug = Boolean.getBoolean("lattice.debugShaderImports");
-        ResourceLocation rl = ResourceLocation.parse(pImport);
+        ResourceLocation rl = new ResourceLocation(pImport);
         if (!rl.getNamespace().equals(Lattice.MODID))
             return instance.applyImport(pIsVertex, pImport);
         rl = ResourceLocation.tryBuild(Lattice.MODID, "shaders/" + rl.getPath());

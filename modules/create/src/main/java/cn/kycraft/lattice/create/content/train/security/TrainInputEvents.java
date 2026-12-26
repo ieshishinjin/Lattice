@@ -293,6 +293,6 @@ public final class TrainInputEvents {
 
     private static <T> CarriageEventBus.Type<T> type(String id, Class<T> value, boolean retained) {
         return new CarriageEventBus.Type<>(
-                ResourceLocation.fromNamespaceAndPath("lattice", id), value, retained);
+                new ResourceLocation("lattice", id), value, retained);
     }
 }

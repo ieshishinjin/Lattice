@@ -91,7 +91,7 @@ public final class FmtBinaryLoader implements ModelLoader<byte[], ResourceLocati
     }
 
     private BufferedImage readExternalTexture(ResourceLocation textureId) {
-        ResourceLocation imageLocation = ResourceLocation.fromNamespaceAndPath(textureId.getNamespace(),
+        ResourceLocation imageLocation = new ResourceLocation(textureId.getNamespace(),
                 "textures/" + textureId.getPath() + ".png");
         try (InputStream stream = Minecraft.getInstance().getResourceManager()
                 .getResourceOrThrow(imageLocation).open()) {

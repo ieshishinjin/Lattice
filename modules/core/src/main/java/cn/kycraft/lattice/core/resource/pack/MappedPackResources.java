@@ -71,7 +71,7 @@ public final class MappedPackResources implements PackResources {
         for (String path : entries.keySet()) {
             if (!path.startsWith(root)) continue;
             String relative = path.substring(root.length());
-            if (ResourcePaths.contains(prefix, relative)) output.accept(ResourceLocation.fromNamespaceAndPath(namespace, relative), supplier(path));
+            if (ResourcePaths.contains(prefix, relative)) output.accept(new ResourceLocation(namespace, relative), supplier(path));
         }
     }
     @Override public Set<String> getNamespaces(PackType type) {

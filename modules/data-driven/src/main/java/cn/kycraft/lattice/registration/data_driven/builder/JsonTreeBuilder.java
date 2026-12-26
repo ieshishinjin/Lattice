@@ -112,7 +112,7 @@ public class JsonTreeBuilder {
 
         JsonRegistryGroup rootGroup = new JsonRegistryGroup(modId + ":json_root");
         rootGroup.withProperty(ResourceLocation.class,
-            loc -> ResourceLocation.fromNamespaceAndPath(modId, loc.getPath()));
+            loc -> new ResourceLocation(modId, loc.getPath()));
         RegBuildContext context = new RegBuildContext(modId, rootGroup);
 
         // Index files are pure manifests: each lists content files per domain through its

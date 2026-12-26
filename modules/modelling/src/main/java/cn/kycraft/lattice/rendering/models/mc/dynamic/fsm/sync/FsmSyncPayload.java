@@ -7,9 +7,9 @@ import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.codec.*;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.function.*;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.Id;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 
@@ -22,7 +22,7 @@ import java.util.List;
  *
  * <p>The public fields use the pure {@link Id} (machineId) + a dimension {@code String} (matching
  * {@link FsmSyncKey}); the {@link Head} wire record keeps {@link ResourceLocation} for both so the
- * {@code ResourceLocation.STREAM_CODEC} wire format is byte-identical (no protocol bump) — the Id↔RL
+ * {@code ByteBufCodecs.RESOURCE_LOCATION} wire format is byte-identical (no protocol bump) — the Id↔RL
  * conversion happens in {@link #head()} / the decode lambda.
  *
  * @param machineId           definition id of the machine
@@ -145,8 +145,8 @@ public record FsmSyncPayload(
     ) {
 
         private static final StreamCodec<FriendlyByteBuf, Head> CODEC = StreamCodec.composite(
-                ResourceLocation.STREAM_CODEC, Head::machineId,
-                ResourceLocation.STREAM_CODEC, Head::dimension,
+                ByteBufCodecs.RESOURCE_LOCATION, Head::machineId,
+                ByteBufCodecs.RESOURCE_LOCATION, Head::dimension,
                 ByteBufCodecs.VAR_LONG, Head::ownerDiscriminator,
                 ByteBufCodecs.VAR_INT, Head::version,
                 ByteBufCodecs.VAR_INT, Head::definitionHash,
@@ -156,7 +156,7 @@ public record FsmSyncPayload(
     }
 
     private Head head() {
-        return new Head(toRl(machineId), ResourceLocation.parse(dimension), ownerDiscriminator, version, definitionHash, force);
+        return new Head(toRl(machineId), new ResourceLocation(dimension), ownerDiscriminator, version, definitionHash, force);
     }
 
     public static final StreamCodec<FriendlyByteBuf, FsmSyncPayload> CODEC = StreamCodec.composite(
@@ -169,7 +169,7 @@ public record FsmSyncPayload(
     );
 
     private static ResourceLocation toRl(Id id) {
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath());
+        return new ResourceLocation(id.getNamespace(), id.getPath());
     }
 
     private static Id toId(ResourceLocation rl) {

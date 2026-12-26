@@ -164,6 +164,6 @@ public final class ItemModelRenderer extends BlockEntityWithoutLevelRenderer {
     /** Stable instance key per item; the item is the identity, not the stack. */
     private static ResourceLocation instanceLoc(Item item) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        return ResourceLocation.fromNamespaceAndPath("lattice", "item/" + id.getNamespace() + "/" + id.getPath());
+        return new ResourceLocation("lattice", "item/" + id.getNamespace() + "/" + id.getPath());
     }
 }

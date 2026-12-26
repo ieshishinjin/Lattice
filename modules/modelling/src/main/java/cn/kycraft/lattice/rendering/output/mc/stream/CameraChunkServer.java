@@ -2,12 +2,12 @@ package cn.kycraft.lattice.rendering.output.mc.stream;
 
 import com.mojang.logging.LogUtils;
 import io.netty.buffer.Unpooled;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 import java.util.*;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.network.protocol.Packet;
@@ -107,7 +107,7 @@ public final class CameraChunkServer {
         Subscription(ServerPlayer player, CameraChunkRequest request) {
             this.player = player; this.level = player.serverLevel(); this.request = request;
             lastRequest = player.server.getTickCount();
-            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new RegistryFriendlyByteBuf(b, level.registryAccess()));
+            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new FriendlyByteBuf(b, level.registryAccess()));
             // Near-to-far rings, including one light/meshing neighbour around the requested view.
             for (int r = 0; r <= request.radius() + 1; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++)
                 if (Math.max(Math.abs(dx), Math.abs(dz)) == r) ticketQueue.add(ChunkPos.asLong(request.x() + dx, request.z() + dz));
@@ -130,7 +130,7 @@ public final class CameraChunkServer {
                 if (chunk == null || !chunk.isLightCorrect()) continue;
                 var performance = cn.kycraft.lattice.rendering.output.profile.CameraChunkSnapshotEvent.start();
                 var packet = new ClientboundLevelChunkWithLightPacket(chunk, source.getLightEngine(), null, null);
-                var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
+                var buffer = new FriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
                 try {
                     ClientboundLevelChunkWithLightPacket.STREAM_CODEC.encode(buffer, packet);
                     int length = buffer.readableBytes();

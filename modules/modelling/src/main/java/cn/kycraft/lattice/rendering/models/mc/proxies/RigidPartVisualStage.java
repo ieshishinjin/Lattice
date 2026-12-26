@@ -674,7 +674,7 @@ public final class RigidPartVisualStage implements AutoCloseable {
     }
 
     static ResourceLocation partInstanceKey(ResourceLocation proxyKey, String partId) {
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 proxyKey.getNamespace(), proxyKey.getPath() + "/part/" + partId);
     }
 

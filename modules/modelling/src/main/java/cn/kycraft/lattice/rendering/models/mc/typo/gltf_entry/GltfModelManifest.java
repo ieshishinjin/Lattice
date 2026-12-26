@@ -80,7 +80,7 @@ public record GltfModelManifest(Vector3f modelScale, ResourceLocation ragdollCon
         String path = modelLocation.getPath();
         int extension = path.lastIndexOf('.');
         String base = extension < 0 ? path : path.substring(0, extension);
-        return ResourceLocation.fromNamespaceAndPath(modelLocation.getNamespace(), base + ".gltf.json");
+        return new ResourceLocation(modelLocation.getNamespace(), base + ".gltf.json");
     }
 
     private static final class Input {

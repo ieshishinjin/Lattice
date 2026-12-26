@@ -120,9 +120,9 @@ public final class McJavaEntityModels {
             ResourceLocation id = DEFINITIONS_PATH.fileToId(file).withSuffix(".java");
             try (Reader reader = entry.getValue().openAsReader()) {
                 JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
-                ResourceLocation model = ResourceLocation.parse(GsonHelper.getAsString(json, "model"));
+                ResourceLocation model = new ResourceLocation(GsonHelper.getAsString(json, "model"));
                 String layer = GsonHelper.getAsString(json, "layer", "main");
-                ResourceLocation texture = ResourceLocation.parse(GsonHelper.getAsString(json, "texture"));
+                ResourceLocation texture = new ResourceLocation(GsonHelper.getAsString(json, "texture"));
                 ModelLayerLocation location = new ModelLayerLocation(model, layer);
                 definitions.put(id, new Definition(layers -> layers.bakeLayer(location), texture, 0, 0));
             } catch (IOException | RuntimeException failure) {

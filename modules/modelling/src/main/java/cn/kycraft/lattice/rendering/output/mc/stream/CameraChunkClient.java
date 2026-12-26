@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.SectionPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData;
 import net.minecraft.world.level.ChunkPos;
@@ -19,8 +19,8 @@ import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.LevelEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PayloadChannel;
 import java.util.*;
 import cn.kycraft.lattice.mixins.modelling.WorldViewConnectionAccessor;
 import net.minecraft.network.protocol.game.GameProtocols;
@@ -85,7 +85,7 @@ public final class CameraChunkClient {
                     ((WorldViewLevelDataAccessor) main.getLevelData()).lattice$isFlat());
             level = new ClientLevel(mc.getConnection(), data, main.dimension(), main.dimensionTypeRegistration(), radius,
                     0, mc::getProfiler, renderer, main.isDebug(), ((WorldViewBiomeAccessor) main.getBiomeManager()).lattice$seed());
-            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new RegistryFriendlyByteBuf(b, level.registryAccess()));
+            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new FriendlyByteBuf(b, level.registryAccess()));
             SESSIONS.put(id, this);
         }
         /**
@@ -116,7 +116,7 @@ public final class CameraChunkClient {
             lastEntityVisualTick = tick;
             long now = System.nanoTime();
             if (!subscribed || now - lastRequest > 5_000_000_000L) {
-                if (!NetworkRegistry.hasChannel(Minecraft.getInstance().getConnection(), CameraChunkChannel.REQUEST.getEntry().id()))
+                if (!PayloadChannel.hasChannel(Minecraft.getInstance().getConnection(), CameraChunkChannel.REQUEST.getEntry().id()))
                     throw new IllegalStateException("Server does not support independent camera chunk subscriptions");
                 PacketDistributor.sendToServer(request(true)); subscribed = true; lastRequest = now;
             }
@@ -158,7 +158,7 @@ public final class CameraChunkClient {
             byte[] packetBytes = assembly.accept(fragment);
             if (packetBytes == null) return;
             assembling.remove(fragment.sequence());
-            var buffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(packetBytes), level.registryAccess());
+            var buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(packetBytes), level.registryAccess());
             try {
                 var packet = ClientboundLevelChunkWithLightPacket.STREAM_CODEC.decode(buffer);
                 if (packet.getX() != fragment.x() || packet.getZ() != fragment.z() || buffer.isReadable())

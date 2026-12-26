@@ -194,7 +194,7 @@ public class BlockEntityTypeHandler implements TypeHandler<BlockEntityDef> {
                 EffectiveId.of(context.hostModId(), definition.parentBlockId())
         );
         if (parent == null) return List.of();
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+        ResourceLocation id = new ResourceLocation(
                 parent.getNamespace(),
                 parent.getPath() + "_be"
         );

@@ -45,7 +45,7 @@ import org.joml.Matrix4fStack;
 import java.util.List;
 
 public final class ContraptionSurfaceMistRenderer {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "weather/contraption_mist");
+    private static final ResourceLocation ID = new ResourceLocation(Lattice.MODID, "weather/contraption_mist");
     private static final int MAX_QUADS = 24_000;
     private static final int MAX_MIST_PUFFS = 2048;
     private static final int BORDER_STRIDE = 4096;

@@ -120,7 +120,7 @@ public final class PhysicsCommands {
             context.getSource().sendFailure(Component.literal("ragdolls require a client level"));
             return 0;
         }
-        ResourceLocation instanceId = ResourceLocation.fromNamespaceAndPath("lattice",
+        ResourceLocation instanceId = new ResourceLocation("lattice",
                 "command_" + INSTANCE_COUNTER.incrementAndGet());
         Vec3 position = player.position();
         var request = new MinecraftRagdollDeployments.Request(

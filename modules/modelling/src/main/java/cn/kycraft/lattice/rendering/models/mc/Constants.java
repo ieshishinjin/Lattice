@@ -88,7 +88,7 @@ public class Constants {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final RenderPipelineScope CLIENT_RENDER_PIPELINES = RenderPipelineScope.create(
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "client_render_lifetime")
+            new ResourceLocation(Lattice.MODID, "client_render_lifetime")
     );
     private static final RenderStateShard.LightmapStateShard MODEL_LIGHTMAP = new RenderStateShard.LightmapStateShard(true) {
         @Override
@@ -131,7 +131,7 @@ public class Constants {
     @SubscribeEvent
     public static void onRegisterRenderPipelines(RegisterRenderPipelinesEvent event) {
         RenderPipelineRegistrar pipelines = event.registrar(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "builtin_rendering")
+                new ResourceLocation(Lattice.MODID, "builtin_rendering")
         );
         BillboardEffects.initialize(pipelines);
         cn.kycraft.lattice.rendering.models.mc.dynamic.ModelParticleRuntime.initialize(pipelines);
@@ -142,17 +142,17 @@ public class Constants {
         cn.kycraft.lattice.rendering.effect.builtin.weather.WeatherFilters.initialize(pipelines);
         cn.kycraft.lattice.scene.SceneProps.initialize(pipelines);
         RenderPipelineDescriptor opaque = RenderPipelineDescriptor.builder(
-                        ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "models_opaque"),
+                        new ResourceLocation(Lattice.MODID, "models_opaque"),
                         RenderPhase.AFTER_BLOCK_ENTITIES)
                 .priority(0)
                 .build();
         RenderPipelineDescriptor mask = RenderPipelineDescriptor.builder(
-                        ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "models_mask"),
+                        new ResourceLocation(Lattice.MODID, "models_mask"),
                         RenderPhase.AFTER_BLOCK_ENTITIES)
                 .priority(1)
                 .build();
         RenderPipelineDescriptor translucent = RenderPipelineDescriptor.builder(
-                        ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "models_translucent"),
+                        new ResourceLocation(Lattice.MODID, "models_translucent"),
                         RenderPhase.AFTER_TRANSLUCENT_BLOCKS)
                 .priority(0)
                 .build();
@@ -160,7 +160,7 @@ public class Constants {
         pipelines.world(mask, context -> renderModels(context, ModelRenderPass.MASK, false, false));
         pipelines.world(translucent, context -> renderModels(context, ModelRenderPass.TRANSLUCENT, false, true));
         pipelines.world(RenderPipelineDescriptor.builder(
-                ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "world_ui"), RenderPhase.AFTER_LEVEL)
+                new ResourceLocation(Lattice.MODID, "world_ui"), RenderPhase.AFTER_LEVEL)
                 .build(), context -> {
                     if (UI_BACKEND != null) UI_BACKEND.renderWorld(context);
                 });

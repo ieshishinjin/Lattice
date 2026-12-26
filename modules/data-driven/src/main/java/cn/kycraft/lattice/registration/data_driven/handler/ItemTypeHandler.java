@@ -61,7 +61,7 @@ public class ItemTypeHandler extends RegTypeHandler<ItemDef> {
     @Override
     protected ResourceLocation resolveCreativeTab(ItemDef definition) {
         String tab = DataJson.creativeTab(definition.properties());
-        return tab == null ? null : ResourceLocation.parse(tab);
+        return tab == null ? null : new ResourceLocation(tab);
     }
 
     @Override

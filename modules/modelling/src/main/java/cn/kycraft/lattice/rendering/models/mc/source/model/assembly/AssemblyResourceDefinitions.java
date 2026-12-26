@@ -35,7 +35,7 @@ public final class AssemblyResourceDefinitions {
         for (var entry : new TreeMap<>(resources).entrySet()) {
             var location = entry.getKey();
             String path = location.getPath().substring(DIRECTORY.length() + 1, location.getPath().length() - 5);
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(location.getNamespace(), path);
+            ResourceLocation id = new ResourceLocation(location.getNamespace(), path);
             try (var reader = entry.getValue().openAsReader()) {
                 output.put(id, build(GSON.fromJson(reader, Definition.class)));
             } catch (IOException | RuntimeException failure) {
@@ -71,7 +71,7 @@ public final class AssemblyResourceDefinitions {
 
     private static McModelAssemblies.Reference reference(Part part) {
         if (part.model == null || part.model.isBlank()) throw new IllegalArgumentException("model resource required");
-        return new McModelAssemblies.Reference(ResourceLocation.parse(part.model), part.modelName);
+        return new McModelAssemblies.Reference(new ResourceLocation(part.model), part.modelName);
     }
     private static void configure(Part input, ModelAssemblyDefinition.PartBuilder part) {
         input.boneMappings.forEach(part::mapBone);

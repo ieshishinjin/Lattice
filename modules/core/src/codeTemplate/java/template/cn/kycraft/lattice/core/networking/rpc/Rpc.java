@@ -3,9 +3,9 @@ package template.cn.kycraft.lattice.core.networking.rpc;
 import cn.kycraft.lattice.core.networking.rpc.RpcApi;
 import cn.kycraft.lattice.internal.generator.annotations.CodeTemplate;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 import java.util.concurrent.CompletableFuture;
 

@@ -899,7 +899,7 @@ public final class McModelHandle {
      * @return derived instance identifier
      */
     public static ResourceLocation fsmInstanceLoc(ResourceLocation modelLoc, long ownerDiscriminator) {
-        return ResourceLocation.fromNamespaceAndPath(modelLoc.getNamespace(), "fsm_" + ownerDiscriminator);
+        return new ResourceLocation(modelLoc.getNamespace(), "fsm_" + ownerDiscriminator);
     }
 
     /**

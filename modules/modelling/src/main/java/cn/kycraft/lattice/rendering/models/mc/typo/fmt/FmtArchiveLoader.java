@@ -70,7 +70,7 @@ public final class FmtArchiveLoader implements ModelLoader<ZipHelper, ResourceLo
                 image = ImageIO.read(new ByteArrayInputStream(bytes(texture.buffer())));
                 if (image != null) {
                     width = image.getWidth(); height = image.getHeight();
-                    location = ResourceLocation.fromNamespaceAndPath(identifier.getNamespace(), "fmt/" + Integer.toHexString(identifier.hashCode()));
+                    location = new ResourceLocation(identifier.getNamespace(), "fmt/" + Integer.toHexString(identifier.hashCode()));
                     source = Pair.of(location, image); Constants.TEXTURE_BASIC.load(source);
                 }
             } catch (Exception ignored) { }

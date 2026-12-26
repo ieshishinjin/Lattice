@@ -72,7 +72,7 @@ public class BlockTypeHandler extends RegTypeHandler<BlockDef> {
     @Override
     protected ResourceLocation resolveCreativeTab(BlockDef definition) {
         String tab = DataJson.creativeTab(definition.itemProperties());
-        return tab == null ? null : ResourceLocation.parse(tab);
+        return tab == null ? null : new ResourceLocation(tab);
     }
 
     @Override

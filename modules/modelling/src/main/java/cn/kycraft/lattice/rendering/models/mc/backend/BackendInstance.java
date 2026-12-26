@@ -41,7 +41,7 @@ public class BackendInstance implements AutoCloseable {
 
     /** Resource location of the transform-feedback skinning program. */
     public static final ResourceLocation SKINNING_PROGRAM_LOCATION =
-            ResourceLocation.parse("lattice:shaders/ksg_skinning.transform.glsl");
+            new ResourceLocation("lattice:shaders/ksg_skinning.transform.glsl");
 
     @Getter
     private final ModelInstance model;

@@ -35,7 +35,7 @@ public final class ModelParticleRuntime {
     public static final String MODULE_ID = "lattice:model_emitters";
     private static final double STEP = 1.0 / 120.0;
     private static final Map<EmitterModule, Boolean> MODULES = new WeakHashMap<>();
-    private static final ResourceLocation DOT = ResourceLocation.parse("lattice:textures/particle/model_dot.png");
+    private static final ResourceLocation DOT = new ResourceLocation("lattice:textures/particle/model_dot.png");
     private static final Map<ResourceLocation, ResourceLocation> TEXTURES = new java.util.concurrent.ConcurrentHashMap<>();
     private static boolean initialized;
     private static int lastVisibleCount;
@@ -106,7 +106,7 @@ public final class ModelParticleRuntime {
      */
     public static synchronized void initialize(RenderPipelineRegistrar registrar) {
         if (initialized) return;
-        registrar.world(RenderPipelineDescriptor.builder(ResourceLocation.parse("lattice:effects/model_emitters"), RenderPhase.AFTER_PARTICLES)
+        registrar.world(RenderPipelineDescriptor.builder(new ResourceLocation("lattice:effects/model_emitters"), RenderPhase.AFTER_PARTICLES)
                 .draw(draw -> draw.vertexFormat(DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP)
                         .primitiveMode(VertexFormat.Mode.QUADS).bufferSize(32768).sortOnUpload(true)
                         .shaderState(RenderStateShard.POSITION_COLOR_TEX_LIGHTMAP_SHADER)
@@ -297,11 +297,11 @@ public final class ModelParticleRuntime {
      */
     public static ResourceLocation textureLocation(String value) {
         if (value == null || value.isBlank()) return DOT;
-        ResourceLocation id = ResourceLocation.parse(value);
+        ResourceLocation id = new ResourceLocation(value);
         String path = id.getPath();
         if (!path.startsWith("textures/")) path = "textures/" + path;
         if (!path.endsWith(".png")) path += ".png";
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path);
+        return new ResourceLocation(id.getNamespace(), path);
     }
 
     private static void render(WorldRenderPipelineContext context) {

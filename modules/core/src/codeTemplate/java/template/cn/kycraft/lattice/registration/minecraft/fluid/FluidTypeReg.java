@@ -114,7 +114,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
      * @param texturePath the still sprite, relative to the registration namespace.
      */
     public FluidTypeReg<T> still(String texturePath) {
-        this.stillTexture = ResourceLocation.parse(texturePath);
+        this.stillTexture = new ResourceLocation(texturePath);
         this.relativeStill = true;
         return this;
     }
@@ -126,7 +126,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
     }
 
     public FluidTypeReg<T> flowing(String texturePath) {
-        this.flowingTexture = ResourceLocation.parse(texturePath);
+        this.flowingTexture = new ResourceLocation(texturePath);
         this.relativeFlowing = true;
         return this;
     }
@@ -138,7 +138,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
     }
 
     public FluidTypeReg<T> overlay(String texturePath) {
-        this.overlayTexture = ResourceLocation.parse(texturePath);
+        this.overlayTexture = new ResourceLocation(texturePath);
         this.relativeOverlay = true;
         return this;
     }
@@ -171,7 +171,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
     }
 
     private static ResourceLocation prefix(ResourceLocation id, ResourceLocation path) {
-        return path == null ? null : ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path.getPath());
+        return path == null ? null : new ResourceLocation(id.getNamespace(), path.getPath());
     }
 
     /* ---------------------------------------------------------------- type properties */

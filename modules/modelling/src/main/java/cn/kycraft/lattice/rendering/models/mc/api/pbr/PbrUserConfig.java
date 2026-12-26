@@ -20,7 +20,7 @@ import java.util.Locale;
 public final class PbrUserConfig {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = GsonBindings.builder().setPrettyPrinting().create();
-    private static final ResourceLocation RULE_ID = ResourceLocation.parse("lattice:user_config");
+    private static final ResourceLocation RULE_ID = new ResourceLocation("lattice:user_config");
     private static final String FILE_NAME = "lattice-pbr.json";
     private static volatile ConfigInput config = GSON.fromJson(defaultConfig(), ConfigInput.class);
 

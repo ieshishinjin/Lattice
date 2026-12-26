@@ -25,7 +25,7 @@ public final class TrainCircuitProfiles {
 
     /** Built-in profile ID that preserves the circuit's default constraints. */
     public static final ResourceLocation BASIC =
-            ResourceLocation.fromNamespaceAndPath("lattice", "basic");
+            new ResourceLocation("lattice", "basic");
     private static final Map<ResourceLocation, Profile> REGISTRY = new LinkedHashMap<>();
 
     static {

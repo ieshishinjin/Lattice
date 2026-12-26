@@ -38,10 +38,10 @@ public final class CloudEffects {
         if (pipeline != null && pipeline.isActive()) return;
         renderer = new CloudEffectRenderer();
         skyPipeline = registrar.world(RenderPipelineDescriptor.builder(
-                        ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "effects/sky_clouds"), RenderPhase.AFTER_WEATHER)
+                        new ResourceLocation(Lattice.MODID, "effects/sky_clouds"), RenderPhase.AFTER_WEATHER)
                 .priority(499).build(), renderer::renderSky);
         pipeline = registrar.effects(RenderPipelineDescriptor.builder(
-                        ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "effects/cumulonimbus"), RenderPhase.AFTER_WEATHER)
+                        new ResourceLocation(Lattice.MODID, "effects/cumulonimbus"), RenderPhase.AFTER_WEATHER)
                 .priority(500).build(), true, renderer);
     }
 

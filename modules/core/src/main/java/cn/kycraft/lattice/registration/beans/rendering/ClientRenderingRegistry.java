@@ -17,7 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.slf4j.Logger;
 
 import java.util.function.Supplier;
@@ -27,10 +27,10 @@ import java.util.function.Supplier;
 @BeanOnlyIn.Client
 public class ClientRenderingRegistry implements RenderingRegistry, Configurable {
     protected Logger LOGGER = LogUtils.getLogger();
-    protected ModConfigSpec.BooleanValue IGNORE_BLOCK_ENTITY_RENDERER;
+    protected ForgeConfigSpec.BooleanValue IGNORE_BLOCK_ENTITY_RENDERER;
 
     @Override
-    public void configureClient(ModConfigSpec.Builder builder) {
+    public void configureClient(ForgeConfigSpec.Builder builder) {
         IGNORE_BLOCK_ENTITY_RENDERER = builder
                 .comment("Disable the registration of block entity renderers.")
                 .define("ignore_block_entity_renderer", false);

@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.registration.stages;
 
 import net.minecraft.Util;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import cn.kycraft.lattice.compat.network.PayloadRegistrar;
 
 import java.util.function.Function;
 

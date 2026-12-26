@@ -23,9 +23,9 @@ import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.ChunkWatchEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.TickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.PayloadChannel;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -193,7 +193,7 @@ public final class MinecraftModelCollisions {
     }
 
     private static void send(ServerPlayer player, ModelCollisionPayload payload) {
-        if (NetworkRegistry.hasChannel(player.connection, ModelCollisionPayload.TYPE.id())) {
+        if (PayloadChannel.hasChannel(player.connection, ModelCollisionPayload.TYPE.id())) {
             PacketDistributor.sendToPlayer(player, payload);
         }
     }

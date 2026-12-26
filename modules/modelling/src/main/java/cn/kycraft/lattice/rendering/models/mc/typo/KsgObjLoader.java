@@ -91,7 +91,7 @@ public class KsgObjLoader extends ObjModelLoader<String, ResourceLocation, Strin
      */
     public static FlatMesh loadFlatMesh(String objSource, String mtlSource, Function<String, Float> kindResolver) {
         var loader = new FlatLoader(mtlSource, kindResolver);
-        loader.load(ResourceLocation.fromNamespaceAndPath("lattice", "flat_mesh"), objSource);
+        loader.load(new ResourceLocation("lattice", "flat_mesh"), objSource);
         return loader.result;
     }
 

@@ -124,7 +124,7 @@ public abstract class MinecraftDeferRegistryReg<S extends Reg<S, T>, R, T extend
     public ResourceLocation resolveId() {
         ResourceLocation id = transform(
                 ResourceLocationModifiers.ID,
-                ResourceLocation.fromNamespaceAndPath("minecraft", name)
+                new ResourceLocation("minecraft", name)
         );
         return applyProperties(ResourceLocation.class, id);
     }

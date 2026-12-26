@@ -20,12 +20,12 @@ public final class AnimationCapabilities {
 
     /** Block capability used to expose animation hosts from block entities. */
     public static final BlockCapability<AnimationHost, Void> MACHINE_BLOCK =
-            BlockCapability.create(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "animation_machine"),
+            BlockCapability.create(new ResourceLocation(Lattice.MODID, "animation_machine"),
                     AnimationHost.class, Void.class);
 
     /** Entity capability used to expose animation hosts from entities. */
     public static final EntityCapability<AnimationHost, Void> MACHINE_ENTITY =
-            EntityCapability.create(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "animation_machine_entity"),
+            EntityCapability.create(new ResourceLocation(Lattice.MODID, "animation_machine_entity"),
                     AnimationHost.class, Void.class);
 
     private AnimationCapabilities() {}

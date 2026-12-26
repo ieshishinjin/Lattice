@@ -198,7 +198,7 @@ public final class ManagedReloadAllowlist {
         }
         String namespace = segments.get(1);
         String relative = String.join("/", segments.subList(2, segments.size()));
-        return ResourceLocation.fromNamespaceAndPath(namespace, relative);
+        return new ResourceLocation(namespace, relative);
     }
 
     private record Policy(

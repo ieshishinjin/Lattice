@@ -11,9 +11,9 @@ import cn.kycraft.lattice.registration.minecraft.data_component.DataComponentReg
 import cn.kycraft.lattice.registration.minecraft.registry.RegistryReg;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.NewRegistryEvent;
@@ -24,7 +24,7 @@ import java.util.Map;
 
 @Context()
 public class DocumentComponentRegistries {
-    public static ResourceKey<Registry<DocumentComponentType<?>>> DOCUMENT_COMPONENT_KEY = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "document_component_type"));
+    public static ResourceKey<Registry<DocumentComponentType<?>>> DOCUMENT_COMPONENT_KEY = ResourceKey.createRegistryKey(new ResourceLocation(Lattice.MODID, "document_component_type"));
     public static Registry<DocumentComponentType<?>> DOCUMENT_COMPONENT_REGISTRY = new RegistryBuilder<>(DOCUMENT_COMPONENT_KEY)
             .sync(true)
             .create();
@@ -34,7 +34,7 @@ public class DocumentComponentRegistries {
             s->s.value().codec()
     );
 
-    public static final StreamCodec<? super RegistryFriendlyByteBuf, Map<Holder<DocumentComponentType<?>>, Object>>
+    public static final StreamCodec<? super FriendlyByteBuf, Map<Holder<DocumentComponentType<?>>, Object>>
             DOCUMENT_COMPONENT_BYTE_BUF = LatticeCodec.mapFunc(
                     HashMap::new,
                     ByteBufCodecs.holderRegistry(DOCUMENT_COMPONENT_KEY),

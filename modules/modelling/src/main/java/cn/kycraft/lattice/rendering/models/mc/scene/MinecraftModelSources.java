@@ -37,7 +37,7 @@ public final class MinecraftModelSources {
     }
     /** Reads bundled/resource-pack buildings, e.g. minecraft:end_city/base_floor. */
     public static BlockModelSource structure(Level host, ResourceLocation structure) throws IOException {
-        var location = ResourceLocation.fromNamespaceAndPath(structure.getNamespace(), "structure/" + structure.getPath() + ".nbt");
+        var location = new ResourceLocation(structure.getNamespace(), "structure/" + structure.getPath() + ".nbt");
         var minecraft = net.minecraft.client.Minecraft.getInstance();
         net.minecraft.server.packs.resources.IoSupplier<java.io.InputStream> input = null;
         var server = minecraft.getSingleplayerServer();

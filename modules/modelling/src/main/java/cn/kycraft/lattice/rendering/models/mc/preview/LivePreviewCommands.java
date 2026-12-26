@@ -17,8 +17,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PayloadChannel;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -266,7 +266,7 @@ public final class LivePreviewCommands {
     }
 
     private static boolean ensureChannel(CommandSourceStack source, LocalPlayer player, net.minecraft.resources.ResourceLocation channel) {
-        if (!NetworkRegistry.hasChannel(player.connection, channel)) {
+        if (!PayloadChannel.hasChannel(player.connection, channel)) {
             reject(source, "服务端未注册预览通道");
             return false;
         }

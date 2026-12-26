@@ -100,5 +100,5 @@ public final class WaterEffects {
                     s.safeGetUniform("ShorelineFoam").set(optics.shorelineFoam());
                 }).draw(false);
     }
-    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "water/" + path); }
+    private static ResourceLocation id(String path) { return new ResourceLocation(Lattice.MODID, "water/" + path); }
 }

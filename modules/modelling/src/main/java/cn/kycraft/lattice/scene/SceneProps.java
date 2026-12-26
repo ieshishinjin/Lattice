@@ -52,7 +52,7 @@ public final class SceneProps implements AutoCloseable {
     public static int activeScenes() { return SCENES.size(); }
     public static void initialize(RenderPipelineRegistrar registrar) {
         MinecraftBlockPhysics.initialize(registrar);
-        registrar.world(RenderPipelineDescriptor.builder(ResourceLocation.fromNamespaceAndPath(Lattice.MODID,
+        registrar.world(RenderPipelineDescriptor.builder(new ResourceLocation(Lattice.MODID,
                 "scene/vanilla_props"), RenderPhase.AFTER_BLOCK_ENTITIES).priority(100).build(), SceneProps::render);
     }
     private void requireOpen() { if (closed) throw new IllegalStateException("Prop scene is closed"); }

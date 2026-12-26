@@ -2,8 +2,8 @@ package cn.kycraft.lattice.content.document;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 
 /**
  * Defines how one registered document component stores, transmits and converts its

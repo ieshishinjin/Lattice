@@ -57,7 +57,7 @@ import java.util.function.Supplier;
 public final class WeatherFilters {
     public static final TagKey<EntityType<?>> OCCLUDES_WEATHER_TAG = TagKey.create(
             Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "occludes_weather")
+            new ResourceLocation(Lattice.MODID, "occludes_weather")
     );
 
     private static final float SPLASH_SUPPRESS_THRESHOLD = 0.5f;
@@ -495,7 +495,7 @@ public final class WeatherFilters {
     }
 
     static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "weather/" + path);
+        return new ResourceLocation(Lattice.MODID, "weather/" + path);
     }
 
     private static boolean hasAnyNearbyOccluders(

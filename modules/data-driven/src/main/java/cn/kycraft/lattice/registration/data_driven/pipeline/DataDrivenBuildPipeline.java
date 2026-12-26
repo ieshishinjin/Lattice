@@ -316,7 +316,7 @@ public final class DataDrivenBuildPipeline {
 
         JsonRegistryGroup root = new JsonRegistryGroup(hostModId + ":json_root");
         root.withProperty(ResourceLocation.class,
-                location -> ResourceLocation.fromNamespaceAndPath(hostModId, location.getPath()));
+                location -> new ResourceLocation(hostModId, location.getPath()));
 
         RegBuildContext context;
         try {

@@ -6,7 +6,7 @@ import cn.kycraft.lattice.create.content.train.device.TrainDeviceSystem;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceSystemType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.Optional;

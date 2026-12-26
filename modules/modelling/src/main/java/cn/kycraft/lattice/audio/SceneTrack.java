@@ -34,7 +34,7 @@ public record SceneTrack(String title, String artist, String album, float durati
             var json = JsonParser.parseReader(reader).getAsJsonObject();
             return new SceneTrack(json.get("title").getAsString(), json.get("artist").getAsString(),
                     json.get("album").getAsString(), json.get("duration_seconds").getAsFloat(),
-                    ResourceLocation.parse(json.get("sound").getAsString()), ResourceLocation.parse(json.get("audio_file").getAsString()));
+                    new ResourceLocation(json.get("sound").getAsString()), new ResourceLocation(json.get("audio_file").getAsString()));
         } catch (IOException | RuntimeException failure) { throw new IllegalStateException("Cannot load scene track " + metadata, failure); }
     }
     public boolean available() {

@@ -3,8 +3,8 @@ package cn.kycraft.lattice.rendering.models.mc.dynamic.collision;
 import io.netty.handler.codec.DecoderException;
 import cn.kycraft.lattice.Lattice;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 
@@ -13,7 +13,7 @@ import java.util.List;
 
 record ModelCollisionPayload(ResourceLocation dimension, long chunk, List<AABB> boxes) implements CustomPacketPayload {
     static final Type<ModelCollisionPayload> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "model_collision/chunk"));
+            new ResourceLocation(Lattice.MODID, "model_collision/chunk"), ModelCollisionPayload.class);
     static final StreamCodec<FriendlyByteBuf, ModelCollisionPayload> CODEC = StreamCodec.ofMember(
             ModelCollisionPayload::write, ModelCollisionPayload::read);
 

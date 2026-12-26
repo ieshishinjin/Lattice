@@ -128,7 +128,7 @@ public class RegistryGroupHandler extends MetaTypeHandler<RegistryGroupDef> {
         }
 
         String tab = DataJson.creativeTab(definition.itemProperties());
-        if (tab != null) context.setRegistryGroupCreativeTab(definition.id(), ResourceLocation.parse(tab));
+        if (tab != null) context.setRegistryGroupCreativeTab(definition.id(), new ResourceLocation(tab));
 
         // Parse remaining item_properties into the group's property chain
         // (tab is skipped by JsonItemParser). Block-level item_properties will

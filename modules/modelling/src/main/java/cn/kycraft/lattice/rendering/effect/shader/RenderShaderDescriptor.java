@@ -64,7 +64,7 @@ public final class RenderShaderDescriptor {
      */
     public static RenderShaderDescriptor generated(ShaderProgram program, VertexFormat vertexFormat) {
         Objects.requireNonNull(program, "program");
-        return new Builder(ResourceLocation.parse(program.id()), vertexFormat)
+        return new Builder(new ResourceLocation(program.id()), vertexFormat)
                 .generatedProgram(program)
                 .build();
     }

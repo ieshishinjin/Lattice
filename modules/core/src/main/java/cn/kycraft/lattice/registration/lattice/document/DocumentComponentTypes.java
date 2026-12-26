@@ -3,8 +3,8 @@ package cn.kycraft.lattice.registration.lattice.document;
 import com.mojang.serialization.Codec;
 import cn.kycraft.lattice.content.document.DocumentComponentType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 
 import java.util.Objects;
 

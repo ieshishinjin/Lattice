@@ -80,6 +80,6 @@ public class ResourcePalette {
     }
 
     private void addResourceString(String string) {
-        this.resourceLocations.add(ResourceLocation.parse(string));
+        this.resourceLocations.add(new ResourceLocation(string));
     }
 }

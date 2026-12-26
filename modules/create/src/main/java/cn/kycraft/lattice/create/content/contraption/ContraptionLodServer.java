@@ -14,7 +14,7 @@ import cn.kycraft.lattice.create.content.train.CarriageAccess;
 import cn.kycraft.lattice.create.proxy.BogeyModels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,8 +24,8 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PayloadChannel;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -80,7 +80,7 @@ final class ContraptionLodServer {
 
         static Channel forPlayer(ServerPlayer player) {
             for (Channel channel : values()) {
-                if (NetworkRegistry.hasChannel(player.connection, channel.type.id())) return channel;
+                if (PayloadChannel.hasChannel(player.connection, channel.type.id())) return channel;
             }
             return null;
         }

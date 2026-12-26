@@ -39,7 +39,7 @@ import java.util.Objects;
  */
 public final class PhysicsBlockRenderer {
     private static final ResourceLocation SHADER_ID =
-            ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "physics_block");
+            new ResourceLocation(Lattice.MODID, "physics_block");
     private static volatile RenderShaderHandle shader;
     private static volatile RenderType cutout;
     private static volatile RenderType solid;

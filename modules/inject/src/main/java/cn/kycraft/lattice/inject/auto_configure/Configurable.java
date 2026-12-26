@@ -5,7 +5,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.config.IConfigSpec;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * Opt-in interface for Micronaut beans that contribute NeoForge configuration entries.
@@ -24,10 +24,10 @@ public interface Configurable {
      * @param modContainer container receiving the generated config specifications
      */
     public static void configure(ApplicationContext context, IEventBus modEventBus, ModContainer modContainer) {
-        ModConfigSpec.Builder specClient = new ModConfigSpec.Builder();
-        ModConfigSpec.Builder specServer = new ModConfigSpec.Builder();
-        ModConfigSpec.Builder specCommon = new ModConfigSpec.Builder();
-        ModConfigSpec.Builder specStartUp = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder specClient = new ForgeConfigSpec.Builder();
+        ForgeConfigSpec.Builder specServer = new ForgeConfigSpec.Builder();
+        ForgeConfigSpec.Builder specCommon = new ForgeConfigSpec.Builder();
+        ForgeConfigSpec.Builder specStartUp = new ForgeConfigSpec.Builder();
         for (Configurable configurable : context.getBeansOfType(Configurable.class)) {
             configurable.onConfigure(ModConfig.Type.CLIENT, specClient);
             configurable.onConfigure(ModConfig.Type.SERVER, specServer);
@@ -41,7 +41,7 @@ public interface Configurable {
     }
 
 
-    private static void registerConfig(ModContainer modContainer, ModConfig.Type type, ModConfigSpec.Builder specBuilder) {
+    private static void registerConfig(ModContainer modContainer, ModConfig.Type type, ForgeConfigSpec.Builder specBuilder) {
         IConfigSpec spec = specBuilder.build();
         if(spec.isEmpty())
             return;
@@ -54,7 +54,7 @@ public interface Configurable {
      * @param type the configuration category being built
      * @param builder the shared builder for that category
      */
-    public default void onConfigure(ModConfig.Type type, ModConfigSpec.Builder builder) {
+    public default void onConfigure(ModConfig.Type type, ForgeConfigSpec.Builder builder) {
         if(type == ModConfig.Type.CLIENT)
             configureClient(builder);
         else if(type == ModConfig.Type.SERVER)
@@ -70,23 +70,23 @@ public interface Configurable {
      *
      * @param builder client configuration builder
      */
-    public default void configureClient(ModConfigSpec.Builder builder){}
+    public default void configureClient(ForgeConfigSpec.Builder builder){}
     /**
      * Adds server-authoritative settings to the server configuration.
      *
      * @param builder server configuration builder
      */
-    public default void configureServer(ModConfigSpec.Builder builder){}
+    public default void configureServer(ForgeConfigSpec.Builder builder){}
     /**
      * Adds settings shared by client and server.
      *
      * @param builder common configuration builder
      */
-    public default void configureCommon(ModConfigSpec.Builder builder){}
+    public default void configureCommon(ForgeConfigSpec.Builder builder){}
     /**
      * Adds startup settings that must be available before world loading.
      *
      * @param builder startup configuration builder
      */
-    public default void configureStartup(ModConfigSpec.Builder builder){}
+    public default void configureStartup(ForgeConfigSpec.Builder builder){}
 }

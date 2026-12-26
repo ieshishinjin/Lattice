@@ -31,7 +31,7 @@ public final class ResourceModelInput implements AutoCloseable {
         if (parts.length == 3 && parts[0].equals("assets")) {
             var id = ResourceLocation.tryBuild(parts[1], parts[2]); if (id != null) return id;
         }
-        return ResourceLocation.parse(MinecraftNameCodec.encode(uri(), suffix));
+        return new ResourceLocation(MinecraftNameCodec.encode(uri(), suffix));
     }
     /** Decoder-relative links may contain .. only while remaining inside the same concrete source/root. */
     public ResourceModelInput sibling(String relative, String expectedType) {

@@ -1,0 +1,34 @@
+package cn.kycraft.lattice.compat.network;
+
+import net.minecraft.network.Connection;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.network.NetworkEvent;
+
+/** Per-packet context passed to {@link IPayloadHandler} handlers on the receiving side. */
+public final class IPayloadContext {
+    private final NetworkEvent.Context context;
+    private final boolean clientbound;
+
+    IPayloadContext(NetworkEvent.Context context, boolean clientbound) {
+        this.context = context;
+        this.clientbound = clientbound;
+    }
+
+    /** Returns the player on the receiving side, or {@code null} when not available. */
+    public Player player() {
+        if (clientbound) {
+            return net.minecraft.client.Minecraft.getInstance().player;
+        }
+        return context.getSender();
+    }
+
+    /** Runs work on the main game thread. */
+    public void enqueueWork(Runnable task) {
+        context.enqueueWork(task);
+    }
+
+    /** Returns the underlying network connection. */
+    public Connection connection() {
+        return context.getNetworkManager();
+    }
+}

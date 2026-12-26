@@ -98,7 +98,7 @@ final class GeneratedShaderResourceProvider implements ResourceProvider {
         if (separator <= 0 || separator == relative.length() - 1) {
             throw new IllegalArgumentException("Invalid generated client resource path: " + path);
         }
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 relative.substring(0, separator), relative.substring(separator + 1)
         );
     }

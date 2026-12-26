@@ -21,22 +21,22 @@ public class DeviceRegistries {
 //    }
 
     public static ResourceKey<Registry<DeviceAttributeType<?>>> DEVICE_ATTRIBUTE_KEY =
-            ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "device_attribute_type"));
+            ResourceKey.createRegistryKey(new ResourceLocation(Lattice.MODID, "device_attribute_type"));
 
     public static final Registry<DeviceAttributeType<?>> DEVICE_ATTRIBUTE = new RegistryBuilder<>(DEVICE_ATTRIBUTE_KEY)
             .sync(true)
-            .defaultKey(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "device_attribute_type"))
+            .defaultKey(new ResourceLocation(Lattice.MODID, "device_attribute_type"))
             .create();
 
     public static final RegistryReg<DeviceAttributeType<?>> DEVICE_ATTRIBUTE_REG = new RegistryReg<>(DEVICE_ATTRIBUTE)
             .setParent(LatticeApplication.REGISTRY);
 
     public static ResourceKey<Registry<DeviceType<?>>> DEVICE_KEY =
-            ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "device_type"));
+            ResourceKey.createRegistryKey(new ResourceLocation(Lattice.MODID, "device_type"));
 
     public static final Registry<DeviceType<?>> DEVICE = new RegistryBuilder<>(DEVICE_KEY)
             .sync(true)
-            .defaultKey(ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "device_type"))
+            .defaultKey(new ResourceLocation(Lattice.MODID, "device_type"))
             .create();
 
     public static final RegistryReg<DeviceType<?>> DEVICE_REG = new RegistryReg<>(DEVICE)

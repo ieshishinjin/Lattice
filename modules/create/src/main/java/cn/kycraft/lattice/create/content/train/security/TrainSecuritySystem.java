@@ -19,7 +19,7 @@ public final class TrainSecuritySystem extends TrainDeviceSystem
     /** Factory and registered type for the per-train carriage acquisition system. */
     public static final TrainDeviceSystemType<TrainSecuritySystem> TYPE =
             TrainDeviceSystemType.of(
-                    ResourceLocation.fromNamespaceAndPath("lattice", "train_security"),
+                    new ResourceLocation("lattice", "train_security"),
                     TrainSecuritySystem::new);
 
     /**

@@ -29,7 +29,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
      */
     public static final TrainDeviceSystemType<TrainCircuitSystem> TYPE =
             TrainDeviceSystemType.of(
-                    ResourceLocation.fromNamespaceAndPath("lattice", "train_circuit"),
+                    new ResourceLocation("lattice", "train_circuit"),
                     TrainCircuitSystem::new);
 
     /**
@@ -1748,7 +1748,7 @@ public final class TrainCircuitSystem extends TrainDeviceSystem
             String raw = tag.getString("Profile");
             ResourceLocation parsed = ResourceLocation.tryParse(raw);
             if (parsed != null && "kasuga".equals(parsed.getNamespace())) {
-                parsed = ResourceLocation.fromNamespaceAndPath("lattice", parsed.getPath());
+                parsed = new ResourceLocation("lattice", parsed.getPath());
             }
             if (parsed != null && TrainCircuitProfiles.ids().contains(parsed)) {
                 return parsed;

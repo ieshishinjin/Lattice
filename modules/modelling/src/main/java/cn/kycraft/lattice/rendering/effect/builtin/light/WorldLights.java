@@ -177,6 +177,6 @@ public final class WorldLights {
     }
 
     static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Lattice.MODID, "lighting/" + path);
+        return new ResourceLocation(Lattice.MODID, "lighting/" + path);
     }
 }
