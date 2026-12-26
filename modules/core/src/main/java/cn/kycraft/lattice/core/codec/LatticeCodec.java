@@ -10,8 +10,6 @@ import cn.kycraft.lattice.compat.network.ByteBufCodecs;
 import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;

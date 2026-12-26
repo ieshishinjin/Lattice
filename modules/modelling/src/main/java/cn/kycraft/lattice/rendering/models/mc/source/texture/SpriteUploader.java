@@ -9,7 +9,7 @@ import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceMetadata;
-import net.neoforged.neoforge.client.textures.SpriteContentsConstructor;
+import cn.kycraft.lattice.compat.SpriteContentsConstructor;
 import org.jetbrains.annotations.Nullable;
 
 import java.awt.image.BufferedImage;
@@ -62,7 +62,7 @@ public class SpriteUploader<T> implements SpriteResourceLoader {
     }
 
     static SpriteContents fromImage(ResourceLocation name, BufferedImage image) {
-        return fromImage(name, image, SpriteContents::new);
+        return fromImage(name, image, SpriteContentsConstructor.standard());
     }
 
     /** Copy ARGB rows directly. The original BufferedImage remains owned by its loader. */
@@ -80,7 +80,7 @@ public class SpriteUploader<T> implements SpriteResourceLoader {
                     nativeImage.setPixelRGBA(x, y, abgr);
                 }
             }
-            return factory.create(name, new FrameSize(width, height), nativeImage, ResourceMetadata.EMPTY);
+            return factory.create(name, new FrameSize(width, height), nativeImage);
         } catch (RuntimeException | Error failure) {
             nativeImage.close();
             throw failure;
