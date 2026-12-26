@@ -34,6 +34,29 @@ public interface CustomPacketPayload {
             this.payloadClass = Objects.requireNonNull(payloadClass, "payloadClass");
         }
 
+        /**
+         * Creates a payload type inferring the payload class from the calling payload class.
+         *
+         * <p>NeoForge 1.21 payload types are declared inside their payload class with only an id;
+         * this constructor keeps that shape by reading the declaring class of the caller.</p>
+         *
+         * @param id channel id
+         */
+        @SuppressWarnings("unchecked")
+        public Type(ResourceLocation id) {
+            this(id, (Class<T>) inferPayloadClass());
+        }
+
+        private static Class<?> inferPayloadClass() {
+            Class<?> caller = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
+                    .walk(frames -> frames
+                            .map(StackWalker.StackFrame::getDeclaringClass)
+                            .filter(type -> !type.getName().startsWith(CustomPacketPayload.class.getName()))
+                            .findFirst()
+                            .orElse(CustomPacketPayload.class));
+            return caller;
+        }
+
         /** Returns the channel id. */
         public ResourceLocation id() {
             return id;

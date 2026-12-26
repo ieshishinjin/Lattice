@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.compat.network;
 
+import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,17 +15,47 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Forge 1.20.1 replacements for Minecraft 1.21's {@code ByteBufCodecs} constants. */
 public final class ByteBufCodecs {
-    public static final StreamCodec<FriendlyByteBuf, Integer> VAR_INT = StreamCodec.of((b, v) -> b.writeVarInt(v), FriendlyByteBuf::readVarInt);
-    public static final StreamCodec<FriendlyByteBuf, Long> VAR_LONG = StreamCodec.of((b, v) -> b.writeVarLong(v), FriendlyByteBuf::readVarLong);
-    public static final StreamCodec<FriendlyByteBuf, String> STRING_UTF8 = StreamCodec.of((b, v) -> b.writeUtf(v), FriendlyByteBuf::readUtf);
-    public static final StreamCodec<FriendlyByteBuf, Boolean> BOOL = StreamCodec.of((b, v) -> b.writeBoolean(v), FriendlyByteBuf::readBoolean);
-    public static final StreamCodec<FriendlyByteBuf, Integer> INT = StreamCodec.of((b, v) -> b.writeInt(v), FriendlyByteBuf::readInt);
-    public static final StreamCodec<FriendlyByteBuf, Float> FLOAT = StreamCodec.of((b, v) -> b.writeFloat(v), FriendlyByteBuf::readFloat);
-    public static final StreamCodec<FriendlyByteBuf, CompoundTag> COMPOUND_TAG = StreamCodec.of((b, v) -> b.writeNbt(v), FriendlyByteBuf::readNbt);
-    public static final StreamCodec<FriendlyByteBuf, CompoundTag> COMPOUND = COMPOUND_TAG;
-    public static final StreamCodec<FriendlyByteBuf, ResourceLocation> RESOURCE_LOCATION = StreamCodec.of((b, v) -> b.writeResourceLocation(v), FriendlyByteBuf::readResourceLocation);
-    public static final StreamCodec<FriendlyByteBuf, BlockPos> BLOCK_POS = StreamCodec.of((b, v) -> b.writeBlockPos(v), FriendlyByteBuf::readBlockPos);
-    public static final StreamCodec<FriendlyByteBuf, UUID> UUID = StreamCodec.of((b, v) -> b.writeUUID(v), FriendlyByteBuf::readUUID);
+    public static final StreamCodec<ByteBuf, Integer> VAR_INT = StreamCodec.of((b, v) -> friendly(b).writeVarInt(v), b -> friendly(b).readVarInt());
+    public static final StreamCodec<ByteBuf, Long> VAR_LONG = StreamCodec.of((b, v) -> friendly(b).writeVarLong(v), b -> friendly(b).readVarLong());
+    public static final StreamCodec<ByteBuf, String> STRING_UTF8 = StreamCodec.of((b, v) -> friendly(b).writeUtf(v), b -> friendly(b).readUtf());
+    public static final StreamCodec<ByteBuf, Boolean> BOOL = StreamCodec.of((b, v) -> friendly(b).writeBoolean(v), b -> friendly(b).readBoolean());
+    public static final StreamCodec<ByteBuf, Byte> BYTE = StreamCodec.of((b, v) -> b.writeByte(v), ByteBuf::readByte);
+    public static final StreamCodec<ByteBuf, Integer> INT = StreamCodec.of((b, v) -> b.writeInt(v), ByteBuf::readInt);
+    public static final StreamCodec<ByteBuf, Float> FLOAT = StreamCodec.of((b, v) -> b.writeFloat(v), ByteBuf::readFloat);
+    public static final StreamCodec<ByteBuf, CompoundTag> COMPOUND_TAG = StreamCodec.of((b, v) -> friendly(b).writeNbt(v), b -> friendly(b).readNbt());
+    public static final StreamCodec<ByteBuf, CompoundTag> COMPOUND = COMPOUND_TAG;
+    public static final StreamCodec<ByteBuf, ResourceLocation> RESOURCE_LOCATION = StreamCodec.of((b, v) -> friendly(b).writeResourceLocation(v), b -> friendly(b).readResourceLocation());
+    public static final StreamCodec<ByteBuf, BlockPos> BLOCK_POS = StreamCodec.of((b, v) -> friendly(b).writeBlockPos(v), b -> friendly(b).readBlockPos());
+    public static final StreamCodec<ByteBuf, UUID> UUID = StreamCodec.of((b, v) -> friendly(b).writeUUID(v), b -> friendly(b).readUUID());
+
+    private static FriendlyByteBuf friendly(ByteBuf buf) {
+        if (buf instanceof FriendlyByteBuf friendly) return friendly;
+        throw new IllegalArgumentException("Expected FriendlyByteBuf, got " + buf.getClass().getName());
+    }
+
+    /** Creates a UTF-8 string codec with a maximum encoded length. */
+    public static StreamCodec<ByteBuf, String> stringUtf8(int maxLength) {
+        return StreamCodec.of((b, v) -> friendly(b).writeUtf(v, maxLength), b -> friendly(b).readUtf(maxLength));
+    }
+
+    /** Creates a codec backed by a DFU {@link Codec}, serialized as an unnamed NBT value. */
+    public static <T> StreamCodec<ByteBuf, T> fromCodec(Codec<T> codec) {
+        return StreamCodec.of((b, v) -> {
+            net.minecraft.nbt.Tag tag = codec.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, v)
+                    .getOrThrow(message -> new IllegalArgumentException("Failed to encode " + v + ": " + message));
+            CompoundTag wrapper = new CompoundTag();
+            wrapper.put("v", tag);
+            friendly(b).writeNbt(wrapper);
+        }, b -> {
+            CompoundTag wrapper = friendly(b).readNbt();
+            if (wrapper == null || !wrapper.contains("v")) {
+                throw new IllegalArgumentException("Missing encoded NBT value");
+            }
+            net.minecraft.nbt.Tag tag = wrapper.get("v");
+            return codec.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag)
+                    .getOrThrow(message -> new IllegalArgumentException("Failed to decode NBT value: " + message));
+        });
+    }
 
     private ByteBufCodecs() {}
 
@@ -83,13 +114,13 @@ public final class ByteBufCodecs {
     }
 
     /** Returns a codec for registry holders referenced by their registry name. */
-    public static <T> StreamCodec<FriendlyByteBuf, Holder<T>> holderRegistry(ResourceKey<? extends Registry<T>> registryKey) {
+    public static <T> StreamCodec<ByteBuf, Holder<T>> holderRegistry(ResourceKey<? extends Registry<T>> registryKey) {
         return StreamCodec.of((buf, holder) -> {
             Registry<T> registry = registry(registryKey);
-            buf.writeResourceLocation(registry.getKey(holder.value()));
+            friendly(buf).writeResourceLocation(registry.getKey(holder.value()));
         }, buf -> {
             Registry<T> registry = registry(registryKey);
-            ResourceLocation name = buf.readResourceLocation();
+            ResourceLocation name = friendly(buf).readResourceLocation();
             return registry.getHolderOrThrow(ResourceKey.create(registryKey, name));
         });
     }

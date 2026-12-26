@@ -64,7 +64,7 @@ public interface StreamCodec<B, V> {
     interface F6<A, B, C, D, E, F, R> { R apply(A a, B b, C c, D d, E e, F f); }
 
     /** Single-value composite: maps the encoded value to a wrapper and back. */
-    static <B, V, C> StreamCodec<B, C> composite(StreamCodec<B, V> codec, Function<C, V> getter,
+    static <B, V, C> StreamCodec<B, C> composite(StreamCodec<? super B, V> codec, Function<C, V> getter,
                                                  Function<V, C> factory) {
         return new StreamCodec<B, C>() {
             @Override public C decode(B buf) { return factory.apply(codec.decode(buf)); }

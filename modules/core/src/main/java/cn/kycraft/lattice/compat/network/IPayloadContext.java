@@ -22,6 +22,13 @@ public final class IPayloadContext {
         return context.getSender();
     }
 
+    /** Disconnects the sender with the supplied reason, when the connection supports it. */
+    public void disconnect(net.minecraft.network.chat.Component reason) {
+        if (context.getNetworkManager() != null) {
+            context.getNetworkManager().disconnect(reason);
+        }
+    }
+
     /** Runs work on the main game thread. */
     public void enqueueWork(Runnable task) {
         context.enqueueWork(task);
