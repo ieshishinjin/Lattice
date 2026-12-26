@@ -15,7 +15,7 @@ import cn.kycraft.lattice.create.content.train.signal.CustomBoundary;
 import cn.kycraft.lattice.create.content.train.signal.CustomTrackSegmentPropagator;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.world.level.LevelAccessor;
-import net.neoforged.neoforge.common.util.Lazy;
+import net.minecraftforge.common.util.Lazy;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;

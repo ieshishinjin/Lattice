@@ -24,8 +24,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.client.event.InputEvent;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -40,7 +40,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public class UIBackend implements AutoCloseable {
     @Getter private final List<Renderable> renderables = new ArrayList<>();
     @Getter private final Map<GuiEventListener, UIInstanceData> interactData = new HashMap<>();
@@ -54,7 +54,7 @@ public class UIBackend implements AutoCloseable {
     private Object lastLevel;
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         UIBackend backend = Constants.UI_BACKEND;
         if (backend == null) return;

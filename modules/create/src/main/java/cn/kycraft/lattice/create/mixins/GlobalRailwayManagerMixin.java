@@ -20,7 +20,7 @@ import net.minecraftforge.common.MinecraftForge;
 import cn.kycraft.lattice.create.content.train.event.PhysicalRailContactsEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.Lazy;
+import net.minecraftforge.common.util.Lazy;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;

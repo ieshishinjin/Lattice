@@ -2,16 +2,16 @@ package cn.kycraft.lattice.rendering.models.mc.dynamic.fsm.sync;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 /**
  * Wires {@link FsmSyncServer#removePlayer} to player logout so the per-{@code (key, player)}
- * dedup table does not grow unboundedly on long-running servers. A plain {@code @EventBusSubscriber}
+ * dedup table does not grow unboundedly on long-running servers. A plain {@code @Mod.EventBusSubscriber(modid = "lattice")}
  * static listener (same pattern as {@code UIBackend}); deliberately NOT a Micronaut {@code @Context}
  * bean — this class needs no DI and a private constructor would break eager bean instantiation.
  */
-@EventBusSubscriber
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class FsmSyncServerHooks {
 
     private FsmSyncServerHooks() {

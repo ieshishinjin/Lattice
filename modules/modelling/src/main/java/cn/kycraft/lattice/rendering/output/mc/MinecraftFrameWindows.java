@@ -16,8 +16,8 @@ import cn.kycraft.lattice.rendering.output.gl.FramePreviewWindow;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.lwjgl.glfw.GLFW;
 
@@ -26,7 +26,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /** Preview completed views in independent native windows; all operations belong to the MC render thread. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftFrameWindows {
     private static final LinkedHashSet<WindowOutput> WINDOWS = new LinkedHashSet<>();
     private MinecraftFrameWindows() {}

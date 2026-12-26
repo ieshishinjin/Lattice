@@ -6,11 +6,11 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 
 /** Displays nightly updates locally when a player joins a world. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class NightlyUpdateNotice {
     private NightlyUpdateNotice() {}
 

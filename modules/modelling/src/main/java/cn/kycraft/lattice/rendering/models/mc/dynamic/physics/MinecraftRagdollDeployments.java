@@ -16,8 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import org.joml.Vector3f;
 import org.joml.Vector3d;
 
@@ -31,7 +31,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /** Client runtime API for deploying and removing configured PMX or glTF ragdolls. */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftRagdollDeployments {
     private static final String BRIDGE = "mc_bridge";
     private static final String BACKEND = "mc_backend";

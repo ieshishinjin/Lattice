@@ -3,8 +3,8 @@ package cn.kycraft.lattice.rendering.models.mc.dynamic.physics;
 import cn.kycraft.lattice.rendering.models.mc.dynamic.MinecraftModelRuntime;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.ModelPhysicsScene;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 
 import java.util.Objects;
 
@@ -50,7 +50,7 @@ public final class MinecraftRagdollRuntime {
         MinecraftModelRuntime.onRenderFrame(event);
     }
 
-    public static void onClientLevelChanged(ClientTickEvent.Post event) {
+    public static void onClientLevelChanged(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         MinecraftModelRuntime.onClientLevelChanged(event);
     }
 }

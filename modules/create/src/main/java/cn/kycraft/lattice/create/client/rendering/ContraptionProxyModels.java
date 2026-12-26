@@ -23,8 +23,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.EventPriority;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import org.jetbrains.annotations.Nullable;
@@ -57,7 +57,7 @@ public final class ContraptionProxyModels {
         MinecraftForge.EVENT_BUS.addListener(this::entityLeft);
     }
 
-    void tick(ClientTickEvent.Post event) {
+    void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level != activeLevel) {

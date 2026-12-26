@@ -6,14 +6,14 @@ import cn.kycraft.lattice.rendering.output.FrameOutputMode;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.concurrent.TimeUnit;
 
 /** Launch-time policy. Rendering and ticking remain on Minecraft's normal client thread. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class HeadlessClient {
     private static final String BACKEND = System.getProperty("lattice.headless", "disabled");
     private static long startedNanos;

@@ -6,14 +6,14 @@ import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationTimeli
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 
 import java.util.LinkedHashMap;
 import java.util.Objects;
 
 /** Optional Minecraft tick owner for shared model/camera timelines. Registration and cleanup use the render thread. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftAnimationTimelines {
     private static final LinkedHashMap<AnimationTimeline, Registration> TIMELINES = new LinkedHashMap<>();
     private MinecraftAnimationTimelines() {}
@@ -29,7 +29,7 @@ public final class MinecraftAnimationTimelines {
         return registration;
     }
 
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused()) return;
         for (var timeline : TIMELINES.keySet()) timeline.tick(1f / 20f);

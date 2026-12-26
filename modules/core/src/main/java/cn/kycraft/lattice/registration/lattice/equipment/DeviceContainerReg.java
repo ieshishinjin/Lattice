@@ -3,7 +3,7 @@ package cn.kycraft.lattice.registration.lattice.equipment;
 import cn.kycraft.lattice.content.equipment.DeviceContainer;
 
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.Objects;

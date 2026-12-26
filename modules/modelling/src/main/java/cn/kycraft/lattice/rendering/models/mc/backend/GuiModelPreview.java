@@ -28,15 +28,15 @@ import java.util.function.Supplier;
 import cn.kycraft.lattice.Lattice;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 
 /**
  * Client-side renderer for a model inside a Minecraft GUI. It owns a transparent offscreen canvas
  * and an input source; its frame texture is borrowed by the caller for display or processing.
  * The source can be used without mounting a model in a world scene.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class GuiModelPreview implements AutoCloseable {
     private static final java.util.Set<GuiModelPreview> WORLD_PREVIEWS = new java.util.LinkedHashSet<>();
     private final MinecraftModelSource minecraftSource;
@@ -321,7 +321,7 @@ public final class GuiModelPreview implements AutoCloseable {
      * Closes previews bound to a client level that is no longer Minecraft's current level.
      * @param event client post-tick notification
      */
-    @SubscribeEvent public static void worldChanged(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void worldChanged(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         var level = Minecraft.getInstance().level;
         for (GuiModelPreview preview : java.util.List.copyOf(WORLD_PREVIEWS)) if (preview.boundLevel != level) preview.close();
     }

@@ -22,8 +22,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 import java.util.LinkedHashMap;
@@ -40,7 +40,7 @@ import java.util.function.Supplier;
  * consumers run synchronously and borrow a read-only {@link OutputFrame}; copy any
  * frame data you need to retain during the callback.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftCameras {
     private static final LinkedHashMap<String, OwnedCamera> CAMERAS = new LinkedHashMap<>();
     private static final Set<OwnedCamera> PLAYER_OUTPUTS = new LinkedHashSet<>();
@@ -456,7 +456,7 @@ public final class MinecraftCameras {
      * tick while a level is loaded and the client is unpaused.
      * @param event client post-tick notification
      */
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused()) return;
         for (var camera : CAMERAS.values().toArray(OwnedCamera[]::new)) camera.tick(1f / 20f);

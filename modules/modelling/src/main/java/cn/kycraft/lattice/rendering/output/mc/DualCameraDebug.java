@@ -15,14 +15,14 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
 /** Opt-in live split preview. Owns copies; router textures are borrowed only during callbacks. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class DualCameraDebug {
     private static final boolean MULTI_WINDOW = Boolean.getBoolean("lattice.debugMultiWindow");
     private static final boolean ENABLED = Boolean.getBoolean("lattice.debugDualCamera") || MULTI_WINDOW;

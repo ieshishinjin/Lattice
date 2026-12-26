@@ -1,12 +1,12 @@
 package cn.kycraft.lattice.rendering.output.mc.stream;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent;
 /** Forwards server tick, logout, and stopping events to camera chunk subscriptions. */
-@EventBusSubscriber public final class CameraChunkServerEvents {
+@Mod.EventBusSubscriber(modid = "lattice") public final class CameraChunkServerEvents {
     /** Creates the event subscriber holder. */
     public CameraChunkServerEvents() {
     }
@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
      *
      * @param event server tick event
      */
-    @SubscribeEvent public static void tick(ServerTickEvent.Post event) { CameraChunkServer.tick(event.getServer()); }
+    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) { if (event.phase != TickEvent.Phase.END) return; CameraChunkServer.tick(event.getServer()); }
     /**
      * Handles a player logout event.
      *

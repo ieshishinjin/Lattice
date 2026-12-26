@@ -5,18 +5,18 @@ import cn.kycraft.lattice.create.CreateConfig;
 import cn.kycraft.lattice.create.client.rendering.ContraptionLodClient;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Optional wire and lifetime hooks, with Create-specific classes loaded only when Create is present. */
-@EventBusSubscriber(modid = Lattice.MODID)
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class ContraptionLod {
     public static final float RANGE = 512f;
     public static final int UPDATE_TICKS = 4;
@@ -64,7 +64,7 @@ public final class ContraptionLod {
     }
 
     @SubscribeEvent
-    public static void tick(LevelTickEvent.Post event) {
+    public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         if (event.getLevel() instanceof ServerLevel level && ModList.get().isLoaded("create")
                 && level.getGameTime() % UPDATE_TICKS == 0) {
             ContraptionLodServer.tick(level, CreateConfig.isContraptionLodEnabled());

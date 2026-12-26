@@ -5,9 +5,9 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.level.LevelEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /** Releases model owners evicted by a client view-radius change as well as normal chunk drops. */
-@EventBusSubscriber(modid = Lattice.MODID)
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class ClientBlockModelLifetime {
     private static final Map<Level, Map<BlockEntity, Consumer<Level>>> HOSTS = new IdentityHashMap<>();
 
@@ -64,7 +64,7 @@ public final class ClientBlockModelLifetime {
      * @param event client level tick event
      */
     @SubscribeEvent
-    public static void tick(LevelTickEvent.Post event) {
+    public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Level level = event.getLevel();
         if (!level.isClientSide()) return;
         Map<BlockEntity, Consumer<Level>> hosts = HOSTS.get(level);

@@ -4,8 +4,8 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import org.slf4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -13,7 +13,7 @@ import org.jetbrains.annotations.ApiStatus;
  * Frame-budgeted render-thread scheduler for shaders registered outside a resource reload.
  * A single compile cannot be preempted, so the budget limits when the next queued job starts.
  */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class ShaderPreloadScheduler {
     public static final long DEFAULT_FRAME_BUDGET_NANOS = 2_000_000L;
     public static final int DEFAULT_MAX_JOBS_PER_FRAME = 4;

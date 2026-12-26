@@ -3,7 +3,7 @@ package cn.kycraft.lattice.create.client.rendering;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.event.TickEvent;
 import org.slf4j.Logger;
 
 import java.util.List;
@@ -49,7 +49,7 @@ public final class ContraptionBogeyTickers {
         return LIVE.size();
     }
 
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         drainCleanups();
         if (LIVE.isEmpty()) {
             return;

@@ -3,7 +3,6 @@ package cn.kycraft.lattice;
 import jakarta.inject.Singleton;
 import cn.kycraft.lattice.registration.Registry;
 import cn.kycraft.lattice.registration.RegistryGroup;
-import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Factory facade for creating independent {@link Registry} roots owned by downstream mods. */
 public class LatticeRegistry {

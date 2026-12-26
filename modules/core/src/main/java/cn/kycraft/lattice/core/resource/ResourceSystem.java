@@ -19,7 +19,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.event.GameShuttingDownEvent;
+import net.minecraftforge.event.GameShuttingDownEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

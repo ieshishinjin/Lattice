@@ -21,15 +21,6 @@
     "StationAssemblyAccessor",
     "TrackGraphAccessor",
     "TrackGraphMixin",
-    "drive.SimurailBogeyMixin",
-    "drive.SableCarrierMixin",
-    "drive.LoconauticsDriverMixin",
-    "drive.LoconauticsGhostMixin",
-    "drive.LoconauticsAxleMixin",
-    "drive.SimurailAxleMixin",
-    "drive.LoconauticsDynamicsAccess",
-    "drive.LoconauticsCcMixin",
-    "drive.LoconauticsPropulsionMixin",
     "TrainMixin"
   ],
   "injectors": {

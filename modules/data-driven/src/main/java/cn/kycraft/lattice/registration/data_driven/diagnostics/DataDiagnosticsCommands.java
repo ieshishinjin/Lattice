@@ -7,7 +7,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import org.slf4j.Logger;
 
@@ -28,7 +28,7 @@ import java.util.List;
  * server's {@code ReloadableServerResources} is (re)built — the standard hook for commands. The
  * class is discovered by FML's automatic subscriber because it is part of the mod's own classes.
  */
-@EventBusSubscriber
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class DataDiagnosticsCommands {
 
     private static final Logger LOGGER = LogUtils.getLogger();

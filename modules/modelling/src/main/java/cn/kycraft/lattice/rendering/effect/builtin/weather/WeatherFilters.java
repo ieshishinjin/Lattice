@@ -28,7 +28,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import org.jetbrains.annotations.Nullable;
@@ -53,7 +53,7 @@ import java.util.function.Supplier;
  * Combines a top-down orthographic roof depth pass with explicit OBB {@link WeatherFilterVolume}s
  * and zero-readback CPU height queries for rain/snow columns, rain splashes, and muffled rain audio.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class WeatherFilters {
     public static final TagKey<EntityType<?>> OCCLUDES_WEATHER_TAG = TagKey.create(
             Registries.ENTITY_TYPE,

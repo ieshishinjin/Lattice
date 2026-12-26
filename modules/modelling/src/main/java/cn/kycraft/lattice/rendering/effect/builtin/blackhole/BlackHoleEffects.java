@@ -19,8 +19,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import org.joml.Vector4f;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,7 +30,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Built-in batched black-hole post-processing effect. */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class BlackHoleEffects {
     /** Maximum number of black-hole effects sent to the composite shader per frame. */
     public static final int MAX_VISIBLE_BLACK_HOLES = 8;
@@ -211,7 +211,7 @@ public final class BlackHoleEffects {
      * @param event client tick event
      */
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         ClientLevel level = Minecraft.getInstance().level;
         if (level != previousLevel) {
             clear();

@@ -10,9 +10,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,7 +24,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /** The single automatic model-frame scheduler, independent of rendering and culling. */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftModelRuntime {
     // Values must not refer to their weak keys (a tick loop itself retains its instance).
     private static final Map<ModelInstance, Boolean> INSTANCES = new WeakHashMap<>();
@@ -215,7 +215,7 @@ public final class MinecraftModelRuntime {
 
     /** Leaving/changing worlds invalidates deployed coordinates, terrain caches and drag targets. */
     @SubscribeEvent
-    public static void onClientLevelChanged(ClientTickEvent.Post event) {
+    public static void onClientLevelChanged(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         ClientLevel level = Minecraft.getInstance().level;
         if (level == previousLevel) return;
         boolean hadLevel = previousLevel != null;

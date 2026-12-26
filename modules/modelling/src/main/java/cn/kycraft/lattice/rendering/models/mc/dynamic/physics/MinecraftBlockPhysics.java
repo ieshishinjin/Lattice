@@ -23,9 +23,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -46,7 +46,7 @@ import java.util.Set;
  * geometry comes from {@link MinecraftBlockRagdollEnvironment}. Visuals are
  * drawn with the vanilla block renderer, so every modelled block works.</p>
  */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftBlockPhysics {
     /** Upper bound on simultaneously simulated physics blocks. */
     public static final int MAX_PROPS = 256;
@@ -169,7 +169,7 @@ public final class MinecraftBlockPhysics {
     // ------------------------------------------------------------------
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         ClientLevel level = Minecraft.getInstance().level;
         if (level != boundLevel) {
             // Dimension changed: drop the whole playground including terrain cache.

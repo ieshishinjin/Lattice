@@ -46,11 +46,11 @@ import net.minecraft.server.packs.resources.ResourceProvider;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.ModLoader;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.RenderTypeGroup;
-import net.neoforged.neoforge.client.event.*;
+import net.minecraftforge.client.RenderTypeGroup;
+import net.minecraftforge.client.event.*;
 import org.lwjgl.opengl.GL;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
@@ -63,8 +63,15 @@ import java.util.Map;
 import static cn.kycraft.lattice.rendering.models.mc.backend.RenderState.UML_VERTEX_FORMAT;
 
 /** Client-side rendering registration entry points and shared compatibility handles. */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class Constants {
+
+    static {
+        // Forge chooses the event bus per annotation, while NeoForge routed each handler by event type.
+        // The mod-bus handlers are subscribed by the annotation above; the game-bus handlers
+        // (client commands, level stage rendering) are registered explicitly here.
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(Constants.class);
+    }
 
     /** Creates the client registration holder. */
     public Constants() {

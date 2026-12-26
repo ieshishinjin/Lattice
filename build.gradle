@@ -53,6 +53,20 @@ sourceSets {
         java {
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/java" })
             srcDir 'build/generated/sources/codegen/java/main'
+            // 1.21.1-only Create addon integrations (Loconautics, Simurail, Sable) have no 1.20.1 build.
+            // The files stay in the repository for reference and are excluded from the port.
+            exclude 'cn/kycraft/lattice/create/compat/LoconauticsWheelContacts.java'
+            exclude 'cn/kycraft/lattice/create/compat/SimurailWheelContacts.java'
+            exclude 'cn/kycraft/lattice/create/compat/drive/LoconauticsDriveAdapter.java'
+            exclude 'cn/kycraft/lattice/create/compat/drive/SimurailDriveAdapter.java'
+            exclude 'cn/kycraft/lattice/create/compat/drive/ExternalTrainCarriers.java'
+            exclude 'cn/kycraft/lattice/create/mixins/drive/Loconautics*.java'
+            exclude 'cn/kycraft/lattice/create/mixins/drive/Simurail*.java'
+            exclude 'cn/kycraft/lattice/create/mixins/drive/SableCarrierMixin.java'
+            exclude 'cn/kycraft/lattice/create/client/weather/SableWeatherBridge.java'
+            exclude 'cn/kycraft/lattice/create/compat/drive/ActualTrainSpeed.java'
+            exclude 'cn/kycraft/lattice/create/compat/drive/ReferenceRailContact.java'
+            exclude 'cn/kycraft/lattice/create/client/model/SableSceneHosts.java'
         }
         resources {
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/resources" })
@@ -111,6 +125,10 @@ dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.42'
     annotationProcessor 'org.projectlombok:lombok:1.18.42'
     compileOnly 'org.jetbrains:annotations:24.1.0'
+    // MixinExtras annotations (@WrapOperation, @Local, ...): compile against the core jar because the
+    // Forge artifact only nests it as jar-in-jar; the Forge artifact provides the runtime mod.
+    compileOnly files('libs/MixinExtras-0.4.1.jar')
+    runtimeOnly 'io.github.llamalad7:mixinextras-forge:0.4.1'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     codeGenDependency project(':modules:generator')
@@ -152,6 +170,8 @@ tasks.named('compileJava') {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // Report every porting error in one pass instead of stopping at javac's default 100.
+    options.compilerArgs += ['-Xmaxerrs', '5000']
 }
 
 tasks.named('processResources', ProcessResources).configure {

@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent;
 
 import java.util.*;
 
@@ -299,7 +299,7 @@ public final class ExternalTrainCarriers {
     }
 
     @SubscribeEvent
-    public static void tick(ServerTickEvent.Pre event) {
+    public static void tick(TickEvent.ServerTickEvent event) { if (event.phase != TickEvent.Phase.START) return;
         if (!ModList.get().isLoaded("sable")) return;
         MinecraftServer server = event.getServer();
         var carriers = SERVERS.computeIfAbsent(server, k -> new LinkedHashMap<>());

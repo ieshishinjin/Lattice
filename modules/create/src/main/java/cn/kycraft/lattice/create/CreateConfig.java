@@ -4,7 +4,7 @@ import io.micronaut.context.annotation.Context;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
 import net.minecraftforge.common.ModConfigSpec;
-import net.neoforged.neoforge.common.util.Lazy;
+import net.minecraftforge.common.util.Lazy;
 
 /**
  * Common config for the Create integration. Mixins read the flags through the static accessors, so

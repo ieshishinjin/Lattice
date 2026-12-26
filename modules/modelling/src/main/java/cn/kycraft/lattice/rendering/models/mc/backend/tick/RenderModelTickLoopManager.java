@@ -3,7 +3,7 @@ package cn.kycraft.lattice.rendering.models.mc.backend.tick;
 import cn.kycraft.lattice.rendering.models.mc.dynamic.MinecraftModelRuntime;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.tick_loop.ModelTickLoop;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 
 import java.util.ArrayList;
 import java.util.Map;

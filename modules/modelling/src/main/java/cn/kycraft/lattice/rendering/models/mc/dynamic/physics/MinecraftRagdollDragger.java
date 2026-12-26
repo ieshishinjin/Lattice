@@ -5,9 +5,9 @@ import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.SkeletonRagdoll;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.RayHit;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
  * surface point stays at its original camera depth and is pulled by the
  * ragdoll's soft drag constraint rather than teleported.
  */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class MinecraftRagdollDragger {
     private static final Map<ModelInstance, MinecraftRagdollConfig.Dragging> REGISTRATIONS
             = new WeakHashMap<>();

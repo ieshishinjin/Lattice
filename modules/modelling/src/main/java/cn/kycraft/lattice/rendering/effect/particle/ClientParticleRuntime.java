@@ -5,15 +5,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Applies optional group and per-instance behaviors once per active client tick. */
-@EventBusSubscriber(value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 @ApiStatus.Internal
 public final class ClientParticleRuntime {
     private static final CopyOnWriteArrayList<ParticleRenderPipeline> PIPELINES =
@@ -44,7 +44,7 @@ public final class ClientParticleRuntime {
      * @param event client tick event
      */
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level != previousLevel) {

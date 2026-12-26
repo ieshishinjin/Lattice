@@ -18,11 +18,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.ChunkWatchEvent;
 import net.minecraftforge.event.level.LevelEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Owns collidable model instances on the logical server and their chunk snapshots on clients. */
-@EventBusSubscriber(modid = Lattice.MODID)
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class MinecraftModelCollisions {
     private static final Map<Level, World> WORLDS = Collections.synchronizedMap(new IdentityHashMap<>());
 
@@ -173,7 +173,7 @@ public final class MinecraftModelCollisions {
     }
 
     @SubscribeEvent
-    public static void tick(LevelTickEvent.Post event) {
+    public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Level level = event.getLevel();
         World world = WORLDS.get(level);
         if (world == null) return;

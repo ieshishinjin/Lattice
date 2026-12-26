@@ -9,17 +9,17 @@ import cn.kycraft.lattice.rendering.cloud.SkyCloudField;
 import cn.kycraft.lattice.rendering.cloud.SkyCloudSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 
 /**
  * Client controls for the continuous weather field and individually placed cumulonimbus clouds. Both draw after weather in world views; the global replacement switch and the sky-field switch are independent.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class CloudEffects {
     private static EffectRenderPipeline<CumulonimbusCloud> pipeline;
     private static CloudEffectRenderer renderer;
@@ -93,7 +93,7 @@ public final class CloudEffects {
      *
      * @param event client tick event
      */
-    @SubscribeEvent public static synchronized void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static synchronized void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         var minecraft = Minecraft.getInstance();
         if (minecraft.level != previousLevel) {
             sky = new SkyCloudField(sky.settings()); previousLevel = minecraft.level;

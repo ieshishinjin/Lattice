@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import java.util.HashMap;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
  * and consumed only after a successful return. Stage blocks belong to the disposable dimension.
  * Hosts must supply a separate dimension rather than passing a player's normal world.
  */
-@EventBusSubscriber(modid = Lattice.MODID)
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class MinecraftStage implements AutoCloseable {
     private static final String TICKET = "lattice:stage_return";
     private static final Map<UUID, MinecraftStage> ACTIVE = new HashMap<>();

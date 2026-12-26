@@ -22,9 +22,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -45,7 +45,7 @@ import java.util.concurrent.CompletableFuture;
  * hints. Marker polling, 350ms debouncing, single-flight reloading and old manual-directory
  * compatibility remain local; plugin disconnect or failure never stops the local watcher.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class LiveModelSync {
     private static final Logger LOGGER = LogUtils.getLogger();
     /** Default port used when {@code /lattice_models live start} omits the port argument. */
@@ -541,7 +541,7 @@ public final class LiveModelSync {
      * @param event client post-tick event
      */
     @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
+    public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         playerInWorld = mc.player != null && mc.level != null;
         flushPendingMessages(mc);

@@ -23,9 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -36,7 +36,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /** Scoped vanilla block/item props, optionally using the built-in rigid-body world and soft grab. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class SceneProps implements AutoCloseable {
     private static final Set<SceneProps> SCENES = new LinkedHashSet<>();
     private final ClientLevel level;
@@ -110,7 +110,7 @@ public final class SceneProps implements AutoCloseable {
     }
     public void remove(Prop prop) { detachPhysics(prop); props.remove(prop); }
 
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         for (var scene : List.copyOf(SCENES)) if (Minecraft.getInstance().level != scene.level) scene.close();
     }
     @SubscribeEvent public static void frame(RenderFrameEvent.Pre event) {

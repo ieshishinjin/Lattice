@@ -9,10 +9,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
+import cn.kycraft.lattice.compat.RenderFrameEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import org.joml.Matrix4f;
 
 import java.util.LinkedHashSet;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 /** Scoped minimal scene UI: camera-facing world prompts and a small bottom-left track display. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class SceneOverlay implements AutoCloseable {
     private static final Set<SceneOverlay> OVERLAYS = new LinkedHashSet<>();
     /** Null means that this overlay is a global transition and survives a level change. */
@@ -78,7 +78,7 @@ public final class SceneOverlay implements AutoCloseable {
             if (overlay.fade != null && overlay.fade.visible()) overlay.fade.render(event.getGuiGraphics());
         }
     }
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         for (var overlay : List.copyOf(OVERLAYS)) {
             if (overlay.level != null && Minecraft.getInstance().level != overlay.level) overlay.close();
             else if (overlay.fade != null) overlay.fade.tick(.05f);

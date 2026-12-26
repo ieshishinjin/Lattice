@@ -14,8 +14,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import org.joml.Matrix4f;
 
 import java.util.LinkedHashSet;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Set;
 
 /** Built-in clear cobalt liquid: depth-tested refraction, Beer-Lambert absorption and Fresnel sky reflection. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class WaterEffects {
     private static final Set<WaterSurface> SURFACES = new LinkedHashSet<>();
     private static final PostProcessGraphTarget MAIN = PostProcessGraphTarget.main();
@@ -71,7 +71,7 @@ public final class WaterEffects {
     private static WaterSurface surface(ClientLevel level) {
         return SURFACES.stream().filter(s -> s.level == level && !s.closed()).findFirst().orElse(null);
     }
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         for (var surface : List.copyOf(SURFACES)) {
             if (mc.level != surface.level) surface.close();

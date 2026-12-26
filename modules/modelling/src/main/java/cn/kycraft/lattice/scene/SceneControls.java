@@ -6,8 +6,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderHandEvent;
 import org.lwjgl.glfw.GLFW;
@@ -18,7 +18,7 @@ import java.util.function.DoubleConsumer;
 import java.util.function.IntConsumer;
 
 /** Single scoped immersive input profile. Vanilla movement, camera and Escape remain available. */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class SceneControls implements AutoCloseable {
     private static SceneControls active;
     private final Object level;
@@ -65,7 +65,7 @@ public final class SceneControls implements AutoCloseable {
         }
     }
     @SubscribeEvent public static void hand(RenderHandEvent event) { if (active != null) event.setCanceled(true); }
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         if (active != null && Minecraft.getInstance().level != active.level) active.close();
     }
     @Override public void close() {

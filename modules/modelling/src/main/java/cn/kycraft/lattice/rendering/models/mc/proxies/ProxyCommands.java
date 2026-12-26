@@ -6,7 +6,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
 import java.util.List;
@@ -36,7 +36,7 @@ import java.util.List;
  *
  * <p>For per-tick tracing, launch with {@code -Dlattice.proxy.debug=true}; see {@link ProxyDebug}.
  */
-@EventBusSubscriber
+@Mod.EventBusSubscriber(modid = "lattice")
 public final class ProxyCommands {
 
     private static final int MAX_LINES = 64;

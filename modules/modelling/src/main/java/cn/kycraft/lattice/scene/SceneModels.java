@@ -33,8 +33,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 import org.joml.Matrix4fc;
 import org.joml.Matrix4d;
 
@@ -51,7 +51,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * contain models, UI panels, lights and weather filters. Create and manage the scene on the client
  * render thread. Close it to release its entries, or let the client tick close it on a level change.
  */
-@EventBusSubscriber(modid = Lattice.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lattice", value = Dist.CLIENT)
 public final class SceneModels implements AutoCloseable {
     private static final Set<SceneModels> ACTIVE = new LinkedHashSet<>();
     private static final AtomicLong IDS = new AtomicLong();
@@ -369,7 +369,7 @@ public final class SceneModels implements AutoCloseable {
      *
      * @param event NeoForge's client post-tick notification
      */
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
         for (var scene : List.copyOf(ACTIVE)) {
             if (Minecraft.getInstance().level != scene.level) scene.close();
             else if (!Minecraft.getInstance().isPaused()) {
