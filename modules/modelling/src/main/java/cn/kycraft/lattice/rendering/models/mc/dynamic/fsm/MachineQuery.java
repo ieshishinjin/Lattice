@@ -5,7 +5,6 @@ import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.state.*;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.sync.*;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.codec.*;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.function.*;
-import cn.kycraft.lattice.rendering.models.mc.dynamic.fsm.cap.AnimationCapabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,12 +25,8 @@ public final class MachineQuery {
         if (level == null || pos == null) {
             return null;
         }
-        AnimationHost host = level.getCapability(AnimationCapabilities.MACHINE_BLOCK, pos, null);
-        if (host != null) {
+        if (level.getBlockEntity(pos) instanceof AnimationHost host) {
             return host.machine();
-        }
-        if (level.getBlockEntity(pos) instanceof AnimationHost fallback) {
-            return fallback.machine();
         }
         return null;
     }

@@ -18,8 +18,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -48,11 +46,6 @@ import java.util.function.Supplier;
             target = Type.class,
             extendedType = "com.mojang.datafixers.types.Type<?>"
     ),
-     @RegGenerator.Modifier(
-             type = "Capability",
-             target = Collection.class,
-             extendedType = "Collection<Pair<BlockCapability<?, ?>, ICapabilityProvider<?, ?, ?>>>"
-     )
 })
 public class BlockEntityReg<T extends BlockEntity> extends MinecraftDeferRegistryReg<BlockEntityReg<T>, BlockEntityType<?>, BlockEntityType<T>>{
 
@@ -107,17 +100,6 @@ public class BlockEntityReg<T extends BlockEntity> extends MinecraftDeferRegistr
         return RegFacade.callConfigure(this, "validBlocks", Arrays.asList(blockSuppliers));
     }
 
-    @RegGenerator.ModifyFunction(type = "Capability")
-    public <V, C> Collection<Pair<BlockCapability<?, ?>, ICapabilityProvider<?, ?, ?>>> addCapability(
-            Collection<Pair<BlockCapability<?, ?>, ICapabilityProvider<?, ?, ?>>> original,
-            BlockCapability<V, C> capability,
-            ICapabilityProvider<? super BlockEntity, C, V> provider
-    ) {
-        original.add(Pair.of(capability, provider));
-        return original;
-    }
-
-
     @Override
     protected BlockEntityType<T> createObject(ResourceLocation id) {
         Collection<Block> validBlocks = RegFacade.transformObject("ValidBlocksType", new ArrayList<>());
@@ -133,14 +115,5 @@ public class BlockEntityReg<T extends BlockEntity> extends MinecraftDeferRegistr
     @Override
     public void register(RegisterContext<?> context) {
         super.register(context);
-        context.onStage(RegistrationStage.REGISTER_CAPABILITIES, (ctx)->{
-            Collection<Pair<BlockCapability<?, ?>, ICapabilityProvider<?, ?, ?>>> capabilities = RegFacade.transformObject("Capability", new ArrayList<>());
-            for (Pair<BlockCapability<?, ?>, ICapabilityProvider<?, ?, ?>> capability : capabilities) {
-                ctx.getEvent().registerBlockEntity(
-                        (BlockCapability<Object, Object>)capability.getFirst(),
-                        getEntry(),
-                        (ICapabilityProvider<BlockEntity, Object, Object>)capability.getSecond());
-            }
-        });
     }
 }

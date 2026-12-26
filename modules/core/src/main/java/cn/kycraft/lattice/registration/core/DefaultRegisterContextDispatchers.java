@@ -9,7 +9,7 @@ import cn.kycraft.lattice.registration.stages.PayloadRegistrationStage;
 import cn.kycraft.lattice.registration.stages.RegisterStageContext;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
 import net.minecraftforge.eventbus.api.EventPriority;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 import net.minecraftforge.registries.NewRegistryEvent;
