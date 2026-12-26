@@ -25,7 +25,6 @@ public class CreateApplication {
     @PostConstruct
     public void init() {
         MinecraftForge.EVENT_BUS.register(CarriageEvents.class);
-        if(net.neoforged.fml.ModList.get().isLoaded("sable"))MinecraftForge.EVENT_BUS.register(cn.kycraft.lattice.create.compat.drive.ExternalTrainCarriers.class);
         var dynamics = TrainDynamicsSystem.TYPE;
         TrainDeviceRegistry.register(dynamics.id(), dynamics);
         var circuit = cn.kycraft.lattice.create.content.train.circuit.TrainCircuitSystem.TYPE;

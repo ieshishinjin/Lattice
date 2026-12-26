@@ -6,7 +6,6 @@ import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.Contraption;
 import cn.kycraft.lattice.create.CreateConfig;
 import cn.kycraft.lattice.create.client.model.CreateSceneHosts;
-import cn.kycraft.lattice.create.client.model.SableSceneHosts;
 import cn.kycraft.lattice.rendering.effect.RegisterRenderPipelinesEvent;
 import cn.kycraft.lattice.rendering.effect.builtin.light.WorldLights;
 import cn.kycraft.lattice.rendering.effect.builtin.weather.WeatherDepthPassContext;
@@ -86,9 +85,6 @@ public final class CreateWeatherOccluders {
                 if (snapshot != null) submit.accept(pose, snapshot);
             }
         });
-        if (SableSceneHosts.isAvailable()) {
-            SableWeatherBridge.register();
-        }
     }
 
     public static void onClientTick(TickEvent.ClientTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
@@ -145,12 +141,6 @@ public final class CreateWeatherOccluders {
 
     @Nullable
     private static ScenePose resolvePose(AbstractContraptionEntity entity, float partialTick) {
-        if (SableSceneHosts.isAvailable()) {
-            var sableHost = SableSceneHosts.contraption(entity);
-            if (sableHost.isPresent()) {
-                return sableHost.get().pose(partialTick);
-            }
-        }
         if (!entity.level().isClientSide() || entity.getContraption() == null || entity.isRemoved()) {
             return null;
         }
