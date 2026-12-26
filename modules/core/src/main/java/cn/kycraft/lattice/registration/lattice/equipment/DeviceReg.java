@@ -178,7 +178,7 @@ public class DeviceReg<R extends InstalledDevice> {
      * @param items items register that supplies the namespace
      * @return deferred reference to the portable item
      */
-    public DeferredItem<Portable> item(DeferredRegister.Items items) {
+    public RegistryObject<Portable> item(DeferredRegister<Item> items) {
         return items.register(id.getPath(), () -> new Portable(this));
     }
 
@@ -190,8 +190,8 @@ public class DeviceReg<R extends InstalledDevice> {
      * @param block supplier resolved when the entry is created
      * @return deferred reference to the placeable device item
      */
-    public DeferredItem<Placeable> blockItem(
-            DeferredRegister.Items items, String name, Supplier<? extends Block> block) {
+    public RegistryObject<Placeable> blockItem(
+            DeferredRegister<Item> items, String name, Supplier<? extends Block> block) {
         return items.register(name, () -> new Placeable(block.get(), this));
     }
 

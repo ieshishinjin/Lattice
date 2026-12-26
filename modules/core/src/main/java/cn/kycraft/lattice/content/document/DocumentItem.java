@@ -1,33 +1,29 @@
 package cn.kycraft.lattice.content.document;
 
-import cn.kycraft.lattice.Lattice;
-import cn.kycraft.lattice.LatticeApplication;
+import cn.kycraft.lattice.compat.component.ItemComponents;
 import cn.kycraft.lattice.core.rendering.ISpecialRenderingItem;
-import cn.kycraft.lattice.registration.minecraft.data_component.DataComponentReg;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.DeferredRegister;
 
-import java.util.Collection;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
-import java.util.function.Supplier;
 
 import static cn.kycraft.lattice.content.document.DocumentComponentRegistries.DOCUMENT_COMPONENT;
 
 public class DocumentItem extends Item implements ISpecialRenderingItem {
 
-
     public DocumentItem(Properties properties) {
-        super(
-                properties.component(DOCUMENT_COMPONENT::getEntry,new HashMap<>())
-        );
+        super(properties);
+        ItemComponents.setProperty(properties, DOCUMENT_COMPONENT.getEntry(), new HashMap<>());
+    }
+
+    @Override
+    public ItemStack getDefaultInstance() {
+        ItemStack stack = super.getDefaultInstance();
+        ItemComponents.set(stack, DOCUMENT_COMPONENT.getEntry(), new HashMap<>());
+        return stack;
     }
 
     @Override
@@ -37,10 +33,11 @@ public class DocumentItem extends Item implements ISpecialRenderingItem {
 
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        return (stack.has(DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(stack.get(DOCUMENT_COMPONENT::getEntry)).filter(Map::isEmpty).isEmpty()) ? 1 : getMaxStackSize();
+        return (ItemComponents.has(stack, DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(ItemComponents.get(stack, DOCUMENT_COMPONENT::getEntry)).filter(java.util.Map::isEmpty).isEmpty()) ? 1 : getMaxStackSize();
     }
 
-    protected int getMaxStackSize() {
+    @Override
+    public int getMaxStackSize() {
         return 64;
     }
 
@@ -52,6 +49,6 @@ public class DocumentItem extends Item implements ISpecialRenderingItem {
         if(stack.isEmpty() || !(stack.getItem() instanceof DocumentItem documentItem)) {
             return false;
         }
-        return (stack.has(DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(stack.get(DOCUMENT_COMPONENT::getEntry)).filter(Map::isEmpty).isPresent());
+        return (ItemComponents.has(stack, DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(ItemComponents.get(stack, DOCUMENT_COMPONENT::getEntry)).filter(java.util.Map::isEmpty).isPresent());
     }
 }

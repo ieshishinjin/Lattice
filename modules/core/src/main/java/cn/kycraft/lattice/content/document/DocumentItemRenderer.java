@@ -141,10 +141,10 @@ public class DocumentItemRenderer implements ISpecialItemRenderer {
     }
 
     public void renderItem(ItemStack stack, MultiBufferSource bufferSource, PoseStack poseStack, int light) {
-        if(!stack.getComponents().has(DOCUMENT_COMPONENT.getEntry()))
+        if(!cn.kycraft.lattice.compat.component.ItemComponents.has(stack, DOCUMENT_COMPONENT.getEntry()))
             return;
         Map<Holder<DocumentComponentType<?>>, Object> components =
-                stack.getComponents().get(DOCUMENT_COMPONENT.getEntry());
+                cn.kycraft.lattice.compat.component.ItemComponents.get(stack, DOCUMENT_COMPONENT.getEntry());
 
         if(components == null)
             return;

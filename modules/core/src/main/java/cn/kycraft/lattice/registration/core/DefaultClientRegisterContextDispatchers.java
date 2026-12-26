@@ -9,8 +9,7 @@ import cn.kycraft.lattice.registration.stages.FluidClientExtensionsStage;
 import cn.kycraft.lattice.registration.stages.MenuScreenBindingStage;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
 import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.client.event.RegisterMenuScreensEvent;
-import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Context
 @BeanOnlyIn.Client()
@@ -21,17 +20,17 @@ public class DefaultClientRegisterContextDispatchers {
     @PostConstruct
     public void init() {
         contextRegistry.register(RegisterContextRegistry.Side.CLIENT, (registry, modEventBus)->{
-            modEventBus.addListener(RegisterMenuScreensEvent.class, (event)->{
+            // Forge 1.20.1 has no RegisterMenuScreensEvent / RegisterClientExtensionsEvent.
+            // Both stages are dispatched once during client setup: menu screens bind through
+            // MenuScreens.register and fluid extensions are stored for FluidType#initializeClient.
+            modEventBus.addListener(FMLClientSetupEvent.class, (event)->{
                 contextRegistry.dispatch(RegisterContextRegistry.Side.CLIENT, registry, new RegisterContext<>(
                         RegistrationStage.MENU_SCREEN_BINDING,
-                        new MenuScreenBindingStage.Instance(event)
+                        new MenuScreenBindingStage.Instance()
                 ));
-            });
-
-            modEventBus.addListener(RegisterClientExtensionsEvent.class, (event)->{
                 registry.dispatchRegister(new RegisterContext<>(
                         RegistrationStage.REGISTER_CLIENT_EXTENSIONS,
-                        new FluidClientExtensionsStage(event)
+                        new FluidClientExtensionsStage()
                 ));
             });
 

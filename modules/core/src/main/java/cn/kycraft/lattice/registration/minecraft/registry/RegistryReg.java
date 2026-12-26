@@ -22,7 +22,11 @@ public class RegistryReg<T> extends Reg<RegistryReg<T>, Registry<T>> {
     @Override
     public void register(RegisterContext<?> context) {
         context.onStage(RegistrationStage.NEW_REGISTRY, event->{
-            event.register(registry);
+            if (registry instanceof cn.kycraft.lattice.compat.registry.CompatRegistry<?> compat) {
+                compat.register(event);
+            } else {
+                throw new IllegalStateException("Unsupported registry implementation: " + registry.getClass().getName());
+            }
         });
     }
 }

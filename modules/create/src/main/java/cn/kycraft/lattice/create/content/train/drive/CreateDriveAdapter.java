@@ -1,12 +1,10 @@
 package cn.kycraft.lattice.create.content.train.drive;
 
 import cn.kycraft.lattice.create.compat.createconsist.TrainAssemblies;
-import cn.kycraft.lattice.create.compat.drive.LoconauticsDriveAdapter;
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceManager;
 
 import com.simibubi.create.content.trains.entity.Train;
 
-import net.minecraftforge.fml.ModList;
 
 import java.util.OptionalDouble;
 
@@ -14,7 +12,8 @@ public final class CreateDriveAdapter {
     private CreateDriveAdapter() {}
 
     public static boolean isLoconauticsShadow(Train train) {
-        return ModList.get().isLoaded("loconautics") && LoconauticsDriveAdapter.isShadow(train);
+        // LoConautics has no 1.20.1 build; no external drive shadows exist on this baseline.
+        return false;
     }
 
     public static OptionalDouble step(

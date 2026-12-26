@@ -8,7 +8,8 @@ import cn.kycraft.lattice.registration.core.RegisterContext;
 import cn.kycraft.lattice.registration.minecraft.common.MinecraftDeferRegistryReg;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.core.component.DataComponentType;
+import cn.kycraft.lattice.compat.component.DataComponentType;
+import cn.kycraft.lattice.compat.component.ItemComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -18,9 +19,7 @@ import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ItemLike;
 import cn.kycraft.lattice.registration.core.CreativeTabModifiers;
 import template.cn.kycraft.lattice.registration.minecraft.creative_tab.CreativeTabReg;
@@ -119,7 +118,9 @@ public final class ItemReg<T extends Item> extends MinecraftDeferRegistryReg<Ite
         }
         properties = RegFacade.transformObject("ItemPropertyModifiers", properties);
         properties = this.applyProperties(Item.Properties.class, properties);
-        return supplier.apply(this).apply(properties);
+        T created = supplier.apply(this).apply(properties);
+        ItemComponents.applyDefaults(properties, created);
+        return created;
     }
 
     @RegGenerator.ModifyFunction(type = "IsFoodModifier")
@@ -135,7 +136,8 @@ public final class ItemReg<T extends Item> extends MinecraftDeferRegistryReg<Ite
             }
     )
     public <U> Item.Properties component(Item.Properties original, Supplier<DataComponentType<U>> added, U value) {
-        return original.component((DataComponentType<? super Object>) added, value);
+        ItemComponents.setProperty(original, added.get(), value);
+        return original;
     }
 
     @RegGenerator.ConfigureMember()

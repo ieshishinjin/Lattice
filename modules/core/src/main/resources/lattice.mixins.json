@@ -35,6 +35,7 @@
     "client.MixinGlslPreprocessor",
     "client.MixinLoadingOverlay",
     "client.MixinScreen",
+    "client.FluidTypeClientExtensionsMixin",
     "client.RenderFrameDispatcherMixin"
   ]
 }

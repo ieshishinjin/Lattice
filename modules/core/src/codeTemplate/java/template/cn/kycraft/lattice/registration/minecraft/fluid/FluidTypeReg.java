@@ -12,7 +12,6 @@ import net.minecraftforge.common.SoundAction;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -22,8 +21,8 @@ import java.util.function.Function;
  * the client rendering data of a fluid.
  * <p>
  * Client data (still / flowing / overlay sprites, tint, fog) is stored on this registration and
- * handed to the client through {@code RegisterClientExtensionsEvent}, which only fires on the
- * physical client, so nothing client-only is loaded on a dedicated server.
+ * handed to Forge through {@code FluidType#initializeClient} on the physical client, so nothing
+ * client-only is loaded on a dedicated server.
  *
  * @param <T> the fluid type class.
  */
@@ -59,7 +58,7 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
     }
 
     public FluidTypeReg(String name, Function<FluidTypeReg<T>, Function<FluidType.Properties, T>> supplier) {
-        super(name, NeoForgeRegistries.Keys.FLUID_TYPES);
+        super(name, ForgeRegistries.Keys.FLUID_TYPES);
         this.supplier = supplier;
     }
 
@@ -78,17 +77,16 @@ public class FluidTypeReg<T extends FluidType> extends MinecraftDeferRegistryReg
     /**
      * Registers the managed client extensions for the type this registration produced.
      * <p>
-     * Extensions go through {@code RegisterClientExtensionsEvent} rather than
-     * {@code FluidType#initializeClient}, so a type built by a custom factory still receives
-     * the still / flowing / overlay sprites, tint and fog configured on this registration.
-     * NeoForge rejects a type that is registered twice, so this is the only channel.
+     * On Forge 1.20.1 extensions are consumed through {@code FluidType#initializeClient}; the
+     * extension object is stored in {@link FluidClientExtensions}, which the client-side
+     * {@code FluidTypeClientExtensionsMixin} hands to Forge for the created type.
      */
-    public void registerClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+    public void registerClientExtensions() {
         T created = getCreatedType();
         if (created == null) {
             return;
         }
-        event.registerFluidType(new ClientExtensions(this), created);
+        FluidClientExtensions.register(created, new ClientExtensions(this));
     }
 
     /**

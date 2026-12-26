@@ -14,6 +14,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.registries.RegistryObject;
+import cn.kycraft.lattice.compat.registry.DeferredHolder;
 import net.minecraft.core.registries.Registries;
 
 import java.util.function.Consumer;

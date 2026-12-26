@@ -1,8 +1,18 @@
 package cn.kycraft.lattice.rendering.output.mc.stream;
-import net.caffeinemc.mods.sodium.client.render.chunk.map.ChunkTrackerHolder;
+
 import net.minecraft.client.multiplayer.ClientLevel;
-/** Mirrors Sodium's light-ready packet hook for snapshots delivered outside ClientPacketListener. */
+
+/**
+ * Forge 1.20.1 port stub of the Sodium light-ready packet hook.
+ *
+ * <p>The 1.21.1 implementation forwarded chunk status changes to Sodium's
+ * {@code ChunkTrackerHolder}; Sodium 0.6 is not part of the 1.20.1 baseline, so the notifications
+ * are intentionally ignored.</p>
+ */
 final class CameraSodiumChunks {
-    static void lightReady(ClientLevel level, int x, int z) { ChunkTrackerHolder.get(level).onChunkStatusAdded(x, z, 2); }
-    static void unloaded(ClientLevel level, int x, int z) { ChunkTrackerHolder.get(level).onChunkStatusRemoved(x, z, 3); }
+    private CameraSodiumChunks() {}
+
+    static void lightReady(ClientLevel level, int x, int z) {}
+
+    static void unloaded(ClientLevel level, int x, int z) {}
 }

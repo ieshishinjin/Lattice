@@ -10,6 +10,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.RegistryObject;
+import cn.kycraft.lattice.compat.registry.DeferredHolder;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;

@@ -30,9 +30,7 @@ public class LatticeMixinPlugin extends ServiceMixinPlugin {
                     "modelling.WorldViewLevelRendererMixin", "modelling.WorldViewAreaAccessor",
                     "modelling.WorldViewChunkRegionMixin", "modelling.WorldViewEntityRendererMixin",
                     "modelling.WorldViewParticleEngineMixin", "modelling.WorldViewSodiumSliceMixin",
-                    "modelling.WorldViewSodiumMixin",
-                    "modelling.WorldViewSodiumAssetJobMixin",
-                    "modelling.WorldViewShaderMixin", "modelling.WorldViewGaussianSamplerMixin", "modelling.WorldViewSkyColorMixin",
+                                                            "modelling.WorldViewShaderMixin", "modelling.WorldViewGaussianSamplerMixin", "modelling.WorldViewSkyColorMixin",
                     "modelling.ShaderSamplerAccessor",
                     "modelling.WorldViewMinecraftAccessor", "modelling.WorldViewNativeBuffersAccessor",
                     "modelling.WorldViewSkyBuffersAccessor", "modelling.WorldViewOutlineBuffersAccessor",
@@ -41,8 +39,7 @@ public class LatticeMixinPlugin extends ServiceMixinPlugin {
                     "modelling.WorldViewQualityMixin", "modelling.WorldViewLeafQualityMixin", "modelling.WorldViewAssetsMixin",
                     "modelling.PeelShaderLoaderMixin",
                     "modelling.PeelChunkRendererMixin",
-                    "modelling.PeelWorldRendererMixin",
-                    "modelling.WeatherLevelRendererMixin",
+                                        "modelling.WeatherLevelRendererMixin",
                     "modelling.ClientCommandGuardMixin");
         } catch (java.io.IOException exception) {
             throw new IllegalStateException("Cannot inspect optional modelling mixins", exception);

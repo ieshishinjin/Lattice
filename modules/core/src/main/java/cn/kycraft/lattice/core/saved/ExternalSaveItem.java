@@ -1,6 +1,7 @@
 package cn.kycraft.lattice.core.saved;
 
-import net.minecraft.core.component.DataComponentType;
+import cn.kycraft.lattice.compat.component.DataComponentType;
+import cn.kycraft.lattice.compat.component.ItemComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,12 +16,12 @@ public class ExternalSaveItem extends Item {
     }
 
     public ItemStack initialize(ItemStack input, Consumer<UUID> onCreate) {
-        if(input == null || input.has(SavedSystem.ITEM_SAVE_ID.getEntry()))
+        if(input == null || ItemComponents.has(input, SavedSystem.ITEM_SAVE_ID.getEntry()))
             return null;
         UUID id = UUID.randomUUID();
         input = input.copy();
         onCreate.accept(id);
-        input.set(SavedSystem.ITEM_SAVE_ID.getEntry(), id);
+        ItemComponents.set(input, SavedSystem.ITEM_SAVE_ID.getEntry(), id);
         return input;
     }
 
@@ -35,8 +36,8 @@ public class ExternalSaveItem extends Item {
 
     public UUID getSaveId(ItemStack stack){
         DataComponentType<UUID> type = SavedSystem.ITEM_SAVE_ID.getEntry();
-        if(!stack.has(type))
+        if(!ItemComponents.has(stack, type))
             return null;
-        return stack.get(type);
+        return ItemComponents.get(stack, type);
     }
 }

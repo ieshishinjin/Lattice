@@ -16,8 +16,7 @@ import cn.kycraft.lattice.compat.network.ByteBufCodecs;
 import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.NewRegistryEvent;
-import net.minecraftforge.registries.RegistryBuilder;
+import cn.kycraft.lattice.compat.registry.CompatRegistry;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,9 +24,7 @@ import java.util.Map;
 @Context()
 public class DocumentComponentRegistries {
     public static ResourceKey<Registry<DocumentComponentType<?>>> DOCUMENT_COMPONENT_KEY = ResourceKey.createRegistryKey(new ResourceLocation(Lattice.MODID, "document_component_type"));
-    public static Registry<DocumentComponentType<?>> DOCUMENT_COMPONENT_REGISTRY = new RegistryBuilder<>(DOCUMENT_COMPONENT_KEY)
-            .sync(true)
-            .create();
+    public static CompatRegistry<DocumentComponentType<?>> DOCUMENT_COMPONENT_REGISTRY = CompatRegistry.create(DOCUMENT_COMPONENT_KEY);
 
     public static final Codec<Map<Holder<DocumentComponentType<?>>, Object>> DOCUMENT_COMPONENT_PERSISTENT = Codec.dispatchedMap(
             DOCUMENT_COMPONENT_REGISTRY.holderByNameCodec(),

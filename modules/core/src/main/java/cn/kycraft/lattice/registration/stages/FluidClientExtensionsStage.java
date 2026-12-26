@@ -2,8 +2,6 @@ package cn.kycraft.lattice.registration.stages;
 
 import cn.kycraft.lattice.registration.minecraft.fluid.FluidTypeReg;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
 
 /**
  * Payload for {@link RegistrationStage#REGISTER_CLIENT_EXTENSIONS}.
@@ -13,14 +11,11 @@ import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
  * produced by a custom factory that does not extend the default managed type.
  */
 @Getter
-@RequiredArgsConstructor
 public class FluidClientExtensionsStage {
-    private final RegisterClientExtensionsEvent event;
-
     /**
      * Registers the managed extensions for one fluid type.
      */
     public void register(FluidTypeReg<?> reg) {
-        reg.registerClientExtensions(event);
+        reg.registerClientExtensions();
     }
 }

@@ -223,10 +223,10 @@ public class DeviceInventory {
     public String title(int slot) {
         var stack = stacks[origin(slot)];
         if (stack == null) return "";
-        var name = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
-        return name == null
-                ? ((DeviceReg.Carrier) stack.getItem()).type().title()
-                : name.getString(80);
+        if (!stack.hasCustomHoverName())
+            return ((DeviceReg.Carrier) stack.getItem()).type().title();
+        String name = stack.getHoverName().getString();
+        return name.length() > 80 ? name.substring(0, 80) : name;
     }
 
     /**

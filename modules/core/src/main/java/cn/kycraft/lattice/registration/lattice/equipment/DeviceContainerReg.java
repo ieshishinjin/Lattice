@@ -87,8 +87,8 @@ public record DeviceContainerReg(int capacity, DeviceReg.Role role, DeviceReg<?>
      * @param factory creates a host block from this layout
      * @return deferred reference to the registered block
      */
-    public <B extends Block & DeviceContainer> DeferredBlock<B> block(
-            DeferredRegister.Blocks blocks, String name, Function<DeviceContainerReg, B> factory) {
+    public <B extends Block & DeviceContainer> RegistryObject<B> block(
+            DeferredRegister<Block> blocks, String name, Function<DeviceContainerReg, B> factory) {
         return blocks.register(
                 name,
                 () -> {

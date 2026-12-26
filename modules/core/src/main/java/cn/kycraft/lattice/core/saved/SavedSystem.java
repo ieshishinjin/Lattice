@@ -2,6 +2,7 @@ package cn.kycraft.lattice.core.saved;
 
 
 import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.component.DataComponentRegistry;
 import io.micronaut.context.annotation.Context;
 import jakarta.inject.Named;
 import net.minecraftforge.eventbus.api.IEventBus;
