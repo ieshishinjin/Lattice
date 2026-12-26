@@ -5,6 +5,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 
@@ -28,7 +29,7 @@ public interface Saved<T extends SavedData> {
      * @param <T> saved-data type
      */
     public class Impl<T extends SavedData> implements Saved<T> {
-        private final SavedData.Factory<T> factory;
+        private final SavedDataFactory<T> factory;
         private MinecraftServer server;
         private final String name;
 
@@ -40,7 +41,7 @@ public interface Saved<T extends SavedData> {
          * @param name persistent saved-data name
          * @param factory factory for creating and loading the saved data
          */
-        public Impl(String name, SavedData.Factory<T> factory) {
+        public Impl(String name, SavedDataFactory<T> factory) {
             this.name = name;
             this.factory = factory;
         }
@@ -61,7 +62,7 @@ public interface Saved<T extends SavedData> {
                 if(level == null) {
                     throw new IllegalArgumentException("The dimension " + dim + " is not loaded.");
                 }
-                return level.getDataStorage().computeIfAbsent(factory, name);
+                return level.getDataStorage().computeIfAbsent(factory.loader(level.registryAccess()), factory.constructor(), name);
             });
         }
 

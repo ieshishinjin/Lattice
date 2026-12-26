@@ -89,7 +89,7 @@ public class IrisCompat {
         modelFormatReported = true;
         String version = irisModContainer.map(mod -> mod.getModInfo().getVersion().toString()).orElse("unknown");
         Minecraft client = Minecraft.getInstance();
-        client.getToasts().addToast(SystemToast.multiline(client, new SystemToast.SystemToastId(),
+        client.getToasts().addToast(SystemToast.multiline(client, SystemToast.SystemToastIds.TUTORIAL_HINT,
                 Component.translatable("lattice.iris.models.unavailable.title"),
                 Component.translatable("lattice.iris.models.unavailable.message", version)));
     }

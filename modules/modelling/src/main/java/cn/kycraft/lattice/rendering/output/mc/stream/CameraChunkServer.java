@@ -101,13 +101,11 @@ public final class CameraChunkServer {
         final ArrayDeque<Long> ticketQueue = new ArrayDeque<>();
         final Set<Long> tickets = new LinkedHashSet<>(), sent = new HashSet<>(), pending = new LinkedHashSet<>();
         int lastRequest;
-        final net.minecraft.network.ProtocolInfo<ClientGamePacketListener> entityProtocol;
         long sequence;
         final Set<Integer> trackedEntities = new HashSet<>();
         Subscription(ServerPlayer player, CameraChunkRequest request) {
             this.player = player; this.level = player.serverLevel(); this.request = request;
             lastRequest = player.server.getTickCount();
-            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new FriendlyByteBuf(b, level.registryAccess()));
             // Near-to-far rings, including one light/meshing neighbour around the requested view.
             for (int r = 0; r <= request.radius() + 1; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++)
                 if (Math.max(Math.abs(dx), Math.abs(dz)) == r) ticketQueue.add(ChunkPos.asLong(request.x() + dx, request.z() + dz));
@@ -130,9 +128,9 @@ public final class CameraChunkServer {
                 if (chunk == null || !chunk.isLightCorrect()) continue;
                 var performance = cn.kycraft.lattice.rendering.output.profile.CameraChunkSnapshotEvent.start();
                 var packet = new ClientboundLevelChunkWithLightPacket(chunk, source.getLightEngine(), null, null);
-                var buffer = new FriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
+                var buffer = new FriendlyByteBuf(Unpooled.buffer());
                 try {
-                    ClientboundLevelChunkWithLightPacket.STREAM_CODEC.encode(buffer, packet);
+                    packet.write(buffer);
                     int length = buffer.readableBytes();
                     int count = (length + CameraChunkFragment.PART_SIZE - 1) / CameraChunkFragment.PART_SIZE;
                     if (count > CameraChunkFragment.MAX_PARTS) throw new IllegalStateException("Camera chunk exceeds protocol bound");
@@ -158,11 +156,11 @@ public final class CameraChunkServer {
                 if (trackedEntities.add(entity.getId())) {
                     // Never consume packDirty or run ServerEntity.sendChanges: main player tracking retains ownership of those.
                     var tracker = new ServerEntity(level, entity, 1, true, ignored -> {});
-                    sendEntity(entity.getAddEntityPacket(tracker));
+                    sendEntity(entity.getAddEntityPacket());
                 }
                 sendEntity(new ClientboundTeleportEntityPacket(entity));
                 sendEntity(new ClientboundRotateHeadPacket(entity, (byte) net.minecraft.util.Mth.floor(entity.getYHeadRot() * 256 / 360)));
-                var data = Arrays.stream(((cn.kycraft.lattice.mixins.modelling.CameraEntityDataAccessor) entity.getEntityData()).lattice$items())
+                var data = ((cn.kycraft.lattice.mixins.modelling.CameraEntityDataAccessor) entity.getEntityData()).lattice$items().values().stream()
                         .<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>>map(item -> item.value()).toList();
                 if (data != null) sendEntity(new ClientboundSetEntityDataPacket(entity.getId(), data));
                 if (entity instanceof LivingEntity living) {
@@ -172,8 +170,8 @@ public final class CameraChunkServer {
                     sendEntity(new ClientboundUpdateAttributesPacket(entity.getId(), living.getAttributes().getSyncableAttributes()));
                 }
                 sendEntity(new ClientboundSetPassengersPacket(entity));
-                if (entity instanceof net.minecraft.world.entity.Leashable leashable && leashable.isLeashed())
-                    sendEntity(new ClientboundSetEntityLinkPacket(entity, leashable.getLeashHolder()));
+                if (entity instanceof net.minecraft.world.entity.Mob mob && mob.isLeashed() && mob.getLeashHolder() != null)
+                    sendEntity(new ClientboundSetEntityLinkPacket(entity, mob.getLeashHolder()));
             }
             int[] removed = trackedEntities.stream().filter(id -> !present.contains(id)).mapToInt(Integer::intValue).toArray();
             if (removed.length != 0) sendEntity(new ClientboundRemoveEntitiesPacket(removed));
@@ -181,9 +179,9 @@ public final class CameraChunkServer {
         }
         void sendEntity(Packet<? super ClientGamePacketListener> packet) {
             if (!CameraEntityPackets.allowed(packet)) return;
-            var buffer = Unpooled.buffer();
+            var buffer = new FriendlyByteBuf(Unpooled.buffer());
             try {
-                entityProtocol.codec().encode(buffer, packet);
+                CameraEntityPackets.encode(packet, buffer);
                 if (buffer.readableBytes() > 700_000) throw new IllegalStateException("Camera entity exceeds protocol bound");
                 byte[] bytes = new byte[buffer.readableBytes()]; buffer.readBytes(bytes);
                 PacketDistributor.sendToPlayer(player, new CameraEntityPayload(request.camera(), request.epoch(), bytes));

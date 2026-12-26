@@ -6,11 +6,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -24,13 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.entity.*;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.level.storage.WritableLevelData;
 import net.minecraft.world.phys.Vec3;
@@ -39,6 +36,7 @@ import net.minecraft.world.ticks.BlackholeTickAccess;
 import net.minecraft.world.ticks.LevelTickAccess;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,7 +68,7 @@ public final class PreviewLevel extends Level {
         if ((long) max - min > MinecraftModelSources.MAX_SPAN) throw new IllegalArgumentException("Preview height exceeds limit");
         minimumY = Math.floorDiv(min, 16) * 16;
         height = Math.max(16, (Math.floorDiv(max, 16) + 1) * 16 - minimumY);
-        biome = registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+        biome = registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS);
         source = new ChunkSource() {
             private final LevelLightEngine lights = new LevelLightEngine(this, false, false);
             @Override public ChunkAccess getChunk(int x, int z, ChunkStatus status, boolean required) { return PreviewLevel.this.getChunk(x, z); }
@@ -78,7 +76,6 @@ public final class PreviewLevel extends Level {
             @Override public String gatherStats() { return "preview"; }
             @Override public int getLoadedChunksCount() { return chunks.size(); }
             @Override public LevelLightEngine getLightEngine() { return lights; }
-            @Override public net.minecraft.world.level.BlockGetter getLevel() { return PreviewLevel.this; }
         };
     }
 
@@ -126,14 +123,12 @@ public final class PreviewLevel extends Level {
     @Override public boolean isAreaLoaded(BlockPos pos, int radius) { return true; }
     @Override public LevelTickAccess<Block> getBlockTicks() { return BlackholeTickAccess.emptyLevelList(); }
     @Override public LevelTickAccess<Fluid> getFluidTicks() { return BlackholeTickAccess.emptyLevelList(); }
-    @Override public TickRateManager tickRateManager() { return host.tickRateManager(); }
     @Override public FeatureFlagSet enabledFeatures() { return host.enabledFeatures(); }
     @Override public Scoreboard getScoreboard() { return new Scoreboard(); }
     @Override public RecipeManager getRecipeManager() { return host.getRecipeManager(); }
-    @Override public PotionBrewing potionBrewing() { return host.potionBrewing(); }
-    @Override public MapItemSavedData getMapData(MapId id) { return null; }
-    @Override public void setMapData(MapId id, MapItemSavedData data) {}
-    @Override public MapId getFreeMapId() { return new MapId(0); }
+    @Override public MapItemSavedData getMapData(String id) { return null; }
+    @Override public void setMapData(String id, MapItemSavedData data) {}
+    @Override public int getFreeMapId() { return 0; }
     @Override public void sendBlockUpdated(BlockPos pos, BlockState previous, BlockState next, int flags) {}
     @Override public void updateNeighbourForOutputSignal(BlockPos pos, Block block) {}
     @Override public void levelEvent(Player player, int type, BlockPos pos, int data) {}
@@ -144,11 +139,7 @@ public final class PreviewLevel extends Level {
                                           SoundSource category, float volume, float pitch, long seed) {}
     @Override public String gatherChunkSourceStats() { return "preview"; }
     @Override public void destroyBlockProgress(int id, BlockPos pos, int amount) {}
-    @Override public void setDayTimeFraction(float value) {}
-    @Override public float getDayTimeFraction() { return host.getDayTimeFraction(); }
-    @Override public float getDayTimePerTick() { return host.getDayTimePerTick(); }
-    @Override public void setDayTimePerTick(float value) {}
-    @Override public void close() {
+    @Override public void close() throws IOException {
         for (BlockEntity entity : blockEntities.values()) entity.setLevel(null);
         blockEntities.clear();
         chunks.clear();

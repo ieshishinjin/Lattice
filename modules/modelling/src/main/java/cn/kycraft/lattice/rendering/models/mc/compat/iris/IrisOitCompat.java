@@ -29,7 +29,7 @@ public final class IrisOitCompat {
         LOGGER.warn("Lattice weighted OIT unavailable with Iris {} and Sodium {} ({}). Using sorted translucency.",
                 iris, modVersion("sodium"), reason, cause);
         Minecraft client = Minecraft.getInstance();
-        client.getToasts().addToast(SystemToast.multiline(client, new SystemToast.SystemToastId(),
+        client.getToasts().addToast(SystemToast.multiline(client, SystemToast.SystemToastIds.TUTORIAL_HINT,
                 Component.translatable("lattice.oit.fallback.title"),
                 Component.translatable("lattice.oit.fallback.iris", iris)));
     }

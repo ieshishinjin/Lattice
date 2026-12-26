@@ -203,7 +203,7 @@ public class RailwayData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag compoundTag, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag compoundTag) {
         ResourcePalette palette = new ResourcePalette();
         DimensionPalette dimensions = new DimensionPalette();
         compoundTag.put("Data", this.write(dimensions, palette));

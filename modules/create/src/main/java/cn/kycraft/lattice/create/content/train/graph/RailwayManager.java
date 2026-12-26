@@ -4,12 +4,12 @@ import io.micronaut.context.annotation.Context;
 import cn.kycraft.lattice.create.CreateModBeans;
 import cn.kycraft.lattice.inject.auto_configure.Saved;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.saveddata.SavedData;
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 
 @Context
 @CreateModBeans
 public class RailwayManager {
-    Saved<RailwayData> railwayData = new Saved.Impl<>("lattice_railway_data", new SavedData.Factory<>(
+    Saved<RailwayData> railwayData = new Saved.Impl<>("lattice_railway_data", new SavedDataFactory<>(
             RailwayData::new,
             RailwayData::load
     ));

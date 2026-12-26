@@ -134,7 +134,7 @@ public final class MinecraftFrameWindows {
         private WindowOutput(FramePreviewWindow.Options options) {
             if (HeadlessClient.egl()) throw new IllegalStateException("Native preview windows require a display server; EGL headless exports through FBO consumers");
             long parent = Minecraft.getInstance().getWindow().getWindow();
-            if (!net.neoforged.fml.loading.FMLConfig.getBoolConfigValue(net.neoforged.fml.loading.FMLConfig.ConfigValue.EARLY_WINDOW_CONTROL))
+            if (!net.minecraftforge.fml.loading.FMLConfig.getBoolConfigValue(net.minecraftforge.fml.loading.FMLConfig.ConfigValue.EARLY_WINDOW_CONTROL))
                 display = new FramePreviewWindow(parent, options, 3, 2);
             else display = new FramePreviewWindow(parent, options);
         }

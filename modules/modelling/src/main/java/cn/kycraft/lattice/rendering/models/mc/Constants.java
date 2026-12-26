@@ -103,6 +103,7 @@ public class Constants {
         }
     };
     private static boolean renderPipelineRegistrationPosted;
+    private static boolean renderBuffersRegistered;
 
     /**
      * Initializes client-only shader, UI, and render-pipeline services.
@@ -117,9 +118,13 @@ public class Constants {
         if (UI_BACKEND == null) {
             UI_BACKEND = new UIBackend();
         }
+        if (!renderBuffersRegistered) {
+            renderBuffersRegistered = true;
+            onRegisterRenderBuffers();
+        }
         if (!renderPipelineRegistrationPosted) {
             renderPipelineRegistrationPosted = true;
-            ModLoader.postEvent(new RegisterRenderPipelinesEvent(CLIENT_RENDER_PIPELINES));
+            ModLoader.get().postEvent(new RegisterRenderPipelinesEvent(CLIENT_RENDER_PIPELINES));
         }
     }
 
@@ -264,10 +269,10 @@ public class Constants {
     /**
      * Registers render buffers used by Lattice model and OIT passes.
      *
-     * @param event render-buffer registration event
+     * <p>Forge 1.20.1 has no {@code RegisterRenderBuffersEvent}; the method runs once from
+     * {@link #onClientSetup(FMLClientSetupEvent)} instead.</p>
      */
-    @SubscribeEvent
-    public static void onRegisterRenderBuffers(RegisterRenderBuffersEvent event) {
+    public static void onRegisterRenderBuffers() {
         RenderState.OPAQUE_RENDER_TYPE = createModelRenderType(
                 "lattice:uml_opaque_render_type", RenderState.UML_SHADER, false);
         RenderState.CUTOUT_RENDER_TYPE = createModelRenderType(

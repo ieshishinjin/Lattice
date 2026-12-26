@@ -8,6 +8,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.saveddata.SavedData;
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -15,8 +16,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class GlobalDeviceSavedData extends SavedData {
-    public static final Factory<GlobalDeviceSavedData> FACTORY =
-            new Factory<>(GlobalDeviceSavedData::new, GlobalDeviceSavedData::new);
+    public static final SavedDataFactory<GlobalDeviceSavedData> FACTORY =
+            new SavedDataFactory<>(GlobalDeviceSavedData::new, GlobalDeviceSavedData::new);
 
     protected ResourceLocation type;
     protected CompoundTag data = new CompoundTag();
@@ -80,7 +81,8 @@ public class GlobalDeviceSavedData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag tag) {
+        HolderLookup.Provider provider = net.minecraft.core.RegistryAccess.EMPTY;
         if (type != null) tag.putString("type", type.toString());
         tag.put("deviceData", data);
         ListTag entries = new ListTag();

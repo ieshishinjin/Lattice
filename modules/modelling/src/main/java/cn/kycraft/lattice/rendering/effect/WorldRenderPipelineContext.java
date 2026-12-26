@@ -82,7 +82,7 @@ public record WorldRenderPipelineContext(
                 event.getModelViewMatrix(),
                 event.getProjectionMatrix(),
                 event.getRenderTick(),
-                event.getPartialTick(),
+                DeltaTracker.of(event.getPartialTick()),
                 event.getCamera(),
                 event.getFrustum(),
                 minecraft.renderBuffers(),

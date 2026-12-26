@@ -23,7 +23,6 @@ import cn.kycraft.lattice.compat.network.PacketDistributor;
 import cn.kycraft.lattice.compat.network.PayloadChannel;
 import java.util.*;
 import cn.kycraft.lattice.mixins.modelling.WorldViewConnectionAccessor;
-import net.minecraft.network.protocol.game.GameProtocols;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -63,7 +62,6 @@ public final class CameraChunkClient {
         private final int radius;
         /** Isolated client level receiving camera chunks and entities. */
         public final ClientLevel level;
-        private final net.minecraft.network.ProtocolInfo<net.minecraft.network.protocol.game.ClientGamePacketListener> entityProtocol;
         private final Set<Long> loaded = new HashSet<>();
         private final Map<Long, Assembly> assembling = new HashMap<>();
         private CameraTreeFilter trees;
@@ -85,7 +83,6 @@ public final class CameraChunkClient {
                     ((WorldViewLevelDataAccessor) main.getLevelData()).lattice$isFlat());
             level = new ClientLevel(mc.getConnection(), data, main.dimension(), main.dimensionTypeRegistration(), radius,
                     0, mc::getProfiler, renderer, main.isDebug(), ((WorldViewBiomeAccessor) main.getBiomeManager()).lattice$seed());
-            entityProtocol = GameProtocols.CLIENTBOUND_TEMPLATE.bind(b -> new FriendlyByteBuf(b, level.registryAccess()));
             SESSIONS.put(id, this);
         }
         /**
@@ -158,9 +155,9 @@ public final class CameraChunkClient {
             byte[] packetBytes = assembly.accept(fragment);
             if (packetBytes == null) return;
             assembling.remove(fragment.sequence());
-            var buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(packetBytes), level.registryAccess());
+            var buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(packetBytes));
             try {
-                var packet = ClientboundLevelChunkWithLightPacket.STREAM_CODEC.decode(buffer);
+                var packet = new ClientboundLevelChunkWithLightPacket(buffer);
                 if (packet.getX() != fragment.x() || packet.getZ() != fragment.z() || buffer.isReadable())
                     throw new IllegalArgumentException("Camera chunk envelope mismatch");
                 apply(packet);
@@ -168,9 +165,9 @@ public final class CameraChunkClient {
         }
         private void receiveEntity(CameraEntityPayload payload) {
             if (closed || !subscribed || payload.epoch() != epoch) return;
-            var buffer = Unpooled.wrappedBuffer(payload.packet());
+            var buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(payload.packet()));
             try {
-                var packet = entityProtocol.codec().decode(buffer);
+                var packet = CameraEntityPackets.decode(buffer);
                 if (buffer.isReadable() || !CameraEntityPackets.allowed(packet)) throw new IllegalArgumentException("Unexpected camera entity packet");
                 var connection = Minecraft.getInstance().getConnection();
                 if (packet instanceof ClientboundAddEntityPacket spawn) {

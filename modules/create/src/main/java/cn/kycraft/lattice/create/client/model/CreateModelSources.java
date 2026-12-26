@@ -2,7 +2,6 @@ package cn.kycraft.lattice.create.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.Contraption;
@@ -60,7 +59,8 @@ public final class CreateModelSources {
     /** Copies the item, loads through Create's loader, and applies its mirror/rotation to a private schematic level. */
     public static MinecraftModelSource schematic(Level host, ItemStack schematic) {
         ItemStack copy = schematic.copy();
-        if (!copy.has(AllDataComponents.SCHEMATIC_FILE)) throw new IllegalArgumentException("Item has no Create schematic file");
+        if (copy.getTag() == null || !copy.getTag().contains("File", net.minecraft.nbt.Tag.TAG_STRING))
+            throw new IllegalArgumentException("Item has no Create schematic file");
         StructureTemplate template = SchematicItem.loadSchematic(host, copy);
         if (template.getSize().equals(net.minecraft.core.Vec3i.ZERO)) throw new IllegalArgumentException("Create schematic could not be loaded");
         var settings = SchematicItem.getSettings(copy);

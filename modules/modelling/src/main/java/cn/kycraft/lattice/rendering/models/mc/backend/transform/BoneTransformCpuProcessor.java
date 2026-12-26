@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.transform;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import cn.kycraft.lattice.rendering.models.mc.backend.KsgVertexBuffer;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
@@ -58,8 +59,8 @@ public class BoneTransformCpuProcessor {
         this.tangentCalculator = tangentCalculator;
 
         Map<VertexFormatElement, Integer> offsets = Map.of(
-                VertexFormatElement.POSITION, bufOffsets.get(VertexFormatElement.POSITION),
-                VertexFormatElement.NORMAL, bufOffsets.get(VertexFormatElement.NORMAL),
+                DefaultVertexFormat.ELEMENT_POSITION, bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION),
+                DefaultVertexFormat.ELEMENT_NORMAL, bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL),
                 RenderState.TANGENT, bufOffsets.get(RenderState.TANGENT));
         this.cpuSkinning = new CpuVertexSkinning(buffer, vertexSize, offsets, skeleton.getSkeleton(), vertices, meshes, true);
         this.tangentMeshes = tangentMeshes;

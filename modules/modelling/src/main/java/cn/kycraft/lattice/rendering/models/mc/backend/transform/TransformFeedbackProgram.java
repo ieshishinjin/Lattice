@@ -7,6 +7,7 @@ import cn.kycraft.lattice.rendering.models.uml.backend.gpu.GpuUploadRing;
 import cn.kycraft.lattice.rendering.models.uml.backend.gpu.SkinningAttributes;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
@@ -277,8 +278,8 @@ public class TransformFeedbackProgram implements AutoCloseable {
     }
 
     protected void setupIrisGpuSkinningSourceAttributes() {
-        SkinningAttributes.configure(vertexSize, bufOffsets.get(VertexFormatElement.POSITION),
-                bufOffsets.get(VertexFormatElement.NORMAL), bufOffsets.get(RenderState.TANGENT),
+        SkinningAttributes.configure(vertexSize, bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION),
+                bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL), bufOffsets.get(RenderState.TANGENT),
                 bufOffsets.get(RenderState.BONE_BINDING_TYPE), bufOffsets.get(RenderState.BONE_INDICES),
                 bufOffsets.get(RenderState.BONE_WEIGHTS), bufOffsets.get(RenderState.SDEF_R0),
                 bufOffsets.get(RenderState.SDEF_R1), bufOffsets.get(RenderState.SDEF_C));

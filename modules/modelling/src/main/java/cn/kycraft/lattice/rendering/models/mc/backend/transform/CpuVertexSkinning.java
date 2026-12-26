@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.transform;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.SkeletonInstance;
@@ -220,8 +221,8 @@ public final class CpuVertexSkinning {
                             @Nullable Consumer<Vector3f> includePosition) {
         if (startInclusive >= endExclusive) return;
         boolean updateTangents = tangents == Tangents.SKIN;
-        int positionOffset = offsets.get(VertexFormatElement.POSITION);
-        int normalOffset = offsets.get(VertexFormatElement.NORMAL);
+        int positionOffset = offsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        int normalOffset = offsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
         int tangentOffset = tangents == Tangents.KEEP ? 0 : offsets.get(RenderState.TANGENT);
         List<BoneContext> contexts = new ArrayList<>();
         Map<Bone, Transform> absoluteTransforms = skeleton.getAbsoluteTransforms();

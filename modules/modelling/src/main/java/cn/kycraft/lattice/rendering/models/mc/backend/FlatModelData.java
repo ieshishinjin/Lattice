@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import cn.kycraft.lattice.rendering.models.mc.backend.transform.CpuVertexSkinning;
@@ -192,13 +193,13 @@ public class FlatModelData implements AutoCloseable {
         this.overlay = overlay;
         this.lightmap = lightmap;
 
-        this.posOffset = bufOffsets.get(VertexFormatElement.POSITION);
-        this.normOffset = bufOffsets.getOrDefault(VertexFormatElement.NORMAL, -1);
-        this.colorOffset = bufOffsets.getOrDefault(VertexFormatElement.COLOR, -1);
+        this.posOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        this.normOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_NORMAL, -1);
+        this.colorOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_COLOR, -1);
         this.tangOffset = bufOffsets.getOrDefault(RenderState.TANGENT, -1);
         this.uv0Offset = bufOffsets.getOrDefault(VertexFormatElement.UV, -1);
-        this.overlayOffset = bufOffsets.getOrDefault(VertexFormatElement.UV1, -1);
-        this.lightmapOffset = bufOffsets.getOrDefault(VertexFormatElement.UV2, -1);
+        this.overlayOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_UV1, -1);
+        this.lightmapOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_UV2, -1);
         this.bindingTypeOffset = bufOffsets.getOrDefault(RenderState.BONE_BINDING_TYPE, -1);
         this.bindingBoneOffset = bufOffsets.getOrDefault(RenderState.BONE_INDICES, -1);
         this.bindingWeightOffset = bufOffsets.getOrDefault(RenderState.BONE_WEIGHTS, -1);

@@ -72,8 +72,19 @@ sourceSets {
             exclude 'cn/kycraft/lattice/mixins/modelling/PeelWorldRendererMixin.java'
             exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewSodiumMixin.java'
             exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewSodiumAssetJobMixin.java'
+            // 1.21.1-only chunk/renderer mixins; the 1.20.1 render pipeline uses its own hooks.
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewGameRendererMixin.java'
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewVanillaChunkJobMixin.java'
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewBufferPoolMixin.java'
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewAreaAccessor.java'
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewLevelRendererMixin.java'
+            exclude 'cn/kycraft/lattice/mixins/modelling/WorldViewNativeBuffersAccessor.java'
             // Scripting module is not part of the first port stage.
             exclude 'cn/kycraft/lattice/create/scripting/CreateScriptProvider.java'
+            exclude 'cn/kycraft/lattice/mixins/client/AccessorByteBufferBuilder.java'
+            // 1.21-only CompositePackResources / SharedZipFileAccess mixins.
+            exclude 'cn/kycraft/lattice/mixins/CompositePackResourcesAccess.java'
+            exclude 'cn/kycraft/lattice/mixins/SharedZipFileAccessAccess.java'
         }
         resources {
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/resources" })

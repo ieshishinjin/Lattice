@@ -5,7 +5,7 @@ import com.mojang.datafixers.DataFixer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DimensionDataStorage;
-import net.neoforged.neoforge.common.IOUtilities;
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 
 import java.io.File;
 import java.io.IOException;
@@ -18,14 +18,15 @@ import java.util.Set;
 
 public class ScopedNbtSavedData<T extends SavedData> extends CustomSavedData {
     private final Path path;
-    private final SavedData.Factory<T> factory;
+    private final SavedDataFactory<T> factory;
+    private final HolderLookup.Provider provider;
 
     DimensionDataStorage dimensionDataStorage;
     private Set<String> pendingRemove = new HashSet<>();
 
     public ScopedNbtSavedData(
             String basePath,
-            SavedData.Factory<T> factory,
+            SavedDataFactory<T> factory,
             Path path,
             HolderLookup.Provider provider,
             DataFixer fixer
@@ -36,13 +37,12 @@ public class ScopedNbtSavedData<T extends SavedData> extends CustomSavedData {
                 throw new IllegalStateException("Cannot mkdir for NBT Saved Data: " + basePath);
         }
         this.factory = factory;
-        this.dimensionDataStorage = new DimensionDataStorage(this.path.toFile(), fixer, provider);
+        this.provider = provider;
+        this.dimensionDataStorage = new DimensionDataStorage(this.path.toFile(), fixer);
     }
     @Override
     public void save(Path path, HolderLookup.Provider provider) {
         if (!pendingRemove.isEmpty()) {
-            // A previous save may still be writing a file that is now marked for deletion.
-            IOUtilities.waitUntilIOWorkerComplete();
             pendingRemove.removeIf(this::deleteSavedFile);
         }
         this.dimensionDataStorage.save();
@@ -66,7 +66,7 @@ public class ScopedNbtSavedData<T extends SavedData> extends CustomSavedData {
     public T get(String key) {
         if(this.pendingRemove.contains(key))
             return null;
-        return this.dimensionDataStorage.get(this.factory, key);
+        return this.dimensionDataStorage.get(this.factory.loader(provider), key);
     }
 
     public T computeIfAbsent(String key) {
@@ -76,7 +76,7 @@ public class ScopedNbtSavedData<T extends SavedData> extends CustomSavedData {
             this.dimensionDataStorage.set(key, data);
             return data;
         }
-        return this.dimensionDataStorage.computeIfAbsent(this.factory, key);
+        return this.dimensionDataStorage.computeIfAbsent(this.factory.loader(provider), this.factory.constructor(), key);
     }
 
     public List<String> getAllSavedNames() {

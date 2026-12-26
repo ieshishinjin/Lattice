@@ -6,11 +6,9 @@ import cn.kycraft.lattice.core.resource.pack.ScopedVanillaFileResourcePack;
 import cn.kycraft.lattice.core.resource.pack.ScopedVanillaPathResourcePack;
 import cn.kycraft.lattice.core.resource.pack.VfsBackedPackResources;
 import cn.kycraft.lattice.mixins.*;
-import net.minecraft.server.packs.CompositePackResources;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PathPackResources;
-import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import org.jetbrains.annotations.NotNull;
@@ -92,18 +90,15 @@ public class ScopedResourceManager implements ResourceManagerReloadListener {
     }
 
     private void adapt(PackResources next, boolean inheritedServerSource) {
-        boolean serverSource = inheritedServerSource || next.location().source() == PackSource.SERVER;
-        if(next instanceof CompositePackResources composite) {
-            adapt(((CompositePackResourcesAccess) composite).getPrimaryPackResources(), serverSource);
-            for (PackResources resources : ((CompositePackResourcesAccess) composite).getPackResourcesStack()) {
-                adapt(resources, serverSource);
-            }
-        } else if(next instanceof VfsBackedPackResources vfsBacked) {
+        // Forge 1.20.1 exposes no pack source on PackResources and no CompositePackResources;
+        // MultiPackResourceManager#listPacks already returns the flattened pack list.
+        boolean serverSource = inheritedServerSource;
+        if(next instanceof VfsBackedPackResources vfsBacked) {
             add(vfsBacked.asScopedPackResources(), serverSource);
         } else if(next instanceof PathPackResources path) {
             add(new ScopedVanillaPathResourcePack(((PathPackResourcesMixin) path).getRoot(), path), serverSource);
         } else if(next instanceof FilePackResources file) {
-            add(new ScopedVanillaFileResourcePack(((SharedZipFileAccessAccess)((FilePackResourcesMixin)file).getZipFileAccess()).invokeGetOrCreateZipFile()), serverSource);
+            add(new ScopedVanillaFileResourcePack(((FilePackResourcesMixin)file).invokeGetOrCreateZipFile()), serverSource);
         }
     }
 

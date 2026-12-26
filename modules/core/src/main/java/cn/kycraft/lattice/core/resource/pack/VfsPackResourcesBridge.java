@@ -159,9 +159,13 @@ public final class VfsPackResourcesBridge implements VfsBackedPackResources {
         }
     }
 
-    @Override
     public PackLocationInfo location() {
         return locationInfo;
+    }
+
+    @Override
+    public String packId() {
+        return locationInfo.id();
     }
 
     @Override

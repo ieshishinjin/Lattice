@@ -4,11 +4,9 @@ import com.mojang.blaze3d.platform.NativeImage;
 import lombok.Getter;
 import lombok.NonNull;
 import net.minecraft.client.renderer.texture.SpriteContents;
-import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.server.packs.resources.ResourceMetadata;
 import cn.kycraft.lattice.compat.SpriteContentsConstructor;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,7 +16,8 @@ import java.io.InputStream;
 import java.util.Optional;
 
 @Getter
-public class SpriteUploader<T> implements SpriteResourceLoader {
+public class SpriteUploader<T> {
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     @NonNull
     private final T resourceIdentifier;
@@ -39,7 +38,11 @@ public class SpriteUploader<T> implements SpriteResourceLoader {
         return source.getInput(resourceIdentifier);
     }
 
-    @Override
+    /** Convenience overload used by Lattice's texture managers. */
+    public @Nullable SpriteContents loadSprite(@Nullable ResourceLocation resourceLocation, @Nullable Resource resource) {
+        return loadSprite(resourceLocation, resource, SpriteContentsConstructor.standard());
+    }
+
     public @Nullable SpriteContents loadSprite(ResourceLocation resourceLocation, Resource resource, SpriteContentsConstructor spriteContentsConstructor) {
         if (source instanceof BufferedImageTextureSource && resourceIdentifier instanceof cn.kycraft.lattice.structure.Pair<?, ?> pair
                 && pair.getSecond() instanceof BufferedImage image) {
@@ -52,8 +55,7 @@ public class SpriteUploader<T> implements SpriteResourceLoader {
             return spriteContentsConstructor.create(
                     source.toRL(resourceIdentifier),
                     new FrameSize(image.getWidth(), image.getHeight()),
-                    image,
-                    ResourceMetadata.EMPTY
+                    image
             );
         } catch (IOException e) {
             LOGGER.warn("Failed to load sprite from resource: {}", resourceIdentifier, e);

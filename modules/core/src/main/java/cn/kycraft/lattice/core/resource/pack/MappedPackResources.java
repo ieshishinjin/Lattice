@@ -94,7 +94,8 @@ public final class MappedPackResources implements PackResources {
             return json.has(serializer.getMetadataSectionName()) ? serializer.fromJson(json.getAsJsonObject(serializer.getMetadataSectionName())) : null;
         }
     }
-    @Override public PackLocationInfo location() { return location; }
+    public PackLocationInfo location() { return location; }
+    @Override public String packId() { return location.id(); }
     @Override public void close() {
         if (!closed.compareAndSet(false, true)) return;
         UncheckedIOException failure = null;

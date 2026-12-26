@@ -338,8 +338,8 @@ public class CarriageContraptionEntityMixin implements CarriageContraptionEntity
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void lattice$defineYOffset(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(KSG_Y_OFFSET, 0f);
+    private void lattice$defineYOffset(CallbackInfo ci) {
+        ((CarriageContraptionEntity) (Object) this).getEntityData().define(KSG_Y_OFFSET, 0f);
     }
 
     /**

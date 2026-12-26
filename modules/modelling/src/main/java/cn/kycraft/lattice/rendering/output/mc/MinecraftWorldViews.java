@@ -186,7 +186,7 @@ public final class MinecraftWorldViews {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES
                 && event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         view.picking.capture(Minecraft.getInstance().level, CameraRenderContext.currentFilter(),
-                event.getPartialTick().getGameTimeDeltaPartialTick(true),
+                event.getPartialTick(),
                 event.getCamera().getPosition(), event.getProjectionMatrix(), event.getModelViewMatrix());
     }
 

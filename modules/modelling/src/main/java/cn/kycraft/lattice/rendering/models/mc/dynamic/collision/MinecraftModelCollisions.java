@@ -164,7 +164,7 @@ public final class MinecraftModelCollisions {
     }
 
     @SubscribeEvent
-    public static void sent(ChunkWatchEvent.Sent event) {
+    public static void sent(ChunkWatchEvent.Watch event) {
         World world = WORLDS.get(event.getLevel());
         if (world == null) return;
         long key = event.getPos().toLong();

@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.early;
 
-import net.neoforged.fml.loading.progress.ProgressMeter;
+import net.minecraftforge.fml.loading.progress.ProgressMeter;
 
 public class NeoForgeFmlEarlyDisplayProgress implements ModLoadingProgress {
     ProgressMeter meter;

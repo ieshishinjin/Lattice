@@ -119,10 +119,9 @@ public final class CameraAssets implements AutoCloseable {
             if (packs.isEmpty()) throw new IllegalStateException("Camera has no vanilla/mod base resource packs");
             for (Path path : key.packs) {
                 if (!Files.exists(path)) throw new IllegalArgumentException("Camera resource pack does not exist: " + path);
-                var location = new PackLocationInfo("camera/" + path.getFileName(), Component.literal(path.getFileName().toString()),
-                        PackSource.DEFAULT, Optional.empty());
-                packs.add(Files.isDirectory(path) ? new PathPackResources(location, path)
-                        : new FilePackResources.FileResourcesSupplier(path).openPrimary(location));
+                String packId = "camera/" + path.getFileName();
+                packs.add(Files.isDirectory(path) ? new PathPackResources(packId, path, false)
+                        : new FilePackResources(packId, path.toFile(), false));
             }
             resources.registerReloadListener(models);
             Executor background = task -> Util.backgroundExecutor().execute(() -> { try (var ignored = enter()) { task.run(); } });

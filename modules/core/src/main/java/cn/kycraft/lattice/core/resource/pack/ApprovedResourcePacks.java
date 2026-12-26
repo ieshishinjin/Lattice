@@ -8,9 +8,10 @@ import cn.kycraft.lattice.core.resource.view.ResourceCatalog;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.*;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
+import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.server.packs.repository.*;
 import net.minecraftforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.resource.EmptyPackResources;
+import cn.kycraft.lattice.compat.resource.EmptyPackResources;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
@@ -51,10 +52,10 @@ public final class ApprovedResourcePacks implements AutoCloseable {
             for (OrderedResourcePackGroup.Layer layer : input.layers()) {
                 owned.add(layer.source().capture());
             }
-            Map<PackType, Optional<Pack>> parents = new EnumMap<>(PackType.class);
+            Map<PackType, List<Pack>> parents = new EnumMap<>(PackType.class);
             long projectionGeneration = generation.incrementAndGet();
             for (PackType type : List.of(PackType.CLIENT_RESOURCES, PackType.SERVER_DATA)) {
-                parents.put(type, createParent(input, owned, type, projectionGeneration));
+                parents.put(type, createOrderedPacks(input, owned, type, projectionGeneration));
             }
             Set<String> childIds = input.layers().stream()
                     .map(ApprovedResourcePacks::childPackId)
@@ -104,11 +105,10 @@ public final class ApprovedResourcePacks implements AutoCloseable {
                     List<ResourceRouting.Route> inputs = List.copyOf(layer.getValue());
                     String id = "lattice/" + registration.id() + "/" + source.sourceId() + "/" + source.rootId();
                     var location = new PackLocationInfo(id, Component.literal(id), PackSource.BUILT_IN, Optional.empty());
-                    var supplier = new Pack.ResourcesSupplier() {
-                        @Override public PackResources openPrimary(PackLocationInfo info) { return new MappedPackResources(info, inputs, type); }
-                        @Override public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) { return openPrimary(info); }
+                    Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
+                        @Override public PackResources open(String packId) { return new MappedPackResources(location, inputs, type); }
                     };
-                    Pack pack = Pack.readMetaAndCreate(location, supplier, type, new PackSelectionConfig(true, Pack.Position.TOP, true));
+                    Pack pack = createProjectedPack(location, supplier, type, true, Pack.Position.TOP, true);
                     if (pack == null) throw new IOException("Invalid projected pack metadata: " + id);
                     discovered.add(new OrderedPack(pack, source.rank()));
                 }
@@ -119,7 +119,8 @@ public final class ApprovedResourcePacks implements AutoCloseable {
                     .map(OrderedPack::pack).forEach(output);
             groups.values().stream()
                     .map(group -> group.parents().get(type))
-                    .flatMap(Optional::stream)
+                    .filter(Objects::nonNull)
+                    .flatMap(List::stream)
                     .forEach(output);
         } catch (IOException e) { throw new UncheckedIOException("Resource projection failed", e); }
         finally { closeSnapshots(pending); }
@@ -177,7 +178,11 @@ public final class ApprovedResourcePacks implements AutoCloseable {
             }
         }
     }
-    private static Optional<Pack> createParent(
+    /**
+     * Forge 1.20.1 has no parent pack with children, so the ordered layers are published as
+     * individual packs in the caller's rank order.
+     */
+    private static List<Pack> createOrderedPacks(
             OrderedResourcePackGroup input,
             List<ResourceSnapshot> snapshots,
             PackType type,
@@ -203,10 +208,10 @@ public final class ApprovedResourcePacks implements AutoCloseable {
             }
             if (!prepared.routes().isEmpty()) layers.add(prepared);
         }
-        if (layers.isEmpty()) return Optional.empty();
+        if (layers.isEmpty()) return List.of();
 
         layers.sort(Comparator.comparingInt(layer -> layer.source().rank()));
-        List<Pack> children = new ArrayList<>(layers.size());
+        List<Pack> packs = new ArrayList<>(layers.size());
         for (PreparedLayer layer : layers) {
             PackLocationInfo location = new PackLocationInfo(
                     layer.childPackId(),
@@ -216,53 +221,37 @@ public final class ApprovedResourcePacks implements AutoCloseable {
             );
             Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
                 @Override
-                public PackResources openPrimary(PackLocationInfo info) {
-                    return new MappedPackResources(info, layer.routes(), type);
-                }
-
-                @Override
-                public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) {
-                    return openPrimary(info);
+                public PackResources open(String packId) {
+                    return new MappedPackResources(location, layer.routes(), type);
                 }
             };
-            Pack child = Pack.readMetaAndCreate(
+            Pack child = createProjectedPack(
                     location,
                     supplier,
                     type,
-                    new PackSelectionConfig(
-                            false,
-                            placement.defaultPosition(),
-                            placement.fixedPosition()
-                    )
+                    false,
+                    placement.defaultPosition(),
+                    placement.fixedPosition()
             );
             if (child == null) {
                 throw new IOException("Invalid projected pack metadata: " + layer.childPackId());
             }
-            children.add(child);
+            packs.add(child);
         }
-
-        String parentId = "lattice/group/" + input.groupId();
-        PackLocationInfo parentLocation = new PackLocationInfo(
-                parentId,
-                input.title(),
-                PackSource.BUILT_IN,
-                Optional.empty()
-        );
-        PackMetadataSection metadata = new PackMetadataSection(
-                input.title(),
-                net.minecraft.SharedConstants.getCurrentVersion().getPackVersion(type)
-        );
-        Pack parent = Pack.readMetaAndCreate(
-                parentLocation,
-                new EmptyPackResources.EmptyResourcesSupplier(metadata),
-                type,
-                new PackSelectionConfig(true, placement.defaultPosition(), placement.fixedPosition())
-        );
-        if (parent == null) {
-            throw new IOException("Invalid host-generated parent metadata: " + parentId);
-        }
-        return Optional.of(parent.withChildren(List.copyOf(children)));
+        return packs;
     }
+
+    private static Pack createProjectedPack(
+            PackLocationInfo location,
+            Pack.ResourcesSupplier supplier,
+            PackType type,
+            boolean required,
+            Pack.Position position,
+            boolean fixedPosition
+    ) {
+        return Pack.readMetaAndCreate(location.id(), location.title(), required, supplier, type, position, location.source());
+    }
+
     private static PreparedLayer prepareLayer(
             OrderedResourcePackGroup.Layer input,
             ResourceSnapshot snapshot,
@@ -383,14 +372,14 @@ public final class ApprovedResourcePacks implements AutoCloseable {
 
     private final class GroupHandle implements AutoCloseable {
         private final String id;
-        private final Map<PackType, Optional<Pack>> parents;
+        private final Map<PackType, List<Pack>> parents;
         private final List<ResourceSnapshot> snapshots;
         private final Set<String> childPackIds;
         private boolean retired;
 
         private GroupHandle(
                 String id,
-                Map<PackType, Optional<Pack>> parents,
+                Map<PackType, List<Pack>> parents,
                 List<ResourceSnapshot> snapshots,
                 Set<String> childPackIds
         ) {
@@ -400,7 +389,7 @@ public final class ApprovedResourcePacks implements AutoCloseable {
             this.childPackIds = Set.copyOf(childPackIds);
         }
 
-        private Map<PackType, Optional<Pack>> parents() {
+        private Map<PackType, List<Pack>> parents() {
             synchronized (ApprovedResourcePacks.this) {
                 if (retired) return Map.of();
                 return parents;

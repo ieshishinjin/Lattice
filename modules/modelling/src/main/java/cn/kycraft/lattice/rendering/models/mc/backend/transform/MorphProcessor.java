@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.transform;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
@@ -49,12 +50,12 @@ public class MorphProcessor {
 //        this.vertexSize = vertexSize;
 //        this.bufOffsets = bufOffsets;
 //
-//        this.posOffset = bufOffsets.get(VertexFormatElement.POSITION);
-//        this.normOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+//        this.posOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+//        this.normOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
 //        this.tanOffset = bufOffsets.get(RenderState.TANGENT);
-//        this.uv0Offset = bufOffsets.get(VertexFormatElement.UV0);
-//        this.uv1Offset = bufOffsets.get(VertexFormatElement.UV1);
-//        this.uv2Offset = bufOffsets.get(VertexFormatElement.UV2);
+//        this.uv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
+//        this.uv1Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV1);
+//        this.uv2Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV2);
 //
 //        // 初始化展开列：从缓冲区读取当前值
 //        positions = new float[vertexCount * 3];

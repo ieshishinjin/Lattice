@@ -7,13 +7,11 @@
     "BlockPropertiesAccess",
     "BlockStateCacheShapeMixin",
     "BlockStateShapeMixin",
-    "CompositePackResourcesAccess",
     "FilePackResourcesMixin",
     "MinecraftServerAccess",
     "MinecraftServerMixin",
     "MixinNbtUtils",
-    "PathPackResourcesMixin",
-    "SharedZipFileAccessAccess"
+    "PathPackResourcesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -26,7 +24,6 @@
     "MinecraftMixin",
     "MixinItemInHandRenderer",
     "client.AccessorBufferBuilder",
-    "client.AccessorByteBufferBuilder",
     "client.AccessorOnRegisterRenderTypesEvent",
     "client.AccessorTextureAtlas",
     "client.AccessorVertexBuffer",

@@ -32,7 +32,7 @@ public class CustomSavedDataManager {
     public CustomSavedDataManager(@Named("forgeEventBus") IEventBus eventBus) {
         eventBus.addListener(EventPriority.HIGHEST, this::onServerStarting);
         eventBus.addListener(EventPriority.LOWEST,this::onLevelSaving);
-        eventBus.addListener(EventPriority.HIGHEST, ServerStoppingEvent.class, event -> saveAll(event.getServer()));
+        eventBus.addListener(EventPriority.HIGHEST, false, ServerStoppingEvent.class, event -> saveAll(event.getServer()));
         eventBus.addListener(EventPriority.LOWEST, this::onServerStopped);
     }
 
@@ -80,7 +80,7 @@ public class CustomSavedDataManager {
      */
     public Path getLevelPath(MinecraftServer server) {
         MinecraftServerAccess access = (MinecraftServerAccess) server;
-        return access.getStorageSource().getLevelDirectory().path();
+        return access.getStorageSource().getWorldDir();
     }
 
     /**

@@ -20,27 +20,20 @@ public class LatticeMixinPlugin extends ServiceMixinPlugin {
             return List.of(
                     "modelling.MinecraftFrameOutputMixin", "modelling.HeadlessGlfwMixin",
                     "modelling.WorldUiKeyboardMixin",
-                    "modelling.HeadlessWindowMixin", "modelling.HeadlessMinecraftMixin", "modelling.HeadlessRenderSystemMixin", "modelling.CameraEntityDataAccessor",
-                    "modelling.CameraChunkServerMixin", "modelling.ModelCollisionLevelMixin", "modelling.WorldViewBiomeAccessor",
-                    "modelling.WorldViewLevelDataAccessor", "modelling.WorldViewClientLevelAccessor",
+                    "modelling.HeadlessWindowMixin", "modelling.HeadlessMinecraftMixin", "modelling.HeadlessRenderSystemMixin",
+                    "modelling.CameraEntityDataAccessor", "modelling.CameraChunkServerMixin", "modelling.ModelCollisionLevelMixin",
+                    "modelling.WorldViewBiomeAccessor", "modelling.WorldViewLevelDataAccessor", "modelling.WorldViewClientLevelAccessor",
                     "modelling.WorldViewChunkLightMixin", "modelling.WorldViewConnectionAccessor",
                     "modelling.CameraNearPlaneAccessor", "modelling.CameraWalkAnimationAccessor",
-                    "modelling.WorldViewFogAccessor",
-                    "modelling.WorldViewGameRendererMixin", "modelling.PlayerCameraAccessor",
-                    "modelling.WorldViewLevelRendererMixin", "modelling.WorldViewAreaAccessor",
+                    "modelling.WorldViewFogAccessor", "modelling.PlayerCameraAccessor",
                     "modelling.WorldViewChunkRegionMixin", "modelling.WorldViewEntityRendererMixin",
                     "modelling.WorldViewParticleEngineMixin", "modelling.WorldViewSodiumSliceMixin",
-                                                            "modelling.WorldViewShaderMixin", "modelling.WorldViewGaussianSamplerMixin", "modelling.WorldViewSkyColorMixin",
-                    "modelling.ShaderSamplerAccessor",
-                    "modelling.WorldViewMinecraftAccessor", "modelling.WorldViewNativeBuffersAccessor",
+                    "modelling.WorldViewShaderMixin", "modelling.WorldViewGaussianSamplerMixin", "modelling.WorldViewSkyColorMixin",
+                    "modelling.ShaderSamplerAccessor", "modelling.WorldViewMinecraftAccessor",
                     "modelling.WorldViewSkyBuffersAccessor", "modelling.WorldViewOutlineBuffersAccessor",
-                    "modelling.WorldViewBufferPoolMixin", "modelling.WorldViewVanillaChunkJobMixin",
-                    "modelling.WorldViewOptionsMixin",
-                    "modelling.WorldViewQualityMixin", "modelling.WorldViewLeafQualityMixin", "modelling.WorldViewAssetsMixin",
-                    "modelling.PeelShaderLoaderMixin",
-                    "modelling.PeelChunkRendererMixin",
-                                        "modelling.WeatherLevelRendererMixin",
-                    "modelling.ClientCommandGuardMixin");
+                    "modelling.WorldViewOptionsMixin", "modelling.WorldViewQualityMixin", "modelling.WorldViewLeafQualityMixin",
+                    "modelling.WorldViewAssetsMixin", "modelling.PeelShaderLoaderMixin", "modelling.PeelChunkRendererMixin",
+                    "modelling.WeatherLevelRendererMixin", "modelling.ClientCommandGuardMixin");
         } catch (java.io.IOException exception) {
             throw new IllegalStateException("Cannot inspect optional modelling mixins", exception);
         }

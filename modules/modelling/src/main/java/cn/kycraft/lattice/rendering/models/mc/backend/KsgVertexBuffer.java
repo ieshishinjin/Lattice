@@ -1,10 +1,10 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
 import cn.kycraft.lattice.mixins.client.AccessorBufferBuilder;
-import cn.kycraft.lattice.mixins.client.AccessorByteBufferBuilder;
 import cn.kycraft.lattice.mixins.client.AccessorVertexBuffer;
 import cn.kycraft.lattice.rendering.models.mc.backend.context.IrisSkinningAttributes;
 import cn.kycraft.lattice.rendering.models.mc.backend.data_type.LatticeShaderInstance;
@@ -131,12 +131,12 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
     @Getter
     private final Builder modifier;
     private static final boolean IS_LITTLE_ENDIAN = ByteOrder.nativeOrder().equals(ByteOrder.LITTLE_ENDIAN);
-    private static final int NEW_ENTITY_POSITION_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.POSITION);
-    private static final int NEW_ENTITY_COLOR_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.COLOR);
-    private static final int NEW_ENTITY_UV0_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.UV0);
-    private static final int NEW_ENTITY_UV1_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.UV1);
-    private static final int NEW_ENTITY_UV2_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.UV2);
-    private static final int NEW_ENTITY_NORMAL_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, VertexFormatElement.NORMAL);
+    private static final int NEW_ENTITY_POSITION_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_POSITION);
+    private static final int NEW_ENTITY_COLOR_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_COLOR);
+    private static final int NEW_ENTITY_UV0_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_UV0);
+    private static final int NEW_ENTITY_UV1_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_UV1);
+    private static final int NEW_ENTITY_UV2_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_UV2);
+    private static final int NEW_ENTITY_NORMAL_OFFSET = getFormatOffset(DefaultVertexFormat.NEW_ENTITY, DefaultVertexFormat.ELEMENT_NORMAL);
     private static final int RANGE_UPLOAD_MAX_MERGE_GAP_VERTICES = 64;
     private static final int IRIS_GPU_SKINNING_TEXTURE_UNIT = GL13.GL_TEXTURE7;
 
@@ -164,8 +164,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         for (VertexFormatElement element : format.getElements()) {
             offsets.put(element, o);
             bufOffsets.put(element, ob);
-            if (!element.equals(VertexFormatElement.UV1) && !element.equals(VertexFormatElement.UV2)) {
-                if (element.equals(VertexFormatElement.COLOR)) ob += element.byteSize() * 2;
+            if (!element.equals(DefaultVertexFormat.ELEMENT_UV1) && !element.equals(DefaultVertexFormat.ELEMENT_UV2)) {
+                if (element.equals(DefaultVertexFormat.ELEMENT_COLOR)) ob += element.byteSize() * 2;
                 else ob += element.byteSize();
             }
             o += element.byteSize();
@@ -234,7 +234,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         }
         if (multiThreadedUploadCaches != null) {
             for (ByteBufferBuilder bbb : multiThreadedUploadCaches) {
-                MemoryUtil.nmemFree(((AccessorByteBufferBuilder) bbb).lattice$getPointer());
+                MemoryUtil.nmemFree(bbb.lattice$getPointer());
             }
             multiThreadedUploadCaches = null;
         }
@@ -306,8 +306,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 //        }
 //        long pointer = -1L;
 //        long staticPointer = MemoryUtil.memAddress(irisStaticCache);
-//        int srcPositionOffset = bufOffsets.get(VertexFormatElement.POSITION);
-//        int srcNormalOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+//        int srcPositionOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+//        int srcNormalOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
 //        org.joml.Matrix4f poseMatrix = pose.pose();
 //        org.joml.Matrix3f normalMatrix = pose.normal();
 //        for (int i = 0; i < numVertices; i++) {
@@ -384,8 +384,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
 //    @Deprecated
 //    private void fillIrisStaticCache(long pointer, int avs, float brightness, int packedLight, int packedOverlay, boolean readAlpha) {
-//        int srcColorOffset = bufOffsets.get(VertexFormatElement.COLOR);
-//        int srcUv0Offset = bufOffsets.get(VertexFormatElement.UV0);
+//        int srcColorOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+//        int srcUv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
 //        float colorScale = brightness / 255f;
 //        for (int i = 0; i < numVertices; i++) {
 //            long vertexPointer = pointer + (long) i * avs;
@@ -421,10 +421,10 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
     private ByteBufferBuilder fillIrisGpuCache(@Nullable ByteBufferBuilder byteBufferBuilder,
                                                BufferBuilder builder,
                                                float brightness, int packedLight, int packedOverlay, boolean readAlpha, int startIndex, int numVertices) {
-        int srcPositionOffset = bufOffsets.get(VertexFormatElement.POSITION);
-        int srcColorOffset = bufOffsets.get(VertexFormatElement.COLOR);
-        int srcUv0Offset = bufOffsets.get(VertexFormatElement.UV0);
-        int srcNormalOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+        int srcPositionOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        int srcColorOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+        int srcUv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
+        int srcNormalOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
         float colorScale = brightness / 255f;
 
         ByteBufferBuilder bbb;
@@ -433,7 +433,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             bbb = new ByteBufferBuilder(numVertices * vertexSize);
         } else {
             bbb = byteBufferBuilder;
-            ((AccessorByteBufferBuilder) bbb).lattice$setWriteOffset(0);
+            bbb.lattice$setWriteOffset(0);
         }
         BufferBuilder bufferBuilder = new BufferBuilder(bbb, VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
 
@@ -478,10 +478,10 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
 //    @Deprecated
 //    private void fillIrisGpuCache(long pointer, int avs, float brightness, int packedLight, int packedOverlay, boolean readAlpha) {
-//        int srcPositionOffset = bufOffsets.get(VertexFormatElement.POSITION);
-//        int srcColorOffset = bufOffsets.get(VertexFormatElement.COLOR);
-//        int srcUv0Offset = bufOffsets.get(VertexFormatElement.UV0);
-//        int srcNormalOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+//        int srcPositionOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+//        int srcColorOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+//        int srcUv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
+//        int srcNormalOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
 //        long bufferPointer = MemoryUtil.memAddress(buffer);
 //        float colorScale = brightness / 255f;
 //        for (int i = 0; i < numVertices; i++) {
@@ -598,23 +598,23 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
     private void fillUploadCacheRange(long pointer, int avs, float brightness, int packedLight, int packedOverlay, boolean readAlpha,
                                       int startInclusive, int endExclusive) {
-        int dstPositionOffset = offsets.get(VertexFormatElement.POSITION);
-        int dstColorOffset = offsets.get(VertexFormatElement.COLOR);
-        int dstUv0Offset = offsets.get(VertexFormatElement.UV0);
+        int dstPositionOffset = offsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        int dstColorOffset = offsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+        int dstUv0Offset = offsets.get(DefaultVertexFormat.ELEMENT_UV0);
         int dstTangentOffset = offsets.get(RenderState.TANGENT);
-        int dstNormalOffset = offsets.get(VertexFormatElement.NORMAL);
-        int dstUv1LightOffset = offsets.get(VertexFormatElement.UV1);
-        int dstUv2LightOffset = offsets.get(VertexFormatElement.UV2);
+        int dstNormalOffset = offsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
+        int dstUv1LightOffset = offsets.get(DefaultVertexFormat.ELEMENT_UV1);
+        int dstUv2LightOffset = offsets.get(DefaultVertexFormat.ELEMENT_UV2);
 
-        int srcPositionOffset = bufOffsets.get(VertexFormatElement.POSITION);
-        int srcColorOffset = bufOffsets.get(VertexFormatElement.COLOR);
-        int srcUv0Offset = bufOffsets.get(VertexFormatElement.UV0);
+        int srcPositionOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        int srcColorOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+        int srcUv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
         int srcTextureUvOffset = bufOffsets.get(RenderState.TEXTURE_UV);
         int srcTextureBoundsOffset = bufOffsets.get(RenderState.TEXTURE_BOUNDS);
         int dstTextureUvOffset = offsets.get(RenderState.TEXTURE_UV);
         int dstTextureBoundsOffset = offsets.get(RenderState.TEXTURE_BOUNDS);
         int srcTangentOffset = bufOffsets.get(RenderState.TANGENT);
-        int srcNormalOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+        int srcNormalOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
 
         int srcBoneBindingTypeOffset = bufOffsets.get(RenderState.BONE_BINDING_TYPE);
         int dstBoneBindingTypeOffset = offsets.get(RenderState.BONE_BINDING_TYPE);
@@ -1000,10 +1000,10 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
 
     private void fillIrisGpuCacheRange(long pointer, int vertexSize, float brightness, int packedLight, int packedOverlay,
                                        boolean readAlpha, int startInclusive, int endExclusive) {
-        int srcPositionOffset = bufOffsets.get(VertexFormatElement.POSITION);
-        int srcColorOffset = bufOffsets.get(VertexFormatElement.COLOR);
-        int srcUv0Offset = bufOffsets.get(VertexFormatElement.UV0);
-        int srcNormalOffset = bufOffsets.get(VertexFormatElement.NORMAL);
+        int srcPositionOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION);
+        int srcColorOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_COLOR);
+        int srcUv0Offset = bufOffsets.get(DefaultVertexFormat.ELEMENT_UV0);
+        int srcNormalOffset = bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL);
         long bufferPointer = MemoryUtil.memAddress(buffer);
         float colorScale = brightness / 255f;
         for (int i = startInclusive; i < endExclusive; i++) {
@@ -1177,8 +1177,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
     }
 
     private void setupIrisGpuSkinningSourceAttributes() {
-        setupFloatAttribute(0, 3, bufOffsets.get(VertexFormatElement.POSITION));
-        setupByteNormalAttribute(5, bufOffsets.get(VertexFormatElement.NORMAL));
+        setupFloatAttribute(0, 3, bufOffsets.get(DefaultVertexFormat.ELEMENT_POSITION));
+        setupByteNormalAttribute(5, bufOffsets.get(DefaultVertexFormat.ELEMENT_NORMAL));
         setupFloatAttribute(7, 4, bufOffsets.get(RenderState.TANGENT));
         SkinningAttributes.bindingType(8, vertexSize, bufOffsets.get(RenderState.BONE_BINDING_TYPE));
         setupIntAsFloatAttribute(9, 4, bufOffsets.get(RenderState.BONE_INDICES));
@@ -1261,7 +1261,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                     }, executor));
                 }
                 byteBufferBuilder = new ByteBufferBuilder(numVertices * vertexSize);
-                long pointer = ((AccessorByteBufferBuilder) byteBufferBuilder).lattice$getPointer();
+                long pointer = byteBufferBuilder.lattice$getPointer();
                 CompletableFuture.allOf(irisSkinningFutures).join();
 
                 for (int i = 0; i < taskCount; i++) {
@@ -1269,11 +1269,11 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                     int taskStart = i * MULTI_THREADED_SKINNING_THRESHOLD;
                     int taskVertices = Math.min(MULTI_THREADED_SKINNING_THRESHOLD, numVertices - taskStart);
                     int byteCount = taskVertices * vertexSize;
-                    long innerPointer = ((AccessorByteBufferBuilder) bbb).lattice$getPointer();
+                    long innerPointer = bbb.lattice$getPointer();
                     MemoryUtil.memCopy(innerPointer, pointer, byteCount);
                     pointer += byteCount;
                 }
-                ((AccessorByteBufferBuilder) byteBufferBuilder).lattice$setWriteOffset(numVertices * vertexSize);
+                byteBufferBuilder.lattice$setWriteOffset(numVertices * vertexSize);
             }
             ByteBufferBuilder.Result result = Objects.requireNonNull(byteBufferBuilder.build());
             MeshData meshData = new MeshData(result, new MeshData.DrawState(
@@ -1787,11 +1787,11 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             this.vertexDataSize = format.getVertexSize() - shouldIgnoredBytes(format) + 4;
             this.uv1Element = findUvElement(format, 1);
             this.uv2Element = findUvElement(format, 2);
-            this.positionOffset = getOffsetFor(VertexFormatElement.POSITION);
-            this.colorOffset = getOffsetFor(VertexFormatElement.COLOR);
+            this.positionOffset = getOffsetFor(DefaultVertexFormat.ELEMENT_POSITION);
+            this.colorOffset = getOffsetFor(DefaultVertexFormat.ELEMENT_COLOR);
             this.meshColorOffset = colorOffset + 4;
-            this.normalOffset = getOffsetFor(VertexFormatElement.NORMAL);
-            this.uv0Offset = getOffsetFor(VertexFormatElement.UV0);
+            this.normalOffset = getOffsetFor(DefaultVertexFormat.ELEMENT_NORMAL);
+            this.uv0Offset = getOffsetFor(DefaultVertexFormat.ELEMENT_UV0);
             this.uv1Offset = uv1Element == null ? -1 : getOffsetFor(uv1Element);
             this.uv2Offset = uv2Element == null ? -1 : getOffsetFor(uv2Element);
             this.boneIndexOffset = getOffsetFor(RenderState.BONE_INDICES);
@@ -1838,8 +1838,8 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         private int shouldIgnoredBytes(VertexFormat format) {
             int ignoredBytes = 0;
             for (VertexFormatElement element : format.getElements()) {
-                if (element.equals(VertexFormatElement.UV1) ||
-                        element.equals(VertexFormatElement.UV2)) {
+                if (element.equals(DefaultVertexFormat.ELEMENT_UV1) ||
+                        element.equals(DefaultVertexFormat.ELEMENT_UV2)) {
                     ignoredBytes += element.byteSize();
                 }
             }
@@ -1869,9 +1869,9 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             int offset = 0;
             for (int i = 0; i < index; i++) {
                 VertexFormatElement e = elements.get(i);
-                if (e.equals(VertexFormatElement.UV1) ||
-                        e.equals(VertexFormatElement.UV2)) continue;
-                if (e.equals(VertexFormatElement.COLOR)) offset += e.byteSize() * 2;
+                if (e.equals(DefaultVertexFormat.ELEMENT_UV1) ||
+                        e.equals(DefaultVertexFormat.ELEMENT_UV2)) continue;
+                if (e.equals(DefaultVertexFormat.ELEMENT_COLOR)) offset += e.byteSize() * 2;
                 else offset += e.byteSize();
             }
             return offset;
@@ -1886,7 +1886,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         }
 
         public VertexFormatElement ensureHasUv(int i) {
-            if (i < 1) return VertexFormatElement.UV0;
+            if (i < 1) return DefaultVertexFormat.ELEMENT_UV0;
             VertexFormatElement element = switch (i) {
                 case 1 -> uv1Element;
                 case 2 -> uv2Element;
@@ -2208,9 +2208,9 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
         }
 
         private void calculateAndSetTangent(Vertex vertex, Mesh mesh, int selfIndex, int edge1Index, int edge2Index) {
-            int selfPosOffset = vertexBuffer.getBufPos(selfIndex, VertexFormatElement.POSITION);
-            int edge1PosOffset = vertexBuffer.getBufPos(edge1Index, VertexFormatElement.POSITION);
-            int edge2PosOffset = vertexBuffer.getBufPos(edge2Index, VertexFormatElement.POSITION);
+            int selfPosOffset = vertexBuffer.getBufPos(selfIndex, DefaultVertexFormat.ELEMENT_POSITION);
+            int edge1PosOffset = vertexBuffer.getBufPos(edge1Index, DefaultVertexFormat.ELEMENT_POSITION);
+            int edge2PosOffset = vertexBuffer.getBufPos(edge2Index, DefaultVertexFormat.ELEMENT_POSITION);
             float selfX = vertexBuffer.buffer.getFloat(selfPosOffset);
             float selfY = vertexBuffer.buffer.getFloat(selfPosOffset + 4);
             float selfZ = vertexBuffer.buffer.getFloat(selfPosOffset + 8);
@@ -2221,9 +2221,9 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             float edge2Y = vertexBuffer.buffer.getFloat(edge2PosOffset + 4) - selfY;
             float edge2Z = vertexBuffer.buffer.getFloat(edge2PosOffset + 8) - selfZ;
 
-            int selfUvOffset = vertexBuffer.getBufPos(selfIndex, VertexFormatElement.UV0);
-            int edge1UvOffset = vertexBuffer.getBufPos(edge1Index, VertexFormatElement.UV0);
-            int edge2UvOffset = vertexBuffer.getBufPos(edge2Index, VertexFormatElement.UV0);
+            int selfUvOffset = vertexBuffer.getBufPos(selfIndex, DefaultVertexFormat.ELEMENT_UV0);
+            int edge1UvOffset = vertexBuffer.getBufPos(edge1Index, DefaultVertexFormat.ELEMENT_UV0);
+            int edge2UvOffset = vertexBuffer.getBufPos(edge2Index, DefaultVertexFormat.ELEMENT_UV0);
             float selfU = vertexBuffer.buffer.getFloat(selfUvOffset);
             float selfV = vertexBuffer.buffer.getFloat(selfUvOffset + 4);
             float deltaUv1X = vertexBuffer.buffer.getFloat(edge1UvOffset) - selfU;
@@ -2245,7 +2245,7 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
             tangentY /= tangentLength;
             tangentZ /= tangentLength;
 
-            int normalOffset = vertexBuffer.getBufPos(selfIndex, VertexFormatElement.NORMAL);
+            int normalOffset = vertexBuffer.getBufPos(selfIndex, DefaultVertexFormat.ELEMENT_NORMAL);
             float normalX = ((float) vertexBuffer.buffer.get(normalOffset)) / 127f;
             float normalY = ((float) vertexBuffer.buffer.get(normalOffset + 1)) / 127f;
             float normalZ = ((float) vertexBuffer.buffer.get(normalOffset + 2)) / 127f;
@@ -2275,18 +2275,18 @@ public class KsgVertexBuffer implements AutoCloseable, VersionedBackendRenderabl
                 return null;
             }
             int index = pointers[0];
-            int posOffset = vertexBuffer.getBufPos(index, VertexFormatElement.POSITION);
+            int posOffset = vertexBuffer.getBufPos(index, DefaultVertexFormat.ELEMENT_POSITION);
             Vector3f position = new Vector3f(
                     vertexBuffer.buffer.getFloat(posOffset),
                     vertexBuffer.buffer.getFloat(posOffset + 4),
                     vertexBuffer.buffer.getFloat(posOffset + 8)
             );
-            int uvOffset = vertexBuffer.getBufPos(index, VertexFormatElement.UV0);
+            int uvOffset = vertexBuffer.getBufPos(index, DefaultVertexFormat.ELEMENT_UV0);
             Vector2f uv = new Vector2f(
                     vertexBuffer.buffer.getFloat(uvOffset),
                     vertexBuffer.buffer.getFloat(uvOffset + 4)
             );
-            int normalOffset = vertexBuffer.getBufPos(index, VertexFormatElement.NORMAL);
+            int normalOffset = vertexBuffer.getBufPos(index, DefaultVertexFormat.ELEMENT_NORMAL);
             float nx = ((float) vertexBuffer.buffer.get(normalOffset)) / 127f;
             float ny = ((float) vertexBuffer.buffer.get(normalOffset + 1)) / 127f;
             float nz = ((float) vertexBuffer.buffer.get(normalOffset + 2)) / 127f;

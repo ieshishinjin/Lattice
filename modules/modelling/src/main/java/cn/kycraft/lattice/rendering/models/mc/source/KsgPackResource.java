@@ -173,6 +173,11 @@ public abstract class KsgPackResource<UrlType> extends PathPackResources impleme
     }
 
     @Override
+    public String packId() {
+        return bridge.packId();
+    }
+
+    @Override
     public void close() {
         bridge.close();
         super.close();

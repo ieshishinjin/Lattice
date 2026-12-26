@@ -1,7 +1,6 @@
 package cn.kycraft.lattice.rendering.models.mc.backend.vbuffer;
 
 import com.mojang.blaze3d.vertex.*;
-import cn.kycraft.lattice.mixins.client.AccessorByteBufferBuilder;
 import cn.kycraft.lattice.mixins.client.AccessorVertexBuffer;
 import cn.kycraft.lattice.rendering.models.mc.backend.FlatModelData;
 import cn.kycraft.lattice.rendering.models.mc.backend.RenderState;
@@ -71,7 +70,7 @@ public final class FencedVertexBuffer implements AutoCloseable {
                         int length = snapshot.remaining();
                         long target = builder.reserve(length);
                         MemoryUtil.memCopy(MemoryUtil.memAddress(snapshot), target, length);
-                        ((AccessorByteBufferBuilder) builder).lattice$setWriteOffset(length);
+                        builder.lattice$setWriteOffset(length);
                         MeshData mesh = new MeshData(Objects.requireNonNull(builder.build()), new MeshData.DrawState(
                                 format, vertices, mode.indexCount(vertices), mode, VertexFormat.IndexType.least(vertices)));
                         BufferUploader.reset();

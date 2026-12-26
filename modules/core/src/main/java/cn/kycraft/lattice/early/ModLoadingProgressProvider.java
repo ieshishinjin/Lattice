@@ -45,19 +45,19 @@ public interface ModLoadingProgressProvider {
                 ClassLoader cl = ModLoadingProgressProvider.class.getClassLoader();
 
                 try{
-                    cl.loadClass("net.neoforged.neoforge.common.NeoForge");
+                    cl.loadClass("net.minecraftforge.fml.ModList");
                 }catch (ClassNotFoundException e) {
-                    logger.info("NeoForge Test Failed.");
+                    logger.info("Forge Test Failed.");
                     return null;
                 }
 
-                Class<?> managerClass = cl.loadClass("net.neoforged.fml.loading.progress.StartupNotificationManager");
+                Class<?> managerClass = cl.loadClass("net.minecraftforge.fml.loading.progress.StartupNotificationManager");
                 Method originalMethod = managerClass.getMethod("prependProgressBar", String.class, int.class);
 
                 if(originalMethod.canAccess(null))
                     originalMethod.trySetAccessible();
 
-                Class<?> progressMeterClass = ModLoadingProgressProvider.class.getClassLoader().loadClass("net.neoforged.fml.loading.progress.ProgressMeter");
+                Class<?> progressMeterClass = ModLoadingProgressProvider.class.getClassLoader().loadClass("net.minecraftforge.fml.loading.progress.ProgressMeter");
 
                 if(originalMethod.getReturnType() != progressMeterClass){
                     logger.warn("The early display's prependProgressBar mismatch the ProgressMeter class, expected" + progressMeterClass.getName() + ", got" + originalMethod.getReturnType().getName());

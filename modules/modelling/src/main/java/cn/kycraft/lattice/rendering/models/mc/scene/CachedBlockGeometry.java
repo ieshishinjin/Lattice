@@ -1,6 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.scene;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -119,9 +120,9 @@ public final class CachedBlockGeometry implements AutoCloseable {
             // animated block entities. Only opaque geometry bypasses per-frame vertex submission.
             var target = context.buffers().getBuffer(type); var pose = context.pose().last();
             var format = type.format(); int stride = format.getVertexSize();
-            int position = format.getOffset(VertexFormatElement.POSITION), color = format.getOffset(VertexFormatElement.COLOR);
-            int uv = format.getOffset(VertexFormatElement.UV0), light = format.getOffset(VertexFormatElement.UV2);
-            int normal = format.getOffset(VertexFormatElement.NORMAL);
+            int position = format.getOffset(DefaultVertexFormat.ELEMENT_POSITION), color = format.getOffset(DefaultVertexFormat.ELEMENT_COLOR);
+            int uv = format.getOffset(DefaultVertexFormat.ELEMENT_UV0), light = format.getOffset(DefaultVertexFormat.ELEMENT_UV2);
+            int normal = format.getOffset(DefaultVertexFormat.ELEMENT_NORMAL);
             for (int i=0;i<drawState.vertexCount();i++) {
                 int base=i*stride;
                 target.addVertex(pose,translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8))

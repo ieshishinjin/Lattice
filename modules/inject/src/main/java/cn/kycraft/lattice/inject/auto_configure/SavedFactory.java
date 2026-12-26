@@ -10,6 +10,7 @@ import jakarta.inject.Named;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.lang.reflect.*;
@@ -112,7 +113,7 @@ public class SavedFactory {
 
         String nameFromClazz = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_UNDERSCORE, clazz.getSimpleName());
 
-        SavedData.Factory<T> factory = new SavedData.Factory<T>(supplier, loadFunction);
+        SavedDataFactory<T> factory = new SavedDataFactory<T>(supplier, loadFunction);
         Saved.Impl<T> impl = new Saved.Impl<T>(nameFromClazz, factory);
         forgeEventBus.addListener(impl::onServerStart);
         forgeEventBus.addListener(impl::onServerStop);

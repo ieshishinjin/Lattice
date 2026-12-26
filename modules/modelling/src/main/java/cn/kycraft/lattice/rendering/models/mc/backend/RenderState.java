@@ -1,9 +1,11 @@
 package cn.kycraft.lattice.rendering.models.mc.backend;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import cn.kycraft.lattice.Lattice;
@@ -20,7 +22,6 @@ import net.minecraft.client.resources.metadata.animation.AnimationFrame;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceMetadata;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -122,7 +123,7 @@ public class RenderState {
     public static ShaderInstance UML_SHADER_INSTANCE;
     public static ShaderInstance GLOBAL_BATCH_SHADER_INSTANCE;
     public static ShaderInstance OIT_COMPOSITE_SHADER_INSTANCE;
-    private static final ResourceMetadata SPRITE_METADATA;
+    private static final AnimationMetadataSection SPRITE_METADATA;
 
 
 
@@ -137,96 +138,43 @@ public class RenderState {
         Objects.requireNonNull(KSG_EMISSIVE_MAP);
         Objects.requireNonNull(DEFAULT_TRANSPARENCY);
 
-        SPRITE_METADATA = (new ResourceMetadata.Builder())
-                .put(AnimationMetadataSection.SERIALIZER,
-                        new AnimationMetadataSection(ImmutableList.of(new AnimationFrame(0, -1)), 16, 16, 1, false))
-                .build();
+        SPRITE_METADATA = new AnimationMetadataSection(ImmutableList.of(new AnimationFrame(0, -1)), 16, 16, 1, false);
 
-        TANGENT = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                4
-        );
-        ALPHA_CUTOFF = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                1
-        );
-        BONE_INDICES = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                4
-        );
-        BONE_WEIGHTS = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                4
-        );
-        BONE_BINDING_TYPE = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.INT,
-                VertexFormatElement.Usage.GENERIC,
-                1
-        );
-        SDEF_R0 = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                3
-        );
+        TANGENT = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4);
+        ALPHA_CUTOFF = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 1);
+        BONE_INDICES = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4);
+        BONE_WEIGHTS = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4);
+        BONE_BINDING_TYPE = new VertexFormatElement(0, VertexFormatElement.Type.INT, VertexFormatElement.Usage.GENERIC, 1);
+        SDEF_R0 = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 3);
 
-        SDEF_R1 = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                3
-        );
+        SDEF_R1 = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 3);
 
-        SDEF_C = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                3
-        );
+        SDEF_C = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 3);
 
-        TEXTURE_UV = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                2
-        );
+        TEXTURE_UV = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 2);
 
-        TEXTURE_BOUNDS = VertexFormatElement.register(
-                VertexFormatElement.findNextId(), 0,
-                VertexFormatElement.Type.FLOAT,
-                VertexFormatElement.Usage.GENERIC,
-                4
-        );
+        TEXTURE_BOUNDS = new VertexFormatElement(0, VertexFormatElement.Type.FLOAT, VertexFormatElement.Usage.GENERIC, 4);
 
-        UML_VERTEX_FORMAT = VertexFormat.builder()
-                .add("Position", VertexFormatElement.POSITION)
-                .add("Color", VertexFormatElement.COLOR)
-                .add("UV0", VertexFormatElement.UV0)
-                .add("UV1", VertexFormatElement.UV1)
-                .add("UV2", VertexFormatElement.UV2)
-                .add("Tangent", TANGENT)
-                .add("BoneBindingType", BONE_BINDING_TYPE)
-                .add("BoneIndices", BONE_INDICES)
-                .add("BoneWeights", BONE_WEIGHTS)
-                .add("sdefR0", SDEF_R0)
-                .add("sdefR1", SDEF_R1)
-                .add("sdefC", SDEF_C)
-                .add("TextureUV", TEXTURE_UV)
-                .add("TextureBounds", TEXTURE_BOUNDS)
-                .add("AlphaCutoff", ALPHA_CUTOFF)
+        UML_VERTEX_FORMAT = new VertexFormat(ImmutableMap.<String, VertexFormatElement>builder()
+                .put("Position", DefaultVertexFormat.ELEMENT_POSITION)
+                .put("Color", DefaultVertexFormat.ELEMENT_COLOR)
+                .put("UV0", DefaultVertexFormat.ELEMENT_UV0)
+                .put("UV1", DefaultVertexFormat.ELEMENT_UV1)
+                .put("UV2", DefaultVertexFormat.ELEMENT_UV2)
+                .put("Tangent", TANGENT)
+                .put("BoneBindingType", BONE_BINDING_TYPE)
+                .put("BoneIndices", BONE_INDICES)
+                .put("BoneWeights", BONE_WEIGHTS)
+                .put("sdefR0", SDEF_R0)
+                .put("sdefR1", SDEF_R1)
+                .put("sdefC", SDEF_C)
+                .put("TextureUV", TEXTURE_UV)
+                .put("TextureBounds", TEXTURE_BOUNDS)
+                .put("AlphaCutoff", ALPHA_CUTOFF)
                 // Keep the 3-byte Normal last so the attributes above retain
                 // 4-byte-aligned offsets.
-                .add("Normal", VertexFormatElement.NORMAL)
-                .build();
+                .put("Normal", DefaultVertexFormat.ELEMENT_NORMAL)
+                .build());
 
         UML_TEXTURE_STATE = new LatticeTextureStateShard(() -> Constants.TEXTURE_BASIC);
         UML_EMISSIVE_TEXTURE_STATE = new LatticeTextureStateShard(() -> Constants.TEXTURE_BASIC, true);
