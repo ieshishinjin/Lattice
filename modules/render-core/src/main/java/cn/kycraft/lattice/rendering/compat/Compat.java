@@ -104,6 +104,38 @@ public final class Compat {
         list.add(0, value);
     }
 
+    /**
+     * DFU 6 equivalent of DFU 8's {@code Codec.listOf(int minSize, int maxSize)}.
+     * Validates the decoded list size against the inclusive [min, max] bounds.
+     */
+    public static <T> com.mojang.serialization.Codec<java.util.List<T>> listOfRange(
+            com.mojang.serialization.Codec<T> element, int min, int max) {
+        java.util.function.Function<java.util.List<T>, com.mojang.serialization.DataResult<java.util.List<T>>> check =
+                list -> list.size() < min || list.size() > max
+                        ? com.mojang.serialization.DataResult.error(
+                                () -> "List size " + list.size() + " is not in range [" + min + ", " + max + "]")
+                        : com.mojang.serialization.DataResult.success(list);
+        return element.listOf().flatXmap(check, check);
+    }
+
+    /** DFU 6 equivalent of DFU 8's {@code Codec.validate(Function)}. */
+    public static <T> com.mojang.serialization.Codec<T> validate(
+            com.mojang.serialization.Codec<T> codec,
+            java.util.function.Function<T, com.mojang.serialization.DataResult<T>> checker) {
+        return codec.flatXmap(checker, value -> com.mojang.serialization.DataResult.success(value));
+    }
+
+    /** DFU 6 equivalent of DFU 8's no-arg {@code DataResult.getOrThrow()}. */
+    public static <T> T getOrThrow(com.mojang.serialization.DataResult<T> result) {
+        java.util.concurrent.atomic.AtomicReference<String> failure = new java.util.concurrent.atomic.AtomicReference<>();
+        java.util.Optional<T> value = result.resultOrPartial(failure::set);
+        if (value.isPresent()) {
+            return value.get();
+        }
+        String message = failure.get();
+        throw new IllegalArgumentException(message != null ? message : "DataResult did not contain a value: " + result);
+    }
+
     /** Forge 1.20.1 equivalent of 1.21's {@code Player.canInteractWithBlock(BlockPos, padding)}. */
     public static boolean canInteract(net.minecraft.world.entity.player.Player player,
                                       net.minecraft.core.BlockPos pos, double padding) {

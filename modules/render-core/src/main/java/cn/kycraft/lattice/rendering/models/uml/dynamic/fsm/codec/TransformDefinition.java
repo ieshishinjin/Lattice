@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.codec;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import org.joml.Vector3f;
@@ -27,7 +28,7 @@ public record TransformDefinition(
      * Encodes and decodes a list of exactly three floats in X, Y, Z order.
      * Each decoded list creates a new mutable vector.
      */
-    public static final Codec<Vector3f> VEC3F_CODEC = Codec.FLOAT.listOf(3, 3).xmap(
+    public static final Codec<Vector3f> VEC3F_CODEC = Compat.listOfRange(Codec.FLOAT, 3, 3).xmap(
             list -> new Vector3f(list.get(0), list.get(1), list.get(2)),
             vec -> List.of(vec.x, vec.y, vec.z)
     );

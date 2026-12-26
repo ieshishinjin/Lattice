@@ -41,8 +41,8 @@ public final class ByteBufCodecs {
     /** Creates a codec backed by a DFU {@link Codec}, serialized as an unnamed NBT value. */
     public static <T> StreamCodec<ByteBuf, T> fromCodec(Codec<T> codec) {
         return StreamCodec.of((b, v) -> {
-            net.minecraft.nbt.Tag tag = codec.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, v)
-                    .getOrThrow(message -> new IllegalArgumentException("Failed to encode " + v + ": " + message));
+            net.minecraft.nbt.Tag tag = cn.kycraft.lattice.rendering.compat.Compat.getOrThrow(
+                    codec.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, v));
             CompoundTag wrapper = new CompoundTag();
             wrapper.put("v", tag);
             friendly(b).writeNbt(wrapper);
@@ -52,8 +52,8 @@ public final class ByteBufCodecs {
                 throw new IllegalArgumentException("Missing encoded NBT value");
             }
             net.minecraft.nbt.Tag tag = wrapper.get("v");
-            return codec.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag)
-                    .getOrThrow(message -> new IllegalArgumentException("Failed to decode NBT value: " + message));
+            return cn.kycraft.lattice.rendering.compat.Compat.getOrThrow(
+                    codec.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag));
         });
     }
 

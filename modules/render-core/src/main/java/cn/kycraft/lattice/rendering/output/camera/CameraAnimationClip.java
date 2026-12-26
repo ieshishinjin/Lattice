@@ -2,6 +2,7 @@ package cn.kycraft.lattice.rendering.output.camera;
 
 
 import cn.kycraft.lattice.rendering.compat.Compat;
+import cn.kycraft.lattice.rendering.compat.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -102,10 +103,10 @@ public record CameraAnimationClip(Id id, float durationSeconds, List<Track> trac
          * Codec for time, value and optional outgoing easing; omitted easing is linear.
          */
         public static final Codec<Keyframe> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.FLOAT.validate(value -> Float.isFinite(value) && value >= 0
+                Compat.validate(Codec.FLOAT, value -> Float.isFinite(value) && value >= 0
                         ? DataResult.success(value) : DataResult.error(() -> "Invalid keyframe time"))
                         .fieldOf("time").forGetter(Keyframe::time),
-                Codec.DOUBLE.validate(value -> Double.isFinite(value)
+                Compat.validate(Codec.DOUBLE, value -> Double.isFinite(value)
                         ? DataResult.success(value) : DataResult.error(() -> "Invalid keyframe value"))
                         .fieldOf("value").forGetter(Keyframe::value),
                 Easing.CODEC.optionalFieldOf("easing", Easing.linear()).forGetter(Keyframe::easing)

@@ -1,5 +1,6 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -208,7 +209,7 @@ public record AnimationClip(
          * Codec requiring a camera name and a list of channel tracks.
          */
         public static final Codec<CameraTrack> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.STRING.validate(name -> name.isBlank() ? DataResult.error(() -> "Camera target must not be blank")
+                Compat.validate(Codec.STRING, name -> name.isBlank() ? DataResult.error(() -> "Camera target must not be blank")
                         : DataResult.success(name)).fieldOf("camera").forGetter(CameraTrack::camera),
                 CameraAnimationClip.Track.CODEC.listOf().fieldOf("tracks").forGetter(CameraTrack::tracks)
         ).apply(instance, CameraTrack::new));
