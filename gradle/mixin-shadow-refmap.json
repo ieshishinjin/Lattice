@@ -1,0 +1,33 @@
+{
+  "mappings": {
+    "cn/kycraft/lattice/scripting/mixins/ServerMenuClickMixin": {
+      "player": "f_9743_:Lnet/minecraft/server/level/ServerPlayer;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/WorldViewShaderMixin": {
+      "SCREEN_SIZE": "f_173311_:Lcom/mojang/blaze3d/shaders/Uniform;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/CameraChunkServerMixin": {
+      "level": "f_8329_:Lnet/minecraft/server/level/ServerLevel;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/WorldViewChunkLightMixin": {
+      "level": "f_104411_:Lnet/minecraft/client/multiplayer/ClientLevel;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/WeatherLevelRendererMixin": {
+      "minecraft": "f_109461_:Lnet/minecraft/client/Minecraft;",
+      "level": "f_109465_:Lnet/minecraft/client/multiplayer/ClientLevel;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/HeadlessWindowMixin": {
+      "fullscreen": "f_85355_:Z",
+      "actuallyFullscreen": "f_85356_:Z"
+    },
+    "cn/kycraft/lattice/mixins/modelling/WorldViewEntityRendererMixin": {
+      "camera": "f_114358_:Lnet/minecraft/client/Camera;"
+    },
+    "cn/kycraft/lattice/mixins/modelling/WorldViewLevelRendererMixin": {
+      "cullingFrustum": "f_172938_:Lnet/minecraft/client/renderer/culling/Frustum;",
+      "viewArea": "f_109469_:Lnet/minecraft/client/renderer/ViewArea;",
+      "applyFrustum": "m_194354_(Lnet/minecraft/client/renderer/culling/Frustum;)V",
+      "setSectionDirty": "m_109770_(III)V"
+    }
+  }
+}
