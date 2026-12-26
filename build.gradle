@@ -60,13 +60,10 @@ sourceSets {
             exclude 'cn/kycraft/lattice/create/compat/SimurailWheelContacts.java'
             exclude 'cn/kycraft/lattice/create/compat/drive/LoconauticsDriveAdapter.java'
             exclude 'cn/kycraft/lattice/create/compat/drive/SimurailDriveAdapter.java'
-            exclude 'cn/kycraft/lattice/create/compat/drive/ExternalTrainCarriers.java'
             exclude 'cn/kycraft/lattice/create/mixins/drive/Loconautics*.java'
             exclude 'cn/kycraft/lattice/create/mixins/drive/Simurail*.java'
             exclude 'cn/kycraft/lattice/create/mixins/drive/SableCarrierMixin.java'
             exclude 'cn/kycraft/lattice/create/client/weather/SableWeatherBridge.java'
-            exclude 'cn/kycraft/lattice/create/compat/drive/ActualTrainSpeed.java'
-            exclude 'cn/kycraft/lattice/create/compat/drive/ReferenceRailContact.java'
             exclude 'cn/kycraft/lattice/create/client/model/SableSceneHosts.java'
             // 1.21.1-only Sodium integration mixins (Sodium 0.6 API has no 1.20.1 counterpart here).
             exclude 'cn/kycraft/lattice/mixins/modelling/PeelWorldRendererMixin.java'
