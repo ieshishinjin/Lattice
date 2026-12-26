@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material.animators;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.Sprite;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.SpriteSet;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.data.SpriteData;
@@ -23,7 +25,7 @@ public interface Animatable {
         }
         int currentFrame = getCurrentFrame();
         if (currentFrame < 0 || currentFrame >= sprites.size()) {
-            return sprites.getFirst();
+            return Compat.first(sprites);
         }
         return sprites.get(currentFrame);
     }

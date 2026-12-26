@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material.animators;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 public interface Animator {
 
     default void reset(Animatable animatable) {
@@ -22,7 +24,7 @@ public interface Animator {
 
     default void setFrame(Animatable animatable, int frame) {
         int frameCount = getFrameCount(animatable);
-        animatable.setCurrentFrame(Math.clamp(0, frameCount - 1, frame));
+        animatable.setCurrentFrame(Compat.clamp(0, frameCount - 1, frame));
     }
 
     default void removeAnimatable(Animatable animatable) {}

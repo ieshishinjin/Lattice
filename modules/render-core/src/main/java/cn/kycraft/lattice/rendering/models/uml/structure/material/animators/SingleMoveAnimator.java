@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material.animators;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import lombok.Getter;
 
 public class SingleMoveAnimator implements Animator {
@@ -47,6 +49,6 @@ public class SingleMoveAnimator implements Animator {
             }
             return;
         }
-        setFrame(animatable, Math.clamp(current + step, 0, frameCount - 1));
+        setFrame(animatable, Compat.clamp(current + step, 0, frameCount - 1));
     }
 }

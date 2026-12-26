@@ -157,17 +157,19 @@ public final class CommandTransaction {
     }
 
     private static ScalarKey scalarKey(PlaybackCommand command) {
-        return switch (command) {
-            case PlaybackCommand.SetSpeed value ->
-                    new ScalarKey(value.instanceId(), ScalarField.SPEED);
-            case PlaybackCommand.Pause value ->
-                    new ScalarKey(value.instanceId(), ScalarField.PAUSE_STATE);
-            case PlaybackCommand.Resume value ->
-                    new ScalarKey(value.instanceId(), ScalarField.PAUSE_STATE);
-            case PlaybackCommand.SetBoundaryPolicy value ->
-                    new ScalarKey(value.instanceId(), ScalarField.BOUNDARY_POLICY);
-            default -> throw new IllegalArgumentException("not a scalar release command");
-        };
+        if (command instanceof PlaybackCommand.SetSpeed value) {
+            return new ScalarKey(value.instanceId(), ScalarField.SPEED);
+        }
+        if (command instanceof PlaybackCommand.Pause value) {
+            return new ScalarKey(value.instanceId(), ScalarField.PAUSE_STATE);
+        }
+        if (command instanceof PlaybackCommand.Resume value) {
+            return new ScalarKey(value.instanceId(), ScalarField.PAUSE_STATE);
+        }
+        if (command instanceof PlaybackCommand.SetBoundaryPolicy value) {
+            return new ScalarKey(value.instanceId(), ScalarField.BOUNDARY_POLICY);
+        }
+        throw new IllegalArgumentException("not a scalar release command");
     }
 
     private enum ScalarField {

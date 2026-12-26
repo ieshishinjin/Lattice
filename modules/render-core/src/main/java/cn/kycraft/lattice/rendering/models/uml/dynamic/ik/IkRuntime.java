@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ik.ResolvedJointDof.DofKind;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ik.compat.IkCompatibilityProfile;
 
@@ -1237,9 +1239,9 @@ public final class IkRuntime implements AutoCloseable {
             return new Transform();
         }
         Vector3f euler = new Vector3f(
-                Math.clamp(0f, min[0], max[0]),
-                Math.clamp(0f, min[1], max[1]),
-                Math.clamp(0f, min[2], max[2]));
+                Compat.clamp(0f, min[0], max[0]),
+                Compat.clamp(0f, min[1], max[1]),
+                Compat.clamp(0f, min[2], max[2]));
         Transform projected = new Transform()
                 .set(new Matrix4f().rotationXYZ(euler.x, euler.y, euler.z));
         if (!IkCorrectionValidation.isRotationOnlyFinite(projected)

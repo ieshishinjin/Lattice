@@ -92,11 +92,11 @@ final class PartMotionSampler {
     }
 
     private void publishSpinTick(@Nullable StateMachine<?> machine, ModelPart.Spin spin) {
-        float rawDegrees = switch (spin) {
-            case ModelPart.Spin.Param param -> param.degrees(machine);
-            case ModelPart.Spin.TickSource source -> source.angle().degrees();
-            case ModelPart.Spin.FrameSource ignored -> Float.NaN;
-        };
+        float rawDegrees;
+        if (spin instanceof ModelPart.Spin.Param param) rawDegrees = param.degrees(machine);
+        else if (spin instanceof ModelPart.Spin.TickSource source) rawDegrees = source.angle().degrees();
+        else if (spin instanceof ModelPart.Spin.FrameSource) rawDegrees = Float.NaN;
+        else throw new IllegalArgumentException("Unknown spin source " + spin.getClass());
         if (!Float.isFinite(rawDegrees)) {
             clearTickState();
             return;

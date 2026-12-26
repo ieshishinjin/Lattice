@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.cloud;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.Objects;
 
 /**
@@ -53,7 +55,7 @@ public final class CumulonimbusVolume implements AutoCloseable {
      */
     public synchronized Frame sample(float partialTick) {
         if (!Float.isFinite(partialTick)) throw new IllegalArgumentException("partialTick must be finite");
-        float alpha = Math.clamp(partialTick, 0, 1);
+        float alpha = Compat.clamp(partialTick, 0, 1);
         return new Frame(previous.interpolate(current, alpha), settings, previousTime + (time - previousTime) * alpha);
     }
 

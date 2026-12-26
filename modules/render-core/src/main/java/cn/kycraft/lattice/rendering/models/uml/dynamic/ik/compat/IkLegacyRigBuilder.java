@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.compat;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.*;
 import org.joml.Vector3f;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ik.*;
@@ -38,7 +40,7 @@ public final class IkLegacyRigBuilder {
             targets.add(new TargetDefinition(targetId, chain.targetMode() == IkLegacyTargetMode.DIRECTION
                     ? TargetMode.LEGACY_DIRECTION : TargetMode.POSITION, SourceKind.BONE,
                     role(roles, chain.controller()), null, null, null, null, null, null));
-            chains.add(new ChainDefinition(chain.name(), links.getFirst().role(), links,
+            chains.add(new ChainDefinition(chain.name(), Compat.first(links).role(), links,
                     role(roles, chain.effector()), null, null, targetId,
                     IkCompatibilityProfile.settings(chain.iterations(), chain.tolerance(), chain.maxRotationStep()),
                     FailurePolicy.LEGACY_BEST_FINITE, chain.replaceAuthoredRotation()

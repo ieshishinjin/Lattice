@@ -167,27 +167,24 @@ public final class ResourceAccess implements AutoCloseable {
                 long stagedBytes = 0;
                 for (WorkspaceEdit edit : edits) {
                     VfsPath path = workspacePath(edit.path(), false);
-                    switch (edit) {
-                        case WorkspaceEdit.Write write -> {
-                            if (!allowed(workspace, edit.path(), Operation.CREATE)) check(workspace, edit.path(), Operation.WRITE);
-                            stagedBytes += write.bytes().length;
-                            if (stagedBytes > workspace.maxBytes) throw new IOException("LIMIT_EXCEEDED: staged workspace bytes");
-                            tx.putBytes(path, write.bytes());
-                        }
-                        case WorkspaceEdit.Mkdirs mkdirs -> {
-                            check(workspace, mkdirs.path(), Operation.CREATE);
-                            tx.mkdirs(path);
-                        }
-                        case WorkspaceEdit.Delete delete -> {
-                            check(workspace, delete.path(), Operation.DELETE);
-                            tx.delete(path);
-                        }
-                        case WorkspaceEdit.Move move -> {
-                            VfsPath target = workspacePath(move.target(), false);
-                            check(workspace, move.path(), Operation.DELETE);
-                            check(workspace, move.target(), Operation.CREATE);
-                            tx.move(path, target);
-                        }
+                    if (edit instanceof WorkspaceEdit.Write write) {
+                        if (!allowed(workspace, edit.path(), Operation.CREATE)) check(workspace, edit.path(), Operation.WRITE);
+                        stagedBytes += write.bytes().length;
+                        if (stagedBytes > workspace.maxBytes) throw new IOException("LIMIT_EXCEEDED: staged workspace bytes");
+                        tx.putBytes(path, write.bytes());
+                    } else if (edit instanceof WorkspaceEdit.Mkdirs mkdirs) {
+                        check(workspace, mkdirs.path(), Operation.CREATE);
+                        tx.mkdirs(path);
+                    } else if (edit instanceof WorkspaceEdit.Delete delete) {
+                        check(workspace, delete.path(), Operation.DELETE);
+                        tx.delete(path);
+                    } else if (edit instanceof WorkspaceEdit.Move move) {
+                        VfsPath target = workspacePath(move.target(), false);
+                        check(workspace, move.path(), Operation.DELETE);
+                        check(workspace, move.target(), Operation.CREATE);
+                        tx.move(path, target);
+                    } else {
+                        throw new IllegalArgumentException("Unknown workspace edit " + edit.getClass());
                     }
                 }
                 try (VfsPreparedTransaction prepared = tx.prepare()) {

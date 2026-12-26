@@ -555,7 +555,7 @@ public class RegCodeGen implements CodeGenerator {
                     .map(Parameter::getType)
                     .map(this::describeType)
                     .collect(Collectors.toList());
-            str.removeFirst();
+            str.remove(0);
             modifierName += "_BY_" + CaseFormat.UPPER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE,
                     String.join("", str)
             );

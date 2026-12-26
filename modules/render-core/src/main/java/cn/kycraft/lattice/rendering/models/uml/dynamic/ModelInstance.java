@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.MorphInstance;
 import cn.kycraft.lattice.rendering.models.uml.framework.schedule.AnimationLod;
 import cn.kycraft.lattice.rendering.models.uml.backend.DepthBias;
@@ -274,7 +276,7 @@ public class ModelInstance implements AutoCloseable {
      * @return the selected sprite set, borrowed from the material
      */
     public SpriteSet getMaterialFrame(Material mat) {
-        if (materialInstance == null) return mat.getSprites().getFirst();
+        if (materialInstance == null) return Compat.first(mat.getSprites());
         return materialInstance.getSpriteSet(mat);
     }
 
@@ -286,7 +288,7 @@ public class ModelInstance implements AutoCloseable {
      * @return the selected sprite, or {@code null} for a foreign material when material state is installed
      */
     public Sprite getMaterialSprite(Material mat) {
-        if (materialInstance == null) return mat.getSprites().getFirst().getSprite(0);
+        if (materialInstance == null) return Compat.first(mat.getSprites()).getSprite(0);
         return materialInstance.getSprite(mat);
     }
 
@@ -301,7 +303,7 @@ public class ModelInstance implements AutoCloseable {
         if (!Float.isFinite(enhancement)) {
             throw new IllegalArgumentException("ambient light enhancement must be finite");
         }
-        ambientLightEnhancement = Math.clamp(enhancement, 0f, 10000f);
+        ambientLightEnhancement = Compat.clamp(enhancement, 0f, 10000f);
     }
 
     /**

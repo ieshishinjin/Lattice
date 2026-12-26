@@ -22,7 +22,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -183,7 +183,7 @@ public class CarriageMixin implements CarriageAccess {
 
         ModifyCarriagePostureEvent event =
                 new ModifyCarriagePostureEvent(level, (Carriage) (Object) this);
-        NeoForge.EVENT_BUS.post(event);
+        MinecraftForge.EVENT_BUS.post(event);
         double max = CreateConfig.maxCarriageYOffset();
         ksg$yOffset = (float) Mth.clamp(event.getYOffset(), -max, max);
     }
@@ -258,13 +258,13 @@ public class CarriageMixin implements CarriageAccess {
     @Inject(method = "write", at = @At("RETURN"))
     private void lattice$write(DimensionPalette dimensions, HolderLookup.Provider registries,
                                              CallbackInfoReturnable<CompoundTag> cir) {
-        NeoForge.EVENT_BUS.post(new CarriageSaveEvent((Carriage) (Object) this, dimensions, registries, cir.getReturnValue()));
+        MinecraftForge.EVENT_BUS.post(new CarriageSaveEvent((Carriage) (Object) this, dimensions, registries, cir.getReturnValue()));
     }
 
     @Inject(method = "read", at = @At("RETURN"))
     private static void lattice$read(CompoundTag tag, HolderLookup.Provider registries,
                                                    TrackGraph graph, DimensionPalette dimensions,
                                                    CallbackInfoReturnable<Carriage> cir) {
-        NeoForge.EVENT_BUS.post(new CarriageLoadEvent(cir.getReturnValue(), registries, tag, dimensions, graph));
+        MinecraftForge.EVENT_BUS.post(new CarriageLoadEvent(cir.getReturnValue(), registries, tag, dimensions, graph));
     }
 }

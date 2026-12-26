@@ -6,7 +6,7 @@ import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.core.resource.ResourceSystem;
 import cn.kycraft.lattice.core.resource.ServerResourceReloadFinishEvent;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -31,7 +31,7 @@ public class MinecraftServerMixin {
                 Lattice.getBean(ResourceSystem.class)
                         .onServerReloading(server);
 
-                NeoForge.EVENT_BUS.post(new ServerResourceReloadFinishEvent());
+                MinecraftForge.EVENT_BUS.post(new ServerResourceReloadFinishEvent());
             }
         }, executor);
     }

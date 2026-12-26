@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.cloud;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 /**
  * Periodic, cubic RGBA noise used by the cloud shaders. The packed channels combine a
  * Perlin–Worley density field, two Worley detail bands and Perlin fBm.
@@ -36,7 +38,7 @@ public final class CloudNoise {
             double low = w4 * .625 + w8 * .25 + w16 * .125;
             double high = w8 * .625 + w16 * .25 + w32 * .125;
             // Remapping erodes low-density regions while retaining a connected dense core.
-            double perlinWorley = Math.clamp((fbm - (1 - low) * .65) / Math.max(low * .65 + .35, .001), 0, 1);
+            double perlinWorley = Compat.clamp((fbm - (1 - low) * .65) / Math.max(low * .65 + .35, .001), 0, 1);
             int index = ((z * size + y) * size + x) * 4;
             pixels[index] = quantize(perlinWorley); pixels[index + 1] = quantize(low);
             pixels[index + 2] = quantize(high); pixels[index + 3] = quantize(fbm);
@@ -44,7 +46,7 @@ public final class CloudNoise {
         return new CloudNoise(size, pixels);
     }
 
-    private static byte quantize(double value) { return (byte) Math.round(Math.clamp(value, 0, 1) * 255); }
+    private static byte quantize(double value) { return (byte) Math.round(Compat.clamp(value, 0, 1) * 255); }
 
     private static double perlin(double u, double v, double w, int period) {
         double x = u * period, y = v * period, z = w * period;
@@ -58,7 +60,7 @@ public final class CloudNoise {
             double gradient = ((h & 1) == 0 ? a : -a) + ((h & 2) == 0 ? b : -b);
             result += gradient * (dx == 0 ? 1 - sx : sx) * (dy == 0 ? 1 - sy : sy) * (dz == 0 ? 1 - sz : sz);
         }
-        return Math.clamp(.5 + result * .7, 0, 1);
+        return Compat.clamp(.5 + result * .7, 0, 1);
     }
     private static double fade(double t) { return t * t * t * (t * (t * 6 - 15) + 10); }
 
@@ -94,7 +96,7 @@ public final class CloudNoise {
             double pz = cz + hash(cx, cy, cz, period, 37) - z;
             minimum = Math.min(minimum, px * px + py * py + pz * pz);
         }
-        return Math.clamp(1 - Math.sqrt(minimum), 0, 1);
+        return Compat.clamp(1 - Math.sqrt(minimum), 0, 1);
     }
 
     private static double smooth(double t) { return t * t * (3 - 2 * t); }

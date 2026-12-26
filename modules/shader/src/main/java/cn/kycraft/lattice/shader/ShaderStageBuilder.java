@@ -84,7 +84,7 @@ public abstract class ShaderStageBuilder implements ShaderAssignmentOwner {
     public FloatExpr exposeFloat(ShaderParameter parameter) {
         requireExposedType(parameter, ShaderParameterType.FLOAT);
         registerExposed(parameter);
-        return uniformFloat(parameter.name(), parameter.defaultValues().getFirst().floatValue());
+        return uniformFloat(parameter.name(), parameter.defaultValues().get(0).floatValue());
     }
 
     /**
@@ -99,7 +99,7 @@ public abstract class ShaderStageBuilder implements ShaderAssignmentOwner {
     public IntExpr exposeInt(ShaderParameter parameter) {
         requireExposedType(parameter, ShaderParameterType.INTEGER);
         registerExposed(parameter);
-        return uniformInt(parameter.name(), parameter.defaultValues().getFirst().intValue());
+        return uniformInt(parameter.name(), parameter.defaultValues().get(0).intValue());
     }
 
     /**
@@ -114,7 +114,7 @@ public abstract class ShaderStageBuilder implements ShaderAssignmentOwner {
     public BoolExpr exposeBool(ShaderParameter parameter) {
         requireExposedType(parameter, ShaderParameterType.BOOLEAN);
         registerExposed(parameter);
-        return uniformBool(parameter.name(), parameter.defaultValues().getFirst().intValue() != 0);
+        return uniformBool(parameter.name(), parameter.defaultValues().get(0).intValue() != 0);
     }
 
     /**

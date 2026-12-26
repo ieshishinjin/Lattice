@@ -26,8 +26,8 @@ import org.lwjgl.opengl.GL14;
 import java.util.Objects;
 import java.util.function.Supplier;
 import cn.kycraft.lattice.Lattice;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 

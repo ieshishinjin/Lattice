@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material.animators;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.Material;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.SpriteSet;
 import lombok.Getter;
@@ -18,7 +20,7 @@ public class MaterialAnimation implements Animatable, AutoCloseable {
     public MaterialAnimation(Animator animator, Material material, int currentFrame) {
         this.animator = animator;
         this.material = material;
-        this.currentFrame = Math.clamp(currentFrame, 0, getFrameCount() - 1);
+        this.currentFrame = Compat.clamp(currentFrame, 0, getFrameCount() - 1);
     }
 
     public int getFrameCount() {
@@ -37,7 +39,7 @@ public class MaterialAnimation implements Animatable, AutoCloseable {
 
     @Override
     public void setCurrentFrame(int frame) {
-        currentFrame = Math.clamp(frame, 0, getFrameCount() - 1);
+        currentFrame = Compat.clamp(frame, 0, getFrameCount() - 1);
     }
 
     @Override

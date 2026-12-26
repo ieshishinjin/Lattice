@@ -4,7 +4,7 @@ import cn.kycraft.lattice.rendering.effect.pipeline.CompiledRenderPipeline;
 import cn.kycraft.lattice.rendering.effect.pipeline.RenderPhase;
 import cn.kycraft.lattice.rendering.effect.pipeline.RenderPipelineDescriptor;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Comparator;

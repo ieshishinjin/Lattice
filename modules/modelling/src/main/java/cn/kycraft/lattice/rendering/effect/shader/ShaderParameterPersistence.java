@@ -11,7 +11,7 @@ import cn.kycraft.lattice.utils.json.GsonBindings;
 import com.mojang.logging.LogUtils;
 import cn.kycraft.lattice.shader.ShaderParameter;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.loading.FMLPaths;
+import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
 

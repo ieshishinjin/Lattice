@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.box3d.NativeBox3D;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.Frames.Pose;
 import org.joml.Quaternionf;
@@ -70,7 +72,7 @@ public final class RevoluteJoint extends PhysicsJoint {
 
     private static float clampLimit(float radians) {
         if (!Float.isFinite(radians)) return 0f;
-        return Math.clamp(radians, -0.99f * (float) Math.PI, 0.99f * (float) Math.PI);
+        return Compat.clamp(radians, -0.99f * (float) Math.PI, 0.99f * (float) Math.PI);
     }
 
     public static final class Builder {

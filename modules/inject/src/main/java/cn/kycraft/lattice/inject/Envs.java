@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.inject;
 
-import net.neoforged.fml.loading.FMLLoader;
+import net.minecraftforge.fml.loading.FMLLoader;
 
 /**
  * This class is a utility for environment detecting.

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -238,7 +240,7 @@ public final class FrameOutputRouter<T> implements AutoCloseable {
 
     private static void throwCleanupFailures(List<Exception> failures) throws Exception {
         if (failures.isEmpty()) return;
-        Exception first = failures.getFirst();
+        Exception first = Compat.first(failures);
         for (int i = 1; i < failures.size(); i++) if (failures.get(i) != first) first.addSuppressed(failures.get(i));
         throw first;
     }

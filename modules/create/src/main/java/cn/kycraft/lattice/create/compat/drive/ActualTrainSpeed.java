@@ -4,7 +4,7 @@ import com.simibubi.create.content.trains.entity.Train;
 
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceLocation;
 
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 import java.util.OptionalDouble;
 import java.util.Optional;

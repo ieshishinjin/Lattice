@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.rendering.effect.pipeline;
 
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 /** Stable semantic names for the standard NeoForge world render stages. */
 public enum RenderPhase {

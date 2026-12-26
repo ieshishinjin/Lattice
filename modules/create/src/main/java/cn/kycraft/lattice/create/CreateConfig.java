@@ -3,7 +3,7 @@ package cn.kycraft.lattice.create;
 import io.micronaut.context.annotation.Context;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.util.Lazy;
 
 /**

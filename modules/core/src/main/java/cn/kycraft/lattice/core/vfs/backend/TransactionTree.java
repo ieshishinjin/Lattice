@@ -28,13 +28,12 @@ final class TransactionTree {
     TransactionTree(VirtualFileSystem backend) { this.backend = backend; }
 
     void apply(StagedOp op) throws IOException {
-        switch (op) {
-            case StagedOp.PutBytes put -> put(put.path(), put.bytes());
-            case StagedOp.PutStream put -> putStream(put.path(), put.source());
-            case StagedOp.Mkdirs mkdirs -> mkdirs(mkdirs.path());
-            case StagedOp.Delete delete -> delete(delete.path());
-            case StagedOp.Move move -> move(move.from(), move.to());
-        }
+        if (op instanceof StagedOp.PutBytes put) put(put.path(), put.bytes());
+        else if (op instanceof StagedOp.PutStream put) putStream(put.path(), put.source());
+        else if (op instanceof StagedOp.Mkdirs mkdirs) mkdirs(mkdirs.path());
+        else if (op instanceof StagedOp.Delete delete) delete(delete.path());
+        else if (op instanceof StagedOp.Move move) move(move.from(), move.to());
+        else throw new IllegalArgumentException("Unknown staged op " + op.getClass());
     }
 
     private Node child(Node parent, String name) throws IOException {

@@ -28,10 +28,10 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.LevelEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.LevelEvent;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -63,9 +63,9 @@ public final class SableWeatherBridge {
         }
         registered = true;
         WeatherFilters.registerOccluder(new SableWeatherOccluder());
-        NeoForge.EVENT_BUS.addListener(SableWeatherBridge::onClientTick);
-        NeoForge.EVENT_BUS.addListener(SableWeatherBridge::onLevelUnload);
-        NeoForge.EVENT_BUS.addListener(SableWeatherBridge::onLoggingOut);
+        MinecraftForge.EVENT_BUS.addListener(SableWeatherBridge::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(SableWeatherBridge::onLevelUnload);
+        MinecraftForge.EVENT_BUS.addListener(SableWeatherBridge::onLoggingOut);
     }
 
     /**

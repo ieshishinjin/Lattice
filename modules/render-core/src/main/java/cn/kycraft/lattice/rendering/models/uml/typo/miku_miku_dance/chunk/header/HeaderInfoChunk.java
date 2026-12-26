@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance.chunk.header;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.SerialContext;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.byte_stream.StreamLoader;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.byte_stream.basic.BasicLoaders;
@@ -63,7 +65,7 @@ public class HeaderInfoChunk extends Chunk {
     @Override
     public Object process(List<Pair<StreamLoader, Object>> loadedData, ByteBuffer buffer, SerialContext context) {
         Charset encoding;
-        if ((byte) loadedData.getFirst().getSecond() == 0) {
+        if ((byte) Compat.first(loadedData).getSecond() == 0) {
             encoding = StandardCharsets.UTF_16LE;
         } else {
             encoding = StandardCharsets.UTF_8;

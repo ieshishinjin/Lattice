@@ -240,14 +240,14 @@ public final class BlockShapeBindings {
         }
         try {
             ShapeSelection selection = selections.getOrDefault(wanted, ShapeSelection.MISSING);
-            return switch (selection) {
-                case ShapeSelection.Geometry geometry -> geometry.shape();
-                case ShapeSelection.Empty ignored -> Shape.empty();
-                case ShapeSelection.Alias alias ->
-                        resolveGeometry(selections, alias.target(), visiting);
-                case ShapeSelection.Missing ignored -> null;
-                case ShapeSelection.Native ignored -> null;
-            };
+            if (selection instanceof ShapeSelection.Geometry geometry) return geometry.shape();
+            if (selection instanceof ShapeSelection.Empty) return Shape.empty();
+            if (selection instanceof ShapeSelection.Alias alias) {
+                return resolveGeometry(selections, alias.target(), visiting);
+            }
+            if (selection instanceof ShapeSelection.Missing) return null;
+            if (selection instanceof ShapeSelection.Native) return null;
+            throw new IllegalStateException("Unknown block shape selection " + selection);
         } finally {
             visiting.remove(wanted);
         }

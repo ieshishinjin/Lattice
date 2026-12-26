@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.morph;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.blender.BlenderType;
 import cn.kycraft.lattice.rendering.models.uml.backend.ElementChanges;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.holder.GroupMorph;
@@ -244,11 +246,11 @@ public class MorphInstance<IdType> {
     @SuppressWarnings("unchecked")
     public boolean activateMorph(IdType id, float value, float factor) {
         GroupMorph<IdType> group = morph.getGroup(id);
-        if (group != null) return activateGroup(group, Math.clamp(value, 0f, 1f), factor);
+        if (group != null) return activateGroup(group, Compat.clamp(value, 0f, 1f), factor);
 
         List<MorphType<?, ?, IdType>> definitions = morph.getMorphs(id);
         if (definitions.isEmpty()) return false;
-        float v = Math.clamp(value, 0f, 1f);
+        float v = Compat.clamp(value, 0f, 1f);
         boolean applied = false;
         for (MorphType<?, ?, IdType> mt : definitions) {
             if (mt instanceof FlipMorph<?> flip) {

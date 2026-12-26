@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.inject.class_loader;
 
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.fml.ModContainer;
 
 import java.nio.file.Path;
 

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.solver;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.List;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -34,7 +36,7 @@ public final class TranslationJointModel {
     public float project(int variable, float value) {
         if (!Float.isFinite(value)) { throw new IllegalArgumentException("translation variable must be finite"); }
         var axis = axes.get(variable);
-        return Math.clamp(value, axis.min(), axis.max());
+        return Compat.clamp(value, axis.min(), axis.max());
     }
 
     public Vector3f parentAxis(int variable) {

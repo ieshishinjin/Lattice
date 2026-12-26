@@ -2,7 +2,7 @@ package cn.kycraft.lattice.create.content.train.event;
 
 import com.simibubi.create.content.trains.entity.Carriage;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.eventbus.api.Event;
 
 /**
  * Fired on the server once per carriage per tick to compute the carriage body's vertical posture.

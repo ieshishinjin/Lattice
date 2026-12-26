@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.Frames.Pose;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -147,7 +149,7 @@ public final class GenericRigidBody implements SimBody {
     }
 
     public GenericRigidBody restitution(float restitution) {
-        this.restitution = Math.clamp(restitution, 0f, 1f);
+        this.restitution = Compat.clamp(restitution, 0f, 1f);
         return this;
     }
 

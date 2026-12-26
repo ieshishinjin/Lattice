@@ -25,8 +25,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.Tags;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -86,7 +86,7 @@ public final class ContraptionWeatherEffects {
             ModifyContraptionWeatherEffectEvent effect =
                     new ModifyContraptionWeatherEffectEvent(entity, speed, mode, amount, grains);
             if (entity instanceof CarriageContraptionEntity) effect.setSnowWakeAmount(speedFactor);
-            NeoForge.EVENT_BUS.post(effect);
+            MinecraftForge.EVENT_BUS.post(effect);
             if (entity.isRemoved()) continue;
             float distanceFade = (float) Math.min(1, (DISTANCE - distance) / 16);
             if (effect.getSnowWakeAmount() > 0f && entity instanceof CarriageContraptionEntity carriage) {

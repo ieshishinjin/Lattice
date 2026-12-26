@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.loaders.assembly;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationSampler;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.Pose;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.types.MorphType;
@@ -143,7 +145,7 @@ public record ModelAssembly(Model model, Request request, Map<String, Remap> par
             }
             Set<String> names = new HashSet<>();
             for (Part part : parts) if (!names.add(part.id())) throw new IllegalArgumentException("duplicate part: " + part.id());
-            if (!parts.getFirst().boneMappings().isEmpty()) throw new IllegalArgumentException("body bones cannot be aliased");
+            if (!Compat.first(parts).boneMappings().isEmpty()) throw new IllegalArgumentException("body bones cannot be aliased");
         }
     }
 

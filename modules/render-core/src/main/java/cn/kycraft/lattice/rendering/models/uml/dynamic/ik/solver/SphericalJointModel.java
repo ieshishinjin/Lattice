@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.solver;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.Objects;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -62,7 +64,7 @@ public final class SphericalJointModel {
         double high = Math.floor((max - (double) q) / TWO_PI);
         if (low <= high) {
             double turns = Float.isFinite(seed) ? Math.rint((seed - (double) q) / TWO_PI) : low;
-            return (float) (q + Math.clamp(turns, low, high) * TWO_PI);
+            return (float) (q + Compat.clamp(turns, low, high) * TWO_PI);
         }
         long base = (long) Math.floor((min - (double) q) / TWO_PI);
         float best = q;
@@ -75,7 +77,7 @@ public final class SphericalJointModel {
                 best = value; distance = d; seedDistance = s;
             }
         }
-        return Math.clamp(best, min, max);
+        return Compat.clamp(best, min, max);
     }
 
     public Quaternionf localRotation(Vector3f angles) {
@@ -100,7 +102,7 @@ public final class SphericalJointModel {
         double norm = xx * xx + yy * yy + zz * zz + ww * ww;
         double m00 = 1d - 2d * (yy * yy + zz * zz) / norm;
         double m10 = 2d * (xx * yy + ww * zz) / norm;
-        double sinY = Math.clamp(2d * (ww * yy - zz * xx) / norm, -1d, 1d);
+        double sinY = Compat.clamp(2d * (ww * yy - zz * xx) / norm, -1d, 1d);
         float y = (float) Math.atan2(sinY, Math.hypot(m00, m10));
         Vector3f[] branches;
         if (Math.hypot(m00, m10) <= 1e-6) {

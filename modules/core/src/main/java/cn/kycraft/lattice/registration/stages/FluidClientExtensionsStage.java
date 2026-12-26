@@ -3,7 +3,7 @@ package cn.kycraft.lattice.registration.stages;
 import cn.kycraft.lattice.registration.minecraft.fluid.FluidTypeReg;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
 
 /**
  * Payload for {@link RegistrationStage#REGISTER_CLIENT_EXTENSIONS}.

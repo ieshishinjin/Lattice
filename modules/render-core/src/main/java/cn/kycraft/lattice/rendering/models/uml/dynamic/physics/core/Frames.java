@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -182,7 +184,7 @@ public final class Frames {
      * @return angle in radians between zero and pi
      */
     public static float quaternionAngle(Quaternionf rotation) {
-        return 2f * (float) Math.acos(Math.clamp(canonical(rotation).w, -1f, 1f));
+        return 2f * (float) Math.acos(Compat.clamp(canonical(rotation).w, -1f, 1f));
     }
 
     /**

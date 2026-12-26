@@ -1,12 +1,14 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance.vmd;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 /** Cubic MMD interpolation curve from (0,0) to (1,1). */
 public record VmdBezier(float x1, float y1, float x2, float y2) {
     public VmdBezier {
-        x1 = Math.clamp(x1, 0f, 1f);
-        y1 = Math.clamp(y1, 0f, 1f);
-        x2 = Math.clamp(x2, 0f, 1f);
-        y2 = Math.clamp(y2, 0f, 1f);
+        x1 = Compat.clamp(x1, 0f, 1f);
+        y1 = Compat.clamp(y1, 0f, 1f);
+        x2 = Compat.clamp(x2, 0f, 1f);
+        y2 = Compat.clamp(y2, 0f, 1f);
     }
 
     public static VmdBezier bytes(byte x1, byte y1, byte x2, byte y2) {
@@ -14,12 +16,12 @@ public record VmdBezier(float x1, float y1, float x2, float y2) {
     }
 
     private static float unsigned127(byte value) {
-        return Math.clamp(Byte.toUnsignedInt(value) / 127f, 0f, 1f);
+        return Compat.clamp(Byte.toUnsignedInt(value) / 127f, 0f, 1f);
     }
 
     /** Maps linear frame progress to MMD's cubic Bezier value. */
     public float evaluate(float progress) {
-        float x = Math.clamp(progress, 0f, 1f);
+        float x = Compat.clamp(progress, 0f, 1f);
         if (x == 0f || x == 1f) return x;
         float low = 0f;
         float high = 1f;

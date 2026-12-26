@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.rendering.models.mc.compat.voxy;
 
 import net.minecraft.client.renderer.LevelRenderer;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 import java.lang.reflect.Method;
 import java.util.Optional;

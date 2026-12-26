@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.lighting;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 /**
  * Linear RGB light tint. Intensity is controlled separately by {@link LightSource}.
  *
@@ -50,7 +52,7 @@ public record LightColor(float red, float green, float blue) {
     }
 
     private static float linear(double channel) {
-        double value = Math.clamp(channel / 255, 0, 1);
+        double value = Compat.clamp(channel / 255, 0, 1);
         return (float) (value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4));
     }
 

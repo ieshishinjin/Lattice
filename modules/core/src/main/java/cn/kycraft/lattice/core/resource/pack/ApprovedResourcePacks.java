@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.*;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.server.packs.repository.*;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.resource.EmptyPackResources;
 import java.io.*;
 import java.util.*;

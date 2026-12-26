@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.tick_loop;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -120,7 +122,7 @@ public final class TransformLimitation {
                 return this.lockValue;
             }
 
-            return Math.clamp(value, this.min, this.max);
+            return Compat.clamp(value, this.min, this.max);
         }
     }
 }

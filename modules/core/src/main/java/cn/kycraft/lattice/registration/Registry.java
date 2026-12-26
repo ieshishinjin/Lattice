@@ -3,9 +3,9 @@ package cn.kycraft.lattice.registration;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.registration.core.RegisterContextRegistry;
 import cn.kycraft.lattice.registration.core.ResourceLocationModifiers;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.util.Map;
 import java.util.Optional;

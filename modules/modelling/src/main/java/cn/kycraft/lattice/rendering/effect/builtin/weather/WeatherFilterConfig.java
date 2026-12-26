@@ -5,7 +5,7 @@ import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ModConfigSpec;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

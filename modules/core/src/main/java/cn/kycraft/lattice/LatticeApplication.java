@@ -12,9 +12,9 @@ import jakarta.inject.Singleton;
 import cn.kycraft.lattice.core.resource.ResourceSystem;
 import cn.kycraft.lattice.core.resource.ScopedResourceManager;
 import cn.kycraft.lattice.registration.Registry;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModContainer;
 import org.slf4j.Logger;
 
 import java.net.URL;

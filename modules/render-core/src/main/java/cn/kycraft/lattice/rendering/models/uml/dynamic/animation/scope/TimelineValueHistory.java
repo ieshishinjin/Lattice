@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -16,7 +18,7 @@ public final class TimelineValueHistory<T> {
     public void append(List<TimedValue<T>> samples) {
         Objects.requireNonNull(samples, "samples");
         for (TimedValue<T> sample : samples) {
-            if (values.isEmpty() || !values.getLast().equals(sample)) {
+            if (values.isEmpty() || !Compat.last(values).equals(sample)) {
                 values.add(sample);
             }
         }
@@ -31,7 +33,7 @@ public final class TimelineValueHistory<T> {
         if (values.isEmpty()) {
             return null;
         }
-        TimedValue<T> first = values.getFirst();
+        TimedValue<T> first = Compat.first(values);
         if (time < first.time() - TIME_EPSILON) {
             return first.value();
         }
@@ -40,7 +42,7 @@ public final class TimelineValueHistory<T> {
             return exact;
         }
         T interpolated = interpolate(time, blend);
-        return interpolated == null ? values.getLast().value() : interpolated;
+        return interpolated == null ? Compat.last(values).value() : interpolated;
     }
 
     private T exactValue(double time) {

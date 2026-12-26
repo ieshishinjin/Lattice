@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance.vmd;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationSampler;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.ApplyMode;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.Pose;
@@ -125,11 +127,11 @@ public final class VmdSampler implements AnimationSampler<VmdMotion> {
         if (track.isEmpty()) {
             throw new IllegalArgumentException("Cannot sample an empty VMD track");
         }
-        if (frame <= frameGetter.applyAsLong(track.getFirst())) {
-            return new Segment<>(track.getFirst(), track.getFirst());
+        if (frame <= frameGetter.applyAsLong(Compat.first(track))) {
+            return new Segment<>(Compat.first(track), Compat.first(track));
         }
-        if (frame >= frameGetter.applyAsLong(track.getLast())) {
-            return new Segment<>(track.getLast(), track.getLast());
+        if (frame >= frameGetter.applyAsLong(Compat.last(track))) {
+            return new Segment<>(Compat.last(track), Compat.last(track));
         }
         int low = 0, high = track.size() - 1;
         while (low + 1 < high) {
@@ -144,7 +146,7 @@ public final class VmdSampler implements AnimationSampler<VmdMotion> {
     }
 
     private static <T> long lastFrame(List<T> track, ToLongFunction<T> frameGetter) {
-        return track.isEmpty() ? 0 : frameGetter.applyAsLong(track.getLast());
+        return track.isEmpty() ? 0 : frameGetter.applyAsLong(Compat.last(track));
     }
 
     private static float lerp(float a, float b, float t) {

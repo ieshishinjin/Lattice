@@ -25,10 +25,10 @@ import cn.kycraft.lattice.registration.data_driven.shape.ShapeCatalog;
 import cn.kycraft.lattice.registration.data_driven.shape.ShapeDefinition;
 import cn.kycraft.lattice.registration.data_driven.shape.ShapeDomainCompiler;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforgespi.language.IModFileInfo;
-import net.neoforged.neoforgespi.language.IModInfo;
-import net.neoforged.neoforgespi.locating.IModFile;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.forgespi.language.IModFileInfo;
+import net.minecraftforge.forgespi.language.IModInfo;
+import net.minecraftforge.forgespi.locating.IModFile;
 import org.slf4j.Logger;
 
 import java.io.IOException;

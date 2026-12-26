@@ -1,8 +1,8 @@
 package cn.kycraft.lattice.rendering.output.mc;
 
 import cn.kycraft.lattice.rendering.output.camera.CameraHandle;
-import net.neoforged.bus.api.Event;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.common.MinecraftForge;
 
 /**
  * Client-only, non-cancellable observation on the NeoForge game bus. One event per forwarded
@@ -40,5 +40,5 @@ public final class GodViewClickEvent extends Event {
      */
     public GodViewPickResult result() { return result; }
 
-    GodViewClickEvent post() { return NeoForge.EVENT_BUS.post(this); }
+    GodViewClickEvent post() { return MinecraftForge.EVENT_BUS.post(this); }
 }

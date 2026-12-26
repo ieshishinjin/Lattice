@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.registration.data_driven.source;
 
-import net.neoforged.neoforgespi.locating.IModFile;
+import net.minecraftforge.forgespi.locating.IModFile;
 
 import java.io.IOException;
 import java.io.InputStream;

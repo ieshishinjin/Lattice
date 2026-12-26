@@ -145,8 +145,8 @@ public class FaceInfo {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (!(obj instanceof VertexInfo(VertexCorner x1, VertexCorner y1, VertexCorner z1))) return false;
-            return this.x == x1 && this.y == y1 && this.z == z1;
+            if (!(obj instanceof VertexInfo other)) return false;
+            return this.x == other.x && this.y == other.y && this.z == other.z;
         }
     }
 }

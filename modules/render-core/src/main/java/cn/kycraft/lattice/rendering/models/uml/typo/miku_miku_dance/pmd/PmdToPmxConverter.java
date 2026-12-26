@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance.pmd;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
@@ -153,7 +155,7 @@ public final class PmdToPmxConverter {
         List<Morph> morphs = p.morphs.size() <= 1 ? List.of() : p.morphs.subList(1, p.morphs.size());
         Map<Integer, Integer> baseIndices = new HashMap<>();
         if (!p.morphs.isEmpty()) {
-            List<MorphVertex> base = p.morphs.getFirst().vertices;
+            List<MorphVertex> base = Compat.first(p.morphs).vertices;
             for (int i = 0; i < base.size(); i++) baseIndices.put(i, base.get(i).index);
         }
         w.i32(morphs.size());

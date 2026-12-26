@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.registration.data_driven.source;
 
-import net.neoforged.neoforgespi.locating.IModFile;
+import net.minecraftforge.forgespi.locating.IModFile;
 import cn.kycraft.lattice.core.resource.source.ResourceSnapshot;
 import cn.kycraft.lattice.core.resource.source.ResourceSourceDescriptor;
 

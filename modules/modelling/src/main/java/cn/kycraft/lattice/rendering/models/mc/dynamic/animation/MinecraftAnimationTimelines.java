@@ -4,8 +4,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationTimeline;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 

@@ -100,35 +100,38 @@ public final class ScopedPlaybackCommandApplier implements PlaybackCommandApplie
     private CommandApplyResult applyCommand(PlaybackCommand command) {
         Objects.requireNonNull(command, "command");
         try {
-            return switch (command) {
-                case PlaybackCommand.Play value -> play(value);
-                case PlaybackCommand.Stop value -> {
-                    playbackPort.stopSubtree(value.instanceId());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.Pause value -> {
-                    playbackPort.pauseSubtree(value.instanceId());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.Resume value -> {
-                    playbackPort.resumeSubtree(value.instanceId());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.Seek value -> {
-                    playbackPort.seek(value.instanceId(), value.sourceTime());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.SetSpeed value -> {
-                    playbackPort.setSpeed(value.instanceId(), value.speed());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.SetBoundaryPolicy value -> {
-                    playbackPort.setBoundaryPolicy(
-                            value.instanceId(), value.sourceBoundaryPolicy());
-                    yield CommandApplyResult.accepted();
-                }
-                case PlaybackCommand.Replace value -> replace(value);
-            };
+            if (command instanceof PlaybackCommand.Play value) {
+                return play(value);
+            }
+            if (command instanceof PlaybackCommand.Stop value) {
+                playbackPort.stopSubtree(value.instanceId());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.Pause value) {
+                playbackPort.pauseSubtree(value.instanceId());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.Resume value) {
+                playbackPort.resumeSubtree(value.instanceId());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.Seek value) {
+                playbackPort.seek(value.instanceId(), value.sourceTime());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.SetSpeed value) {
+                playbackPort.setSpeed(value.instanceId(), value.speed());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.SetBoundaryPolicy value) {
+                playbackPort.setBoundaryPolicy(
+                        value.instanceId(), value.sourceBoundaryPolicy());
+                return CommandApplyResult.accepted();
+            }
+            if (command instanceof PlaybackCommand.Replace value) {
+                return replace(value);
+            }
+            throw new IllegalArgumentException("Unknown playback command " + command.getClass());
         } catch (IllegalArgumentException rejected) {
             throw new CommandRejectedException(rejected.getMessage());
         }

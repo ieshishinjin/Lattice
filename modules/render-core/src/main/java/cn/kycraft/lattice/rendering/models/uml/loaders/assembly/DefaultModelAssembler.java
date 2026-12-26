@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.loaders.assembly;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.formula.compute.data.Namespace;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationLibrary;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationSampler;
@@ -100,7 +102,7 @@ final class DefaultModelAssembler implements ModelAssembler {
             copyDynamics(skeleton);
             copyIkRig(skeleton);
             Model model = new Model(vertices.toArray(Vertex[]::new), meshes.toArray(Mesh[]::new), skeleton.getBones(), skeleton,
-                    new MaterialSet(textures, materials), mode == null ? request.parts().getFirst().source().model().getMeshMode() : mode,
+                    new MaterialSet(textures, materials), mode == null ? Compat.first(request.parts()).source().model().getMeshMode() : mode,
                     null, null);
             for (PartRemap part : parts) {
                 copyMorphs(part, model.getMorph());

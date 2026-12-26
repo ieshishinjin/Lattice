@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.miku_miku_dance;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.structure.basic.Mesh;
 import cn.kycraft.lattice.rendering.models.uml.structure.basic.Vertex;
 import org.joml.Vector3f;
@@ -127,7 +129,7 @@ public final class PmxNormalSmoother {
 
         first.normalize();
         second.normalize();
-        float cosine = Math.clamp(first.dot(second), -1.0f, 1.0f);
+        float cosine = Compat.clamp(first.dot(second), -1.0f, 1.0f);
         float angle = (float) Math.acos(cosine);
         return Float.isFinite(angle) && angle > 0.0f ? angle : 1.0f;
     }

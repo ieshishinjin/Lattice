@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output.camera;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationSource;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationTimeline;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope.ExternalTimelineBinding;
@@ -117,7 +119,7 @@ final class ScopedCameraPosePlayback {
         if (!active || currentScope == null || currentTarget == null) {
             return null;
         }
-        double alpha = Math.clamp(partialTick, 0.0f, 1.0f);
+        double alpha = Compat.clamp(partialTick, 0.0f, 1.0f);
         AnimationTimeline externalTimeline = external.timeline();
         AnimationTimeline.Snapshot externalSnapshot = external.snapshot();
         if (externalTimeline != null) {

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.weather;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 import org.joml.Matrix4d;
@@ -124,7 +126,7 @@ public final class WeatherFilterFrame {
         float edgeWeight = 1.0f;
         float feather = volume.feather();
         if (feather > 1e-4f) {
-            edgeWeight = (float) Math.clamp((0.5 - maxAxis) / feather, 0.0, 1.0);
+            edgeWeight = (float) Compat.clamp((0.5 - maxAxis) / feather, 0.0, 1.0);
         }
         return volume.strength() * edgeWeight;
     }
@@ -170,6 +172,6 @@ public final class WeatherFilterFrame {
             }
         }
         double hitY = maxY + tMin * (minY - maxY);
-        return OptionalDouble.of(Math.clamp(hitY, minY, maxY));
+        return OptionalDouble.of(Compat.clamp(hitY, minY, maxY));
     }
 }

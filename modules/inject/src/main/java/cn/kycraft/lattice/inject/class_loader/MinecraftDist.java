@@ -2,7 +2,7 @@ package cn.kycraft.lattice.inject.class_loader;
 
 import io.micronaut.context.condition.Condition;
 import io.micronaut.context.condition.ConditionContext;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 /** Micronaut conditions for the current Minecraft distribution and loaded mods. */
 public interface MinecraftDist {

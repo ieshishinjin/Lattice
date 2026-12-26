@@ -1,41 +1,17 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.9.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
 rootProject.name = 'Lattice'
 
-includeBuild './modules/gradle-plugin'
-include ':modules:utils'
-include ':modules:testkit'
-include ':modules:formula'
-include ':modules:geometry'
-include ':modules:core'
-include ':modules:data-driven'
-include ':modules:inject'
-include ':modules:create'
-include ':modules:scripting'
-include ':modules:modelling'
-if (providers.gradleProperty('latticeIncludeOld').map { it.toBoolean() }.getOrElse(false)) {
-    include ':modules:old'
-}
-include ':modules:iris-compat'
+// Forge 1.20.1 port: the mod itself is compiled as the root project (all ported modules merged
+// into one source set). Only the build-time tool modules remain separate Gradle projects.
 include ':modules:generator'
-include ':modules:multiversion'
-include ':modules:annotations'
-include ':modules:library'
 include ':modules:resource-compiler'
-include ':modules:shader'
-include ':modules:shader-v8'
-include ':modules:render-core'
-include ':modules:render-opengl'
-include ':external:slp:javet'
-include ':external:slp:graalpy'
-include ':external:uip:ldlib'
-include ':external:uip:ldlib-compose'
-include ':external:uip:modernui'

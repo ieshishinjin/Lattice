@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.solver;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -210,7 +212,7 @@ final class CalikoPositionSolver implements IkSolver {
     }
 
     private static void clampStep(Quaternionf delta, float maxRotationStep) {
-        float angle = 2f * (float) Math.acos(Math.clamp(Math.abs(delta.w), 0f, 1f));
+        float angle = 2f * (float) Math.acos(Compat.clamp(Math.abs(delta.w), 0f, 1f));
         if (angle > maxRotationStep && angle > MIN_ROTATION_ANGLE) {
             delta.set(new Quaternionf().slerp(delta, maxRotationStep / angle));
         }
@@ -223,9 +225,9 @@ final class CalikoPositionSolver implements IkSolver {
             return;
         }
         Vector3f euler = correction.getRotation().getEulerAnglesXYZ(new Vector3f());
-        euler.set(Math.clamp(euler.x, min[0], max[0]),
-                Math.clamp(euler.y, min[1], max[1]),
-                Math.clamp(euler.z, min[2], max[2]));
+        euler.set(Compat.clamp(euler.x, min[0], max[0]),
+                Compat.clamp(euler.y, min[1], max[1]),
+                Compat.clamp(euler.z, min[2], max[2]));
         correction.set(new Matrix4f().rotationXYZ(euler.x, euler.y, euler.z));
     }
 

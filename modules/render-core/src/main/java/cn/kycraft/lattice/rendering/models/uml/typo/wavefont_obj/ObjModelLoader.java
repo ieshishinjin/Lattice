@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.wavefont_obj;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.Morph;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.SerialContext;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.text_stream.TextStreamLoader;
@@ -375,7 +377,7 @@ public abstract class ObjModelLoader<
             endHighestGroup(getContext());
         }
         Bone rootBone;
-        if (bones.size() == 1) rootBone = bones.getFirst();
+        if (bones.size() == 1) rootBone = Compat.first(bones);
         else rootBone = new Bone("root", new Transform(), getBoneData(this, "root"));
         if (bones.size() > 1) {
             rootBone.setChildren(bones.toArray(new Bone[0]));

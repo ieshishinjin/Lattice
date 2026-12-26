@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.lighting;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.nio.ByteBuffer;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -44,7 +46,7 @@ public final class LightBuffer {
          */
         public int prepare(List<LightFrame> lights, int maxTexels) {
             addresses.clear();
-            int limit = Math.clamp(maxTexels, 0, 1 << 24);
+            int limit = Compat.clamp(maxTexels, 0, 1 << 24);
             count = Math.min(lights.size(), limit / RECORD_TEXELS);
             texels = count * RECORD_TEXELS;
             for (int i = 0; i < count; i++) {

@@ -10,7 +10,7 @@ import jakarta.inject.Named;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.lang.reflect.*;
 import java.util.function.BiFunction;

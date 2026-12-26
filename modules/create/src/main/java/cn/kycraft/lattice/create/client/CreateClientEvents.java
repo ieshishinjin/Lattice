@@ -13,7 +13,7 @@ import cn.kycraft.lattice.create.client.weather.ContraptionSurfaceMistRenderer;
 import cn.kycraft.lattice.create.client.weather.ContraptionWeatherEffects;
 import cn.kycraft.lattice.create.client.weather.CreateWeatherOccluders;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 /** Registers listeners after the host has confirmed that the Create classes are available. */
 @Context

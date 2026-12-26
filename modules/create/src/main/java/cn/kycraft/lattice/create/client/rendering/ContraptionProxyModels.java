@@ -22,11 +22,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -51,10 +51,10 @@ public final class ContraptionProxyModels {
 
     @PostConstruct
     void init() {
-        NeoForge.EVENT_BUS.addListener(this::tick);
+        MinecraftForge.EVENT_BUS.addListener(this::tick);
         // Publish host poses before the shared model runtime samples this frame's committed targets.
-        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::frame);
-        NeoForge.EVENT_BUS.addListener(this::entityLeft);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::frame);
+        MinecraftForge.EVENT_BUS.addListener(this::entityLeft);
     }
 
     void tick(ClientTickEvent.Post event) {

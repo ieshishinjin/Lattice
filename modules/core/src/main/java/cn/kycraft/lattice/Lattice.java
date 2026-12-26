@@ -6,10 +6,10 @@ import cn.kycraft.lattice.content.document.DocumentComponentRegistries;
 import cn.kycraft.lattice.content.document.DocumentItem;
 import cn.kycraft.lattice.inject.ModApplicationContext;
 import net.minecraft.network.chat.Component;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoader;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.ModContainer;
 
 /**
  * Core mod entry point and process-wide Micronaut context accessor.

@@ -200,14 +200,17 @@ public final class OwnedCamera implements CameraHandle {
         ensureUsable();
         if (!Float.isFinite(partialTick)) throw new IllegalArgumentException("Partial tick must be finite");
         try {
-            WorldCameraView view = switch (source) {
-                case CameraSource.Free ignored -> animation.sample(partialTick);
-                case CameraSource.Player player -> Objects.requireNonNull(player.provider().sample(partialTick), "Player pose");
-                case CameraSource.Fixed fixed -> {
-                    var target = fixed.target().sample(partialTick);
-                    yield target == null ? null : fixed.follow().apply(target, fixed.projection());
-                }
-            };
+            WorldCameraView view;
+            if (source instanceof CameraSource.Free) {
+                view = animation.sample(partialTick);
+            } else if (source instanceof CameraSource.Player player) {
+                view = Objects.requireNonNull(player.provider().sample(partialTick), "Player pose");
+            } else if (source instanceof CameraSource.Fixed fixed) {
+                var target = fixed.target().sample(partialTick);
+                view = target == null ? null : fixed.follow().apply(target, fixed.projection());
+            } else {
+                throw new IllegalStateException("Unknown camera source " + source);
+            }
             return Optional.ofNullable(view);
         }
         catch (RuntimeException failure) { fail(failure); throw failure; }

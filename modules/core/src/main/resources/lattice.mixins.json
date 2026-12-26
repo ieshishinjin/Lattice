@@ -2,7 +2,7 @@
   "required": true,
   "package": "cn.kycraft.lattice.mixins",
   "plugin": "cn.kycraft.lattice.mixins.LatticeMixinPlugin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
   "mixins": [
     "BlockPropertiesAccess",
     "BlockStateCacheShapeMixin",

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.SkeletonInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.BallJoint;
@@ -2021,7 +2023,7 @@ public final class SkeletonRagdoll implements AutoCloseable {
                 Vector3f axis = Frames.quaternionAxis(swing);
                 swing.rotationAxis(maxSwing, axis);
             }
-            float clampedTwist = Math.clamp(Frames.signedTwistAngle(twist, twistAxis),
+            float clampedTwist = Compat.clamp(Frames.signedTwistAngle(twist, twistAxis),
                     minTwist, maxTwist);
             return Frames.canonical(swing.mul(new Quaternionf().rotationAxis(clampedTwist, twistAxis)));
         }

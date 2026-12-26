@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.animators.Animator;
 import cn.kycraft.lattice.rendering.models.uml.structure.material.animators.MaterialAnimation;
 import lombok.Getter;
@@ -111,7 +113,7 @@ public class MaterialSetInstance {
      */
     public SpriteSet getSpriteSet(Material material) {
         int frame = getCurrentMatFrame(material);
-        frame = Math.clamp(frame, 0, material.getSprites().size() - 1);
+        frame = Compat.clamp(frame, 0, material.getSprites().size() - 1);
         return material.getSprites().get(frame);
     }
 
@@ -125,7 +127,7 @@ public class MaterialSetInstance {
         int matIndex = materials.getIndexByMaterial().getOrDefault(material, -1);
         if (matIndex == -1) return;
         if (material.getSprites().isEmpty()) return;
-        frame = Math.clamp(frame, 0, material.getSprites().size() - 1);
+        frame = Compat.clamp(frame, 0, material.getSprites().size() - 1);
         if (frame != currentMatFrame.getOrDefault(material, -1))
             markMaterialDirty(material);
         currentMatFrame.put(material, frame);
@@ -142,7 +144,7 @@ public class MaterialSetInstance {
         if (!containsMaterial(material)) return;
         int currentMatFrame = getCurrentMatFrame(material);
         SpriteSet spriteSet = material.getSprites().get(currentMatFrame);
-        int idx = Math.clamp(frame, 0, spriteSet.spriteSize() - 1);
+        int idx = Compat.clamp(frame, 0, spriteSet.spriteSize() - 1);
         if (idx != currentSprite.getOrDefault(spriteSet, -1))
             markSpriteSetDirty(spriteSet);
         currentSprite.put(spriteSet, idx);

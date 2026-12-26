@@ -1,217 +1,178 @@
-import java.time.Duration
-
 plugins {
     id 'java-library'
-    id 'idea'
-    id 'net.neoforged.moddev' version '2.0.107' apply false
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-apply from: 'gradle/publication-channel.gradle'
+version = mod_version
+group = mod_group_id
 
-// Resolve the host native only for local V8 runs. Published Java libraries remain platform-neutral.
-def javetVersion = providers.gradleProperty('javet_version').get()
-ext.javetV8Native = providers.systemProperty('os.name').zip(providers.systemProperty('os.arch')) { name, arch ->
-    String platform = name.toLowerCase(Locale.ROOT)
-    String os = platform.contains('mac') || platform.contains('darwin') ? 'macos' :
-            platform.contains('windows') ? 'windows' : platform.contains('linux') ? 'linux' : null
-    String cpu = arch in ['aarch64', 'arm64'] ? 'arm64' : arch in ['amd64', 'x86_64'] ? 'x86_64' : null
-    if (!os || !cpu || (os == 'windows' && cpu != 'x86_64')) {
-        throw new GradleException("Unsupported Javet V8 platform: ${name} ${arch}")
-    }
-    "com.caoccao.javet:javet-v8-${os}-${cpu}:${javetVersion}".toString()
-}
-
-// CI reads the same publication policy as Gradle instead of duplicating version rules.
-def ciPublicationPlan = [version: latticePublicationVersion.toString(),
-        channel: latticePublicationChannel.toString(), repository: latticePublicationRepository.toString(),
-        nightly_date: latticePublicationNightlyDate.toString()]
-def ciPlanFileProperty = providers.gradleProperty('latticeCiPlanFile')
-def ciPlanFile = ciPlanFileProperty.isPresent() ? rootProject.file(ciPlanFileProperty.get()) : null
-tasks.register('ciPublicationPlan') {
-    doLast {
-        if (ciPlanFile == null) throw new GradleException('Set latticeCiPlanFile to export the CI publication plan.')
-        def destination = ciPlanFile
-        destination.parentFile.mkdirs()
-        destination.text = groovy.json.JsonOutput.toJson(ciPublicationPlan)
-    }
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-def lombokCoordinate = "org.projectlombok:lombok:${providers.gradleProperty('lombok_version').get()}"
-def ciTestHeap = providers.gradleProperty('latticeCiTestHeap').orNull
-if (ciTestHeap != null && !(ciTestHeap ==~ /[1-9][0-9]*[mMgG]/)) {
-    throw new GradleException('latticeCiTestHeap must be a JVM heap size such as 2g.')
-}
-
-allprojects {
-    plugins.withType(JavaPlugin) {
-        tasks.named('processResources') {
-            from(rootProject.file('LICENSE.txt')) {
-                into 'META-INF/licenses'
-                rename { 'lattice-LICENSE.txt' }
-            }
-        }
-    }
-}
-
-// Every subproject gets a UNIQUE jar name derived from its gradle project name. moddev derives the run
-// module-layer module name from the jar file name, so two jars sharing a name (e.g. several
-// `lattice-*.jar`) collapse into one module and break classloading (NoClassDefFoundError: NeoForge).
-// `mod_id` is the shared neoforge MOD id (lattice) — it must NOT be used as the jar (archive) name.
-// Per-module `base { archivesName = ... }` overrides are therefore unnecessary and removed.
-subprojects {
-    if (ciTestHeap != null) {
-        tasks.withType(Test).configureEach {
-            // FML registry bootstrapping exceeds Gradle's default test heap.
-            // An exhausted test worker must fail instead of leaving CI waiting.
-            maxHeapSize = ciTestHeap
-            jvmArgs '-XX:+ExitOnOutOfMemoryError'
-            timeout = Duration.ofMinutes(15)
-        }
-    }
-    plugins.withId('base') {
-        base {
-            archivesName = "lattice-${project.name}"
-        }
-    }
-    plugins.withType(JavaPlugin) {
-        repositories {
-            mavenCentral()
-        }
-        sourceSets.configureEach { SourceSet sourceSet ->
-            dependencies.add(sourceSet.compileOnlyConfigurationName, lombokCoordinate)
-            dependencies.add(sourceSet.annotationProcessorConfigurationName, lombokCoordinate)
-        }
-    }
-}
-
-// CI must execute every test and validation task instead of restoring their
-// results from the Gradle build cache. Disable task result reuse only for the
-// verification tasks while keeping dependency, tool and compilation caching.
-def ciDisableTaskCache = providers.gradleProperty('latticeCiDisableTaskCache')
-        .map { it.trim().equalsIgnoreCase('true') }.getOrElse(false)
-if (ciDisableTaskCache) {
-    def validationTaskNames = [
-            'checkGeometryIsolation', 'checkGraphicsApiIsolation', 'checkModelFormatIsolation',
-            'verifyBox3DUpstream', 'configureBox3D', 'buildBox3D',
-            'prepareProbeClient', 'prepareClientRun', 'prepareHeadlessClient',
-            'runClient', 'runInGameTests', 'modelAssemblyProbe',
-            'renderGlTest', 'renderPreview', 'renderBench', 'modelBench',
-    ] as Set
-    allprojects { project ->
-        project.tasks.configureEach { task ->
-            if (task instanceof Test || validationTaskNames.contains(task.name)) {
-                task.outputs.upToDateWhen { false }
-                task.outputs.doNotCacheIf('CI verification tasks must execute') { true }
-            }
-        }
-    }
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    // Define wrapper values here so as to not have to always do so when updating gradlew.properties.
-    // Switching this to Wrapper.DistributionType.ALL will download the full gradle sources that comes with
-    // documentation attached on cursor hover of gradle classes and methods. However, this comes with increased
-    // file size for Gradle. If you do switch this to ALL, run the Gradle wrapper task twice afterwards.
-    // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
-    distributionType = Wrapper.DistributionType.BIN
-}
-
-// IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
-}
-
-// Shared release-surface list. Local builds run the aggregate task including the
-// Gradle plugin composite build; CI splits the same list across jvm_export and
-// plugin_test jobs so neither side can silently drift.
-def renderingReleaseCheckModules = [
-        ':modules:shader:test',
-        ':modules:create:createCompatTest',
-        ':modules:shader:assemble',
-        ':modules:geometry:test',
-        ':modules:geometry:assemble',
-        ':modules:shader-v8:check',
-        ':modules:shader-v8:assemble',
-        ':modules:render-core:assemble',
-        ':modules:render-opengl:assemble',
-        ':modules:modelling:modelUnitTest',
-        ':modules:iris-compat:test',
-        ':modules:modelling:compileContentTestingJava',
-        ':modules:modelling:jar',
-        ':modules:modelling:sourcesJar',
-        ':modules:modelling:javadocJar',
-        ':modules:library:assemble'
+// Forge 1.20.1 port: the monorepo modules are compiled as one mod project.
+// scripting, testkit, iris-compat and multiversion are not part of the first port stage.
+def portedModules = [
+        'utils', 'formula', 'geometry', 'shader', 'render-core', 'render-opengl',
+        'data-driven', 'inject', 'core', 'modelling', 'create', 'library'
 ]
-def renderingPluginTest = gradle.includedBuild('gradle-plugin').task(':test')
-tasks.register('renderingReleaseCheck') {
-    group = 'verification'
-    description = 'Builds and verifies the custom rendering pipeline and shader DSL release surface.'
-    dependsOn(renderingPluginTest)
-    dependsOn(renderingReleaseCheckModules)
-}
-tasks.register('renderingReleaseCheckMain') {
-    group = 'verification'
-    description = 'Runs the root-build portion of renderingReleaseCheck; plugin_test runs renderingPluginTest.'
-    dependsOn(renderingReleaseCheckModules)
-}
+def forgeVersion = providers.gradleProperty('forge_version').getOrElse('47.4.32')
+def createVersion = providers.gradleProperty('create_version_1201').getOrElse('6.0.8-291')
+def ponderVersion = providers.gradleProperty('ponder_version_1201').getOrElse('1.0.91')
+def flywheelVersion = providers.gradleProperty('flywheel_version_1201').getOrElse('1.0.6')
 
-def ciSubprojects = subprojects.findAll { it.buildFile.isFile() }
-def externalProjectBuildTasks = ciSubprojects.findAll { it.path.startsWith(':external:') }
-        .collect { "${it.path}:build" }
-def mainProjectBuildTasks = ciSubprojects.findAll { !it.path.startsWith(':external:') }
-        .collect { "${it.path}:build" }
-if ((mainProjectBuildTasks + externalProjectBuildTasks).toSet() !=
-        ciSubprojects.collect { "${it.path}:build" }.toSet()) {
-    throw new GradleException('CI JVM build split does not cover every enabled subproject')
-}
-if (externalProjectBuildTasks.isEmpty()) {
-    throw new GradleException('CI external build split is unexpectedly empty')
-}
-tasks.register('ciBuildMain') {
-    group = 'verification'
-    description = 'Builds and exports the main JVM artifacts and non-external module builds.'
-    dependsOn(':build')
-    dependsOn(mainProjectBuildTasks)
-    dependsOn('renderingReleaseCheckMain')
-    dependsOn('publishLatticeChannel')
-}
-tasks.register('ciBuildExternal') {
-    group = 'verification'
-    description = 'Builds every external integration module with its full checks and tests.'
-    dependsOn(externalProjectBuildTasks)
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-// Publish the aggregate, public DI and consumer tools; generator stays internal.
-def latticePublicationProjects = [':modules:library', ':modules:inject', ':modules:utils', ':modules:resource-compiler', ':modules:shader']
-def channelRepositoryUrl = latticePublicationRepositoryUrl.toString()
-def channelRepositoryName = latticePublicationRepositoryName.toString()
-def channelUrlProperty = latticePublicationUrlProperty.toString()
-def publicationChannel = latticePublicationChannel.toString()
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    copyIdeResources = true
 
-tasks.register('publishLatticeToMavenLocal') {
-    group = 'publishing'
-    description = 'Publishes the aggregate library and its consumer tools with the selected channel version to Maven Local.'
-    dependsOn latticePublicationProjects.collect { "${it}:publishMavenJavaPublicationToMavenLocal" }
-    dependsOn gradle.includedBuild('gradle-plugin').task(':publishToMavenLocal')
-}
-
-tasks.register('publishLatticeChannel') {
-    group = 'publishing'
-    description = 'Publishes the aggregate library and consumer tools to the single selected channel repository.'
-    if (channelRepositoryUrl) {
-        dependsOn latticePublicationProjects.collect {
-            "${it}:publishMavenJavaPublicationTo${channelRepositoryName.capitalize()}Repository"
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
         }
-        dependsOn gradle.includedBuild('gradle-plugin').task(':publish')
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+            args '--nogui'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
     }
-    doFirst {
-        if (!channelRepositoryUrl) {
-            throw new GradleException("Set ${channelUrlProperty} before publishing channel ${publicationChannel}.")
+}
+
+sourceSets {
+    main {
+        java {
+            setSrcDirs(portedModules.collect { "modules/${it}/src/main/java" })
+            srcDir 'build/generated/sources/codegen/java/main'
         }
+        resources {
+            setSrcDirs(portedModules.collect { "modules/${it}/src/main/resources" })
+        }
+    }
+    // Template sources fed to LatticeCodeGen (compiled against the main classpath).
+    codeTemplate {
+        java {
+            srcDir 'modules/core/src/codeTemplate/java'
+        }
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://libraries.minecraft.net' }
+    flatDir { dirs 'libs' }
+}
+
+configurations {
+    codeGenDependency
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forgeVersion}"
+
+    // Create 6.0 for Minecraft 1.20.1 (Forge). The published jars are SRG-named, so they need deobf.
+    implementation fg.deobf("com.simibubi.create:create-1.20.1:${createVersion}:slim") { transitive = false }
+    implementation fg.deobf("net.createmod.ponder:Ponder-Forge-1.20.1:${ponderVersion}")
+    implementation fg.deobf("dev.engine-room.flywheel:flywheel-forge-1.20.1:${flywheelVersion}")
+    implementation fg.deobf("com.tterrag.registrate:Registrate:MC1.20-1.3.3")
+
+    // Libraries embedded by the Lattice 1.21.1 build.
+    implementation 'org.joml:joml:1.10.5'
+    implementation 'com.mojang:datafixerupper:8.0.16'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.guava:guava:32.1.2-jre'
+    implementation 'org.apache.logging.log4j:log4j-api:2.22.1'
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'de.javagl:jgltf-model:2.0.4'
+    implementation 'de.javagl:jgltf-impl-v2:2.0.4'
+    implementation files('modules/render-core/libs/caliko-1.3.8.jar')
+    implementation 'org.lwjgl:lwjgl:3.3.3'
+    implementation 'org.lwjgl:lwjgl-opengl:3.3.3'
+    implementation 'org.lwjgl:lwjgl-glfw:3.3.3'
+    implementation 'org.jgrapht:jgrapht-core:1.5.2'
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'io.micronaut:micronaut-inject:4.9.10'
+    implementation 'io.micronaut:micronaut-aop:4.9.10'
+    annotationProcessor 'io.micronaut:micronaut-inject-java:4.9.10'
+    compileOnly 'org.projectlombok:lombok:1.18.42'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    codeGenDependency project(':modules:generator')
+}
+
+mixin {
+    add sourceSets.main, 'lattice.refmap.json'
+    config 'lattice.mixins.json'
+    config 'lattice_create.mixins.json'
+}
+
+// --- LatticeCodeGen: compile modules/core/src/codeTemplate against the main classpath, then
+// generate template-backed registration helpers into build/generated/sources/codegen/java/main.
+// Derived from builder.lattice.generator (see modules/gradle-plugin).
+def generatedCodeDir = layout.buildDirectory.dir('generated/sources/codegen/java/main')
+
+def runGenerator = tasks.register('runGenerator', JavaExec) {
+    group = 'build'
+    description = 'Runs LatticeCodeGen over the code templates.'
+    inputs.files(fileTree('modules/core/src/codeTemplate/java'))
+    outputs.dir(generatedCodeDir)
+    classpath = configurations.codeGenDependency
+    mainClass = 'cn.kycraft.lattice.internal.generator.LatticeCodeGen'
+    args file('modules/core/src/codeTemplate/java').absolutePath
+    args generatedCodeDir.get().asFile.absolutePath
+    doFirst {
+        def entries = []
+        sourceSets.main.java.srcDirs.each { dir ->
+            if (!dir.absolutePath.startsWith(buildDir.absolutePath)) entries << dir.absolutePath
+        }
+        entries += sourceSets.main.compileClasspath.files.collect { it.absolutePath }
+        args entries.join(File.pathSeparator)
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn runGenerator
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            forge_version        : forgeVersion,
+            forge_version_range  : providers.gradleProperty('forge_version_range').getOrElse('[47.1.3,)'),
+            minecraft_version    : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            loader_version_range : loader_version_range,
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_license          : mod_license,
+            mod_version          : mod_version,
+            mod_authors          : mod_authors,
+            mod_description      : mod_description,
+            create_version_range : providers.gradleProperty('create_version_range_1201').getOrElse('[6.0.6,)')
+    ]
+    inputs.properties replaceProperties
+    from('forge') {
+        include 'META-INF/mods.toml'
+        expand replaceProperties
+        into ''
     }
 }

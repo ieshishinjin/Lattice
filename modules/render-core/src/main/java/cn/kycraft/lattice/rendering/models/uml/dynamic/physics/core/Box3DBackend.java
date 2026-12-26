@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.box3d.NativeBox3D;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -214,8 +216,9 @@ final class Box3DBackend implements AutoCloseable {
         if (a == null || b == null) throw new IllegalArgumentException("joint bodies must belong to the world");
         Frames.Pose localA = joint.localFrameA();
         Frames.Pose localB = joint.localFrameB();
-        long id = switch (joint) {
-            case WeldJoint weld -> NativeBox3D.createWeldJoint(worldId, a.nativeId, b.nativeId,
+        long id;
+        if (joint instanceof WeldJoint weld) {
+            id = NativeBox3D.createWeldJoint(worldId, a.nativeId, b.nativeId,
                     poseX(localA), posY(localA), posZ(localA),
                     quatX(localA), quatY(localA), quatZ(localA), quatW(localA),
                     poseX(localB), posY(localB), posZ(localB),
@@ -224,7 +227,8 @@ final class Box3DBackend implements AutoCloseable {
                     weld.linearDampingRatio(), weld.angularDampingRatio(),
                     joint.constraintHertz(), joint.constraintDampingRatio(),
                     joint.collideConnected());
-            case DistanceJoint distance -> NativeBox3D.createDistanceJoint(worldId, a.nativeId, b.nativeId,
+        } else if (joint instanceof DistanceJoint distance) {
+            id = NativeBox3D.createDistanceJoint(worldId, a.nativeId, b.nativeId,
                     poseX(localA), posY(localA), posZ(localA),
                     quatX(localA), quatY(localA), quatZ(localA), quatW(localA),
                     poseX(localB), posY(localB), posZ(localB),
@@ -235,7 +239,8 @@ final class Box3DBackend implements AutoCloseable {
                     distance.motorEnabled(), distance.motorSpeed(), distance.maxMotorForce(),
                     joint.constraintHertz(), joint.constraintDampingRatio(),
                     joint.collideConnected());
-            case RevoluteJoint revolute -> NativeBox3D.createRevoluteJoint(worldId, a.nativeId, b.nativeId,
+        } else if (joint instanceof RevoluteJoint revolute) {
+            id = NativeBox3D.createRevoluteJoint(worldId, a.nativeId, b.nativeId,
                     poseX(localA), posY(localA), posZ(localA),
                     quatX(localA), quatY(localA), quatZ(localA), quatW(localA),
                     poseX(localB), posY(localB), posZ(localB),
@@ -246,7 +251,8 @@ final class Box3DBackend implements AutoCloseable {
                     revolute.motorEnabled(), revolute.maxMotorTorque(), revolute.motorSpeed(),
                     joint.constraintHertz(), joint.constraintDampingRatio(),
                     joint.collideConnected());
-            case PrismaticJoint prismatic -> NativeBox3D.createPrismaticJoint(worldId, a.nativeId, b.nativeId,
+        } else if (joint instanceof PrismaticJoint prismatic) {
+            id = NativeBox3D.createPrismaticJoint(worldId, a.nativeId, b.nativeId,
                     poseX(localA), posY(localA), posZ(localA),
                     quatX(localA), quatY(localA), quatZ(localA), quatW(localA),
                     poseX(localB), posY(localB), posZ(localB),
@@ -257,7 +263,9 @@ final class Box3DBackend implements AutoCloseable {
                     prismatic.motorEnabled(), prismatic.maxMotorForce(), prismatic.motorSpeed(),
                     joint.constraintHertz(), joint.constraintDampingRatio(),
                     joint.collideConnected());
-        };
+        } else {
+            throw new IllegalArgumentException("Unsupported joint type " + joint.getClass());
+        }
         if (id == 0L) throw new IllegalStateException("Box3D failed to create " + joint.getClass().getSimpleName());
         genericJoints.put(joint, id);
         joint.nativeId = id;
@@ -716,7 +724,7 @@ final class Box3DBackend implements AutoCloseable {
             result = Math.max(result, Math.max(Math.abs(component(minimum, axis)),
                     Math.abs(component(maximum, axis))));
         }
-        return Math.clamp(result, 0f, (float)Math.PI);
+        return Compat.clamp(result, 0f, (float)Math.PI);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.fsm;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.formula.compute.data.Namespace;
 import org.jetbrains.annotations.Nullable;
 
@@ -108,7 +110,7 @@ public final class FsmPoseComposer {
     }
 
     private static float clipTimeAt(PoseTarget.ClipTarget clip, float interpolationAlpha) {
-        float fraction = Math.clamp(interpolationAlpha, 0f, 1f);
+        float fraction = Compat.clamp(interpolationAlpha, 0f, 1f);
         float time = Math.fma(
                 clip.time() - clip.prevTime(), fraction, clip.prevTime());
         float duration = clip.duration();

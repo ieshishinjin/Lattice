@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.content.device;
 
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.eventbus.api.Event;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;

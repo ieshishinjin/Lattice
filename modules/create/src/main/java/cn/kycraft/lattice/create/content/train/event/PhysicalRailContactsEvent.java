@@ -6,8 +6,8 @@ import com.simibubi.create.content.trains.graph.TrackGraph;
 import cn.kycraft.lattice.create.compat.LoconauticsWheelContacts;
 import cn.kycraft.lattice.create.compat.SimurailWheelContacts;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.fml.ModList;
 
 
 /** Fired on the server after the railway tick clears derived segment state. */

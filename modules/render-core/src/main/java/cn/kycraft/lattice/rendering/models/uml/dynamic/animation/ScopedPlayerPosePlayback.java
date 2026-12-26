@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ModelInstance;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope.AnimationRenderPort;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope.ExternalTimelineBinding;
@@ -139,7 +141,7 @@ final class ScopedPlayerPosePlayback<T> {
         if (externalTimeline != null && externalSnapshot == null) {
             return;
         }
-        double alpha = Math.clamp(partialTick, 0.0f, 1.0f);
+        double alpha = Compat.clamp(partialTick, 0.0f, 1.0f);
         double from = externalTimeline != null
                 ? externalSnapshot.previous() : previousTime;
         double to = externalTimeline != null

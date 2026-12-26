@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.core.Frames.Pose;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -611,7 +613,7 @@ public final class RigidBodyWorld implements AutoCloseable {
             throw new IllegalArgumentException("plane normal must be finite and non-zero");
         }
         PlaneCollider plane = new PlaneCollider(normalized.normalize(), offset,
-                Math.max(0f, friction), Math.clamp(restitution, 0f, 1f));
+                Math.max(0f, friction), Compat.clamp(restitution, 0f, 1f));
         backend.addPlane(plane);
         return plane;
     }
@@ -657,7 +659,7 @@ public final class RigidBodyWorld implements AutoCloseable {
             throw new IllegalArgumentException("static box bounds must be finite and ordered");
         }
         StaticBoxCollider box = new StaticBoxCollider(minimum, maximum,
-                Math.max(0f, friction), Math.clamp(restitution, 0f, 1f));
+                Math.max(0f, friction), Compat.clamp(restitution, 0f, 1f));
         backend.addStaticBox(box);
         return box;
     }
@@ -683,7 +685,7 @@ public final class RigidBodyWorld implements AutoCloseable {
      */
     public StaticEnvironmentMesh addEnvironmentMesh(float friction, float restitution) {
         StaticEnvironmentMesh mesh = new StaticEnvironmentMesh(
-                Math.max(0f, friction), Math.clamp(restitution, 0f, 1f));
+                Math.max(0f, friction), Compat.clamp(restitution, 0f, 1f));
         backend.addEnvironmentMesh(mesh);
         return mesh;
     }
@@ -990,7 +992,7 @@ public final class RigidBodyWorld implements AutoCloseable {
      *
      * @return interpolation factor in [0, 1]
      */
-    public float interpolationAlpha() { return Math.clamp(accumulatedTime * simulationHertz, 0f, 1f); }
+    public float interpolationAlpha() { return Compat.clamp(accumulatedTime * simulationHertz, 0f, 1f); }
     /**
      * Reads the sleep summary from the last update that ran fixed steps. It is set when sleep is enabled,
      * no drag is active and every enabled dynamic body is asleep, with at least one such body.

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -155,6 +157,6 @@ public record WorldCameraView(double x, double y, double z, float yaw, float pit
         if (!Double.isFinite(factor) || factor <= 0)
             throw new IllegalArgumentException("Zoom must be finite and positive");
         float fov = (float) Math.toDegrees(2 * Math.atan(Math.tan(Math.toRadians(verticalFov) / 2) / factor));
-        return withVerticalFov(Math.clamp(fov, Math.nextUp(0f), Math.nextDown(180f)));
+        return withVerticalFov(Compat.clamp(fov, Math.nextUp(0f), Math.nextDown(180f)));
     }
 }

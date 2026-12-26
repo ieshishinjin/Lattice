@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -250,7 +252,7 @@ public final class AnimationTimeline {
          */
         public float sampleTime(float partialTick) {
             if (!Float.isFinite(partialTick)) throw new IllegalArgumentException("Partial tick must be finite");
-            double elapsed = Math.fma(seconds - previous, Math.clamp(partialTick, 0, 1), previous);
+            double elapsed = Math.fma(seconds - previous, Compat.clamp(partialTick, 0, 1), previous);
             return duration == 0 ? 0 : (float) (loop ? elapsed % duration : Math.min(elapsed, duration));
         }
     }

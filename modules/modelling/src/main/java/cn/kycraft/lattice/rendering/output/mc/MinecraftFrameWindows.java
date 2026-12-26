@@ -14,11 +14,11 @@ import cn.kycraft.lattice.rendering.output.camera.CameraType;
 import cn.kycraft.lattice.rendering.output.camera.CameraProjection;
 import cn.kycraft.lattice.rendering.output.gl.FramePreviewWindow;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.LinkedHashSet;

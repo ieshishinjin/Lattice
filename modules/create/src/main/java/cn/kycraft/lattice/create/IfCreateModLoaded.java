@@ -2,7 +2,7 @@ package cn.kycraft.lattice.create;
 
 import io.micronaut.context.condition.Condition;
 import io.micronaut.context.condition.ConditionContext;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 public class IfCreateModLoaded implements Condition {
     @Override

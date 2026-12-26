@@ -17,8 +17,8 @@ import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceMetadata;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 

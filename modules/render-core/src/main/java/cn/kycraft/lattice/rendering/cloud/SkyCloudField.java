@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.cloud;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 
@@ -76,7 +78,7 @@ public final class SkyCloudField {
         for (double v : new double[]{cameraX, cameraY, cameraZ, partialTick, rain})
             if (!Double.isFinite(v)) throw new IllegalArgumentException("Cloud observation must be finite");
         // Keep subtraction precise, including near the Minecraft world border.
-        double alpha = Math.clamp(partialTick, 0, 1);
+        double alpha = Compat.clamp(partialTick, 0, 1);
         double t = previousTime + (time - previousTime) * alpha;
         double windX = previousWindX + (this.windX - previousWindX) * alpha;
         double windZ = previousWindZ + (this.windZ - previousWindZ) * alpha;
@@ -84,7 +86,7 @@ public final class SkyCloudField {
         var key = new Key(cellX - GRID_SIZE / 2, cellZ - GRID_SIZE / 2, settings.seed());
         var window = windows.computeIfAbsent(key, SkyCloudField::generate);
         if (windows.size() > 8) { var iterator = windows.keySet().iterator(); iterator.next(); iterator.remove(); }
-        float coverage = Math.min(1, settings.coverage() + Math.clamp(rain, 0, 1) * .25f);
+        float coverage = Math.min(1, settings.coverage() + Compat.clamp(rain, 0, 1) * .25f);
         return new Frame(settings, window, t, (float) (key.x * (double) settings.cellSize() + windX - cameraX),
                 (float) (settings.baseHeight() - cameraY), (float) (key.z * (double) settings.cellSize() + windZ - cameraZ), coverage);
     }
@@ -105,7 +107,7 @@ public final class SkyCloudField {
             float type = unit(random); int kind = type < .025f && moisture > .48f ? 1 : type < .18f ? 2 : 0;
             random = mix(random);
             // Correlated weather creates cloud banks and large clear regions, not uniform occupancy.
-            layout[i + 3] = Math.clamp(.5f + (.5f - moisture) * 2 + (unit(random) - .5f) * .30f, .015f, .985f);
+            layout[i + 3] = Compat.clamp(.5f + (.5f - moisture) * 2 + (unit(random) - .5f) * .30f, .015f, .985f);
             random = mix(random);
             layout[i + 2] = kind + .025f + weather(worldX / 9, worldZ / 9, key.seed + 113) * .06f + unit(random) * .012f;
             random = mix(random);

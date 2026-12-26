@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.lighting;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import org.joml.Matrix4fc;
@@ -39,8 +41,8 @@ public final class LightTiles {
      */
     public int prepare(ByteBuffer data, int lights, Matrix4fc clip, int width, int height, int maxTexels) {
         if (lights < MIN_LIGHTS && !hasVolume(data, lights)) return 0;
-        columns = Math.ceilDiv(width, TILE_SIZE);
-        int rows = Math.ceilDiv(height, TILE_SIZE);
+        columns = Compat.ceilDiv(width, TILE_SIZE);
+        int rows = Compat.ceilDiv(height, TILE_SIZE);
         tiles = Math.multiplyExact(columns, rows);
         int available = maxTexels - lights * LightBuffer.RECORD_TEXELS - tiles;
         if (available <= 0) return 0;
@@ -62,7 +64,7 @@ public final class LightTiles {
                 for (int x = bounds[b]; x < bounds[b + 2]; x++) counts[y * columns + x]++;
             }
         }
-        return (tiles + Math.ceilDiv(indices, 4)) * 16;
+        return (tiles + Compat.ceilDiv(indices, 4)) * 16;
     }
 
     // Even a single local volume incurs ray/sphere tests across the whole frame.
@@ -156,10 +158,10 @@ public final class LightTiles {
     }
 
     private void storeBounds(int slot, int pixels, double low, double high) {
-        int first = Math.clamp((int) ((low + 1) * .5 * pixels - 1), 0, pixels);
-        int end = Math.clamp((int) ((high + 1) * .5 * pixels + 2), 0, pixels);
+        int first = Compat.clamp((int) ((low + 1) * .5 * pixels - 1), 0, pixels);
+        int end = Compat.clamp((int) ((high + 1) * .5 * pixels + 2), 0, pixels);
         bounds[slot] = first / TILE_SIZE;
-        bounds[slot + 2] = Math.ceilDiv(end, TILE_SIZE);
+        bounds[slot + 2] = Compat.ceilDiv(end, TILE_SIZE);
     }
 
     private static double panelExtent(ByteBuffer data, int base, double x, double y, double z) {

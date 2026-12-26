@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.water;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.Arrays;
 
 /**
@@ -130,7 +132,7 @@ public final class ShallowWaterGrid {
      */
     public void displace(float x, float z, float radius, float amount) {
         requireInteraction(x, z, radius, amount, 0);
-        float strength = Math.clamp(amount, -restDepth * .2f, restDepth * .2f);
+        float strength = Compat.clamp(amount, -restDepth * .2f, restDepth * .2f);
         float sum = 0;
         float half = extent() * .5f;
         for (int iz = 0; iz < size; iz++) for (int ix = 0; ix < size; ix++) {
@@ -158,7 +160,7 @@ public final class ShallowWaterGrid {
      */
     public void impulse(float x, float z, float radius, float vx, float vz) {
         requireInteraction(x, z, radius, vx, vz);
-        vx = Math.clamp(vx, -2, 2); vz = Math.clamp(vz, -2, 2);
+        vx = Compat.clamp(vx, -2, 2); vz = Compat.clamp(vz, -2, 2);
         float half = extent() * .5f;
         for (int iz = 0; iz < size; iz++) for (int ix = 0; ix < size; ix++) {
             float dx = ix * cellSize - half - x, dz = iz * cellSize - half - z;
@@ -290,8 +292,8 @@ public final class ShallowWaterGrid {
 
     private float sample(float[] values, float x, float z) {
         if (!Float.isFinite(x) || !Float.isFinite(z)) throw new IllegalArgumentException("Non-finite water coordinate");
-        float gx = Math.clamp(x / cellSize + (size - 1) * .5f, 0, size - 1);
-        float gz = Math.clamp(z / cellSize + (size - 1) * .5f, 0, size - 1);
+        float gx = Compat.clamp(x / cellSize + (size - 1) * .5f, 0, size - 1);
+        float gz = Compat.clamp(z / cellSize + (size - 1) * .5f, 0, size - 1);
         int x0 = Math.min((int) gx, size - 2), z0 = Math.min((int) gz, size - 2);
         float tx = gx - x0, tz = gz - z0;
         return (values[z0 * size + x0] * (1 - tx) + values[z0 * size + x0 + 1] * tx) * (1 - tz)

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.loaders.assembly;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -27,7 +29,7 @@ public record ModelAssemblyDefinition<K>(List<Part<K>> parts, float bindToleranc
         }
         Set<String> names = new HashSet<>();
         for (Part<K> part : parts) if (!names.add(part.id())) throw new IllegalArgumentException("duplicate part: " + part.id());
-        if (!parts.getFirst().boneMappings().isEmpty()) throw new IllegalArgumentException("body bones cannot be aliased");
+        if (!Compat.first(parts).boneMappings().isEmpty()) throw new IllegalArgumentException("body bones cannot be aliased");
     }
 
     /**
@@ -80,8 +82,8 @@ public record ModelAssemblyDefinition<K>(List<Part<K>> parts, float bindToleranc
             if (source == null) return null;
             resolved.add(source);
         }
-        Part<K> body = parts.getFirst();
-        ModelAssembly.Source first = resolved.getFirst();
+        Part<K> body = Compat.first(parts);
+        ModelAssembly.Source first = Compat.first(resolved);
         ModelAssemblyBuilder builder = new ModelAssemblyBuilder(body.id(), first.model(), first.revision(), part -> configure(body, part));
         for (int i = 1; i < parts.size(); i++) {
             Part<K> definition = parts.get(i); ModelAssembly.Source source = resolved.get(i);

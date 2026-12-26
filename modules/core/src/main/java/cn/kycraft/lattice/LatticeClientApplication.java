@@ -8,8 +8,8 @@ import jakarta.inject.Named;
 import jakarta.inject.Singleton;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 import net.minecraft.client.Minecraft;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
 import org.slf4j.Logger;
 
 /**

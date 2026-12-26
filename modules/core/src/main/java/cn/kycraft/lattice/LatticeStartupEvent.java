@@ -1,7 +1,7 @@
 package cn.kycraft.lattice;
 
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.fml.event.IModBusEvent;
 
 /**
  * Mod-bus event posted after the shared Lattice context has finished starting.

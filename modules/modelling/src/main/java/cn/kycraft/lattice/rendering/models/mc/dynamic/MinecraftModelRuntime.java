@@ -8,8 +8,8 @@ import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.ModelPhysicsScene
 import cn.kycraft.lattice.rendering.models.uml.dynamic.physics.SkeletonRagdoll;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;

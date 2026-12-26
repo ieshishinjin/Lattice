@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.loaders.serial.byte_stream.basic;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.SerialContext;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +15,7 @@ public class Padding implements DataLoader<NullType> {
     private int bytes;
 
     public Padding(int bytes) {
-        this.bytes = Math.clamp(bytes, 1, Integer.MAX_VALUE);
+        this.bytes = Compat.clamp(bytes, 1, Integer.MAX_VALUE);
     }
 
     public Padding() {
@@ -21,7 +23,7 @@ public class Padding implements DataLoader<NullType> {
     }
 
     public void setBytes(int bytes) {
-        this.bytes = Math.clamp(bytes, 1, Integer.MAX_VALUE);
+        this.bytes = Compat.clamp(bytes, 1, Integer.MAX_VALUE);
     }
 
     @Override

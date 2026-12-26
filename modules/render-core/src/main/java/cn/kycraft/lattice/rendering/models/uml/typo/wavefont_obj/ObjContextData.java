@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.wavefont_obj;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.ContextData;
 import cn.kycraft.lattice.rendering.models.uml.loaders.serial.SerialContext;
 import cn.kycraft.lattice.rendering.models.uml.math.Transform;
@@ -224,7 +226,7 @@ public class ObjContextData implements ContextData<ObjContextData> {
             List<ObjVertexBinding> face,
             List<Vector3f> positions
     ) {
-        Vector3f origin = positions.get(face.getFirst().vertexIndex());
+        Vector3f origin = positions.get(Compat.first(face).vertexIndex());
         Vector3f normal = new Vector3f();
         for (int i = 1; i + 1 < face.size(); i++) {
             Vector3f a = positions.get(face.get(i).vertexIndex());

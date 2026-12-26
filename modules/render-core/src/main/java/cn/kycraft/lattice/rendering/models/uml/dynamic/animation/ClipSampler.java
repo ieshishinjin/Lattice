@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.formula.compute.data.Namespace;
 import cn.kycraft.lattice.formula.compute.infrastructure.Formula;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.ApplyMode;
@@ -88,7 +90,7 @@ public final class ClipSampler implements AnimationSampler<AnimationClip> {
             builder.frame(track.material(), sampleFrame(track.keyframes(), time));
         }
         for (AnimationClip.VisibilityTrack track : data.boneVisibility()) {
-            boolean visible = track.keyframes().getFirst().visible();
+            boolean visible = Compat.first(track.keyframes()).visible();
             for (AnimationClip.VisibilityKeyframe keyframe : track.keyframes()) {
                 if (keyframe.time() > time) break;
                 visible = keyframe.visible();

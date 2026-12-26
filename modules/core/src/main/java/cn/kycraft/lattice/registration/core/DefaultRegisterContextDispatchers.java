@@ -8,12 +8,12 @@ import cn.kycraft.lattice.registration.stages.CapabilityRegistration;
 import cn.kycraft.lattice.registration.stages.PayloadRegistrationStage;
 import cn.kycraft.lattice.registration.stages.RegisterStageContext;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
-import net.neoforged.bus.api.EventPriority;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.NewRegistryEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Context
 public class DefaultRegisterContextDispatchers {

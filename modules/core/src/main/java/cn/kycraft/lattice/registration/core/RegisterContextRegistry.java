@@ -3,7 +3,7 @@ package cn.kycraft.lattice.registration.core;
 import io.micronaut.context.annotation.Context;
 import cn.kycraft.lattice.registration.Registry;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.util.*;
 

@@ -17,8 +17,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.LevelEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.LevelEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import java.util.*;
@@ -244,7 +244,7 @@ public final class CameraChunkClient {
             if (closed) return;
             pause(); closed = true; SESSIONS.remove(id, this);
             for (long key : List.copyOf(loaded)) drop(key);
-            NeoForge.EVENT_BUS.post(new LevelEvent.Unload(level));
+            MinecraftForge.EVENT_BUS.post(new LevelEvent.Unload(level));
         }
     }
     private static final class Assembly {

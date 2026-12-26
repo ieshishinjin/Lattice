@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.structure.material.animators;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.HashMap;
 
 public class ReciprocatingAnimator implements Animator {
@@ -46,7 +48,7 @@ public class ReciprocatingAnimator implements Animator {
         if (frameCount <= 1 || step == 0) return;
         boolean forward = isMovingForward(animatable, true);
         step = forward ? step : -step;
-        setFrame(animatable, Math.clamp(getCurrentFrame(animatable) + step, 0, frameCount - 1));
+        setFrame(animatable, Compat.clamp(getCurrentFrame(animatable) + step, 0, frameCount - 1));
     }
 
     @Override

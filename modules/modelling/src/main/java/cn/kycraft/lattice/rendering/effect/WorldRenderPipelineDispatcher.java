@@ -2,7 +2,7 @@ package cn.kycraft.lattice.rendering.effect;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.slf4j.Logger;
 import org.jetbrains.annotations.ApiStatus;
 

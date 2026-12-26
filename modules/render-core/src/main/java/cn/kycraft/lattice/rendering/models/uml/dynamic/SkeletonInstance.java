@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.bridge.Bridge;
 import cn.kycraft.lattice.rendering.models.uml.framework.render.ModelGeometryAdapter;
 import cn.kycraft.lattice.rendering.models.uml.math.binding.BoneBindingFunc;
@@ -1459,7 +1461,7 @@ public class SkeletonInstance implements AutoCloseable {
                 new IllegalStateException("legacy chain has no controller source: " + chain.id()));
         Vector3f target = absoluteTransforms.get(controller).getPosition();
         if (isLegacyDirection(chain) && override == null) {
-            Bone base = chain.links().getFirst();
+            Bone base = Compat.first(chain.links());
             Vector3f direction = skeleton.getBindingAbsolute(chain.effector()).getPosition()
                     .sub(skeleton.getBindingAbsolute(base).getPosition());
             Quaternionf rotation = absoluteTransforms.get(controller).getRotation()

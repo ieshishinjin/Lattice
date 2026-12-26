@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.gltf;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.math.Transform;
 import cn.kycraft.lattice.rendering.models.uml.math.binding.BoneBindingFunc;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.morph.types.MorphType;
@@ -116,7 +118,7 @@ public final class GltfModelConverter {
         Bone root;
         Bone[] bones;
         if (roots.size() == 1) {
-            root = roots.getFirst();
+            root = Compat.first(roots);
             bones = nodeBones;
         } else {
             root = new Bone("__gltf_root__", new Transform(), null);
@@ -227,7 +229,7 @@ public final class GltfModelConverter {
     private static Material createMaterial(GltfAsset.Material definition, List<Texture> textures) {
         int textureIndex = definition.textureIndex();
         Texture texture = textureIndex >= 0 && textureIndex < textures.size()
-                ? textures.get(textureIndex) : textures.getFirst();
+                ? textures.get(textureIndex) : Compat.first(textures);
         Material material = new Material(new Texture[]{texture},
                 new GltfModelData.GltfMaterialData(definition));
         material.hookTextures();

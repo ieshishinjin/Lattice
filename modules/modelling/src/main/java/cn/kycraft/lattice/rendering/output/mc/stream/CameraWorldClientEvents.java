@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.rendering.output.mc.stream;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 /** Forwards client ticks to entities in isolated camera levels. */

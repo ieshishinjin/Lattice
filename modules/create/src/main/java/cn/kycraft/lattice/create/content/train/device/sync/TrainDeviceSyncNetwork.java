@@ -5,9 +5,9 @@ import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import cn.kycraft.lattice.create.CreateModBeans;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -30,7 +30,7 @@ public class TrainDeviceSyncNetwork {
 
     @PostConstruct
     public void init() {
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> TrainDeviceSyncManager.get().clearAll());
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> TrainDeviceSyncManager.get().clearAll());
         modEventBus.addListener(this::onRegisterPayloads);
     }
 

@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.animation.scope;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -59,7 +61,7 @@ public final class LoopAwareSampleTimes {
             return List.of();
         }
 
-        PlaybackTimeResolution times = context.playbackTimes().getFirst();
+        PlaybackTimeResolution times = Compat.first(context.playbackTimes());
         List<SampleTime> samples = new ArrayList<>();
         if (context.timeStep().discontinuity() != TemporalDiscontinuity.NONE) {
             samples.add(sampleAt(times.currentUnwrappedSourceTime(), clockDuration, loop, sourceDuration));

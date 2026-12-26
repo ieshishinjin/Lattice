@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.binding;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.ik.compat.IkCompatibilityProfile;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -421,8 +423,8 @@ public final class IkRigBinder {
                         "effector Bone must not be one of the driven links"));
             }
         }
-        if (legacy ? !isAncestor(linkBones.getLast(), effector)
-                : effector.getParent() != linkBones.getLast()) {
+        if (legacy ? !isAncestor(Compat.last(linkBones), effector)
+                : effector.getParent() != Compat.last(linkBones)) {
             return ChainResolution.failure(error(IkDiagnostic.Code.INVALID_HIERARCHY, path,
                     "effector is not a direct child of the last link"));
         }

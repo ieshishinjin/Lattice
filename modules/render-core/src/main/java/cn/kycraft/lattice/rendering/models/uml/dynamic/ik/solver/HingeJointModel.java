@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.dynamic.ik.solver;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.Objects;
 
 import org.joml.Matrix4f;
@@ -163,7 +165,7 @@ public final class HingeJointModel {
             return nearestBranch(0f, seed);
         }
         measured.normalize();
-        float cos = Math.clamp(measured.dot(referenceDirection), -1f, 1f);
+        float cos = Compat.clamp(measured.dot(referenceDirection), -1f, 1f);
         Vector3f perpendicular = new Vector3f(axis).cross(referenceDirection);
         float sin = measured.dot(perpendicular);
         return nearestBranch((float) Math.atan2(sin, cos), seed);
@@ -190,7 +192,7 @@ public final class HingeJointModel {
             turns = Math.max(lowTurns, Math.min(highTurns, turns));
             return (float) (q + turns * TWO_PI);
         }
-        return Math.clamp(closestEquivalentOutsideLimits(q, seed), min, max);
+        return Compat.clamp(closestEquivalentOutsideLimits(q, seed), min, max);
     }
 
     /** 单位：无。q 是否只是绕声明轴的旋转（2*pi 等价角视为同一姿态）。 */
@@ -256,7 +258,7 @@ public final class HingeJointModel {
         Quaternionf relative = new Quaternionf(first)
                 .mul(new Quaternionf(second).conjugate())
                 .normalize();
-        return 2f * (float) Math.acos(Math.clamp(Math.abs(relative.w), 0f, 1f));
+        return 2f * (float) Math.acos(Compat.clamp(Math.abs(relative.w), 0f, 1f));
     }
 
     /**

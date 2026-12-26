@@ -1,11 +1,11 @@
 package cn.kycraft.lattice.inject.auto_configure;
 
 import io.micronaut.context.ApplicationContext;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.config.IConfigSpec;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.config.IConfigSpec;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.common.ModConfigSpec;
 
 /**
  * Opt-in interface for Micronaut beans that contribute NeoForge configuration entries.

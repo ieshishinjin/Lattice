@@ -1,6 +1,6 @@
 package cn.kycraft.lattice.rendering.effect.pipeline;
 
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 import java.util.Objects;
 import java.util.Optional;

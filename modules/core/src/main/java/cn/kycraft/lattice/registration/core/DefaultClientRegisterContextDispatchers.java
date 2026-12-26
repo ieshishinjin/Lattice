@@ -8,9 +8,9 @@ import cn.kycraft.lattice.registration.stages.BakingCompleteStage;
 import cn.kycraft.lattice.registration.stages.FluidClientExtensionsStage;
 import cn.kycraft.lattice.registration.stages.MenuScreenBindingStage;
 import cn.kycraft.lattice.registration.stages.RegistrationStage;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterMenuScreensEvent;
+import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
 
 @Context
 @BeanOnlyIn.Client()

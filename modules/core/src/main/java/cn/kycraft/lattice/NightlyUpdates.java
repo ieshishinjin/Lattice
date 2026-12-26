@@ -1,7 +1,7 @@
 package cn.kycraft.lattice;
 
 import com.mojang.logging.LogUtils;
-import net.neoforged.fml.loading.FMLConfig;
+import net.minecraftforge.fml.loading.FMLConfig;
 import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;

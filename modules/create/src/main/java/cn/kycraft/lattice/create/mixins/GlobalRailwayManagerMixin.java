@@ -16,7 +16,7 @@ import cn.kycraft.lattice.create.content.train.sync.CarriageExtraBogeySync;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 import cn.kycraft.lattice.create.content.train.event.PhysicalRailContactsEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -103,7 +103,7 @@ public class GlobalRailwayManagerMixin {
             target = "Lcom/simibubi/create/content/trains/GlobalRailwayManager;tickTrains(Lnet/minecraft/world/level/Level;)V"))
     private void lattice$collectPhysicalContacts(Level level, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel)
-            NeoForge.EVENT_BUS.post(new PhysicalRailContactsEvent(serverLevel.getServer()));
+            MinecraftForge.EVENT_BUS.post(new PhysicalRailContactsEvent(serverLevel.getServer()));
     }
 
     /** 设备状态同步：订阅扫描 + 脏标记 flush，只在服务端 level tick 里跑。 */

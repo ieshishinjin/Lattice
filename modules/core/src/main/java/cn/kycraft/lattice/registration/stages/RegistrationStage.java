@@ -1,7 +1,7 @@
 package cn.kycraft.lattice.registration.stages;
 
 import cn.kycraft.lattice.registration.CreativeTabContentRegistration;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
+import net.minecraftforge.registries.NewRegistryEvent;
 
 /**
  * Typed marker for one point in the NeoForge registration lifecycle.

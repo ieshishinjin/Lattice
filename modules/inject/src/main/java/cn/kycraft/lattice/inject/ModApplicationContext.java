@@ -5,11 +5,11 @@ import io.micronaut.inject.qualifiers.Qualifiers;
 import cn.kycraft.lattice.inject.auto_configure.Configurable;
 import cn.kycraft.lattice.inject.class_loader.CombinedClassLoader;
 import cn.kycraft.lattice.inject.class_loader.Envs;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforgespi.language.IModInfo;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModLoader;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.forgespi.language.IModInfo;
 
 /**
  * Builds and starts Micronaut contexts for mods that opt into Lattice dependency injection.
@@ -74,7 +74,7 @@ public class ModApplicationContext {
      */
     public static void init(ApplicationContext context, IEventBus modEventBus, ModContainer modContainer) {
         context.registerSingleton(IEventBus.class, modEventBus, Qualifiers.byName("modEventBus"));
-        context.registerSingleton(IEventBus.class, NeoForge.EVENT_BUS, Qualifiers.byName("forgeEventBus"));
+        context.registerSingleton(IEventBus.class, MinecraftForge.EVENT_BUS, Qualifiers.byName("forgeEventBus"));
         context.registerSingleton(ModContainer.class, modContainer, Qualifiers.byName("modContainer"));
         context.start();
         Configurable.configure(context, modEventBus, modContainer);

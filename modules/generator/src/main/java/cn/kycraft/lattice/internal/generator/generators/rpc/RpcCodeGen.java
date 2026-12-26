@@ -151,7 +151,7 @@ public class RpcCodeGen implements CodeGenerator {
                         requestClass.setJavadocComment(
                                 "Typed request payload. Fields are serialized in argument order with their matching codecs."
                         );
-                        ConstructorDeclaration constructorDeclaration = requestClass.getConstructors().getFirst();
+                        ConstructorDeclaration constructorDeclaration = requestClass.getConstructors().get(0);
                         StringBuilder requestConstructorDoc = new StringBuilder(
                                 i == 0 ? "Creates an empty request payload." : "Creates a request payload with the supplied arguments."
                         );
@@ -244,7 +244,7 @@ public class RpcCodeGen implements CodeGenerator {
                 }
             }
 
-            NodeList<Statement> stmt = memberPrototype.getConstructors().getFirst().getBody().getStatements();
+            NodeList<Statement> stmt = memberPrototype.getConstructors().get(0).getBody().getStatements();
             for (Statement statement : stmt) {
                 if(!statement.isExpressionStmt())
                     continue;

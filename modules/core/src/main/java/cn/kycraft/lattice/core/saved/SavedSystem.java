@@ -2,7 +2,7 @@ package cn.kycraft.lattice.core.saved;
 
 import io.micronaut.context.annotation.Context;
 import jakarta.inject.Named;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import cn.kycraft.lattice.LatticeApplication;
 import cn.kycraft.lattice.registration.minecraft.data_component.DataComponentReg;

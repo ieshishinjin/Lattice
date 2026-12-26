@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.models.uml.typo.gltf;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.animation.AnimationSampler;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.ApplyMode;
 import cn.kycraft.lattice.rendering.models.uml.dynamic.fsm.Pose;
@@ -62,7 +64,7 @@ public final class GltfSampler implements AnimationSampler<GltfAsset.AnimationCl
             int next = Math.min(key + 1, track.times().length - 1);
             float frame = track.times()[next] - track.times()[key];
             float amount = next == key || frame <= 1e-8f ? 0f
-                    : Math.clamp((absoluteTime - track.times()[key]) / frame, 0f, 1f);
+                    : Compat.clamp((absoluteTime - track.times()[key]) / frame, 0f, 1f);
             switch (track.path()) {
                 case TRANSLATION -> sampleVector(track, key, next, amount, translations[track.nodeIndex()]);
                 case SCALE -> sampleVector(track, key, next, amount, scales[track.nodeIndex()]);

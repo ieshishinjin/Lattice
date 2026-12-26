@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.rendering.output.camera;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -41,7 +43,7 @@ public record CameraAnimationClip(Id id, float durationSeconds, List<Track> trac
         for (var track : tracks) {
             if (!channels.add(track.channel()))
                 throw new IllegalArgumentException("Duplicate camera channel: " + track.channel());
-            if (track.keyframes().getLast().time() > durationSeconds)
+            if (Compat.last(track.keyframes()).time() > durationSeconds)
                 throw new IllegalArgumentException("Keyframe exceeds clip duration");
         }
     }
@@ -151,8 +153,8 @@ public record CameraAnimationClip(Id id, float durationSeconds, List<Track> trac
          */
         public double sample(float time) {
             if (!Float.isFinite(time)) throw new IllegalArgumentException("Sample time must be finite");
-            if (time <= keyframes.getFirst().time()) return keyframes.getFirst().value();
-            if (time >= keyframes.getLast().time()) return keyframes.getLast().value();
+            if (time <= Compat.first(keyframes).time()) return Compat.first(keyframes).value();
+            if (time >= Compat.last(keyframes).time()) return Compat.last(keyframes).value();
             int low = 0, high = keyframes.size() - 1;
             while (high - low > 1) {
                 int middle = (low + high) >>> 1;

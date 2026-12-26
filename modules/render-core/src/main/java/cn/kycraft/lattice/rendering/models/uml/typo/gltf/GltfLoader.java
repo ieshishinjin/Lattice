@@ -436,12 +436,12 @@ public final class GltfLoader {
     private static int[] intValues(AccessorData data, int components) {
         int[] result = new int[data.getNumElements() * components];
         for (int i = 0; i < data.getNumElements(); i++) for (int c = 0; c < components; c++) {
-            result[i * components + c] = switch (data) {
-                case AccessorByteData bytes -> bytes.getInt(i, c);
-                case AccessorShortData shorts -> shorts.getInt(i, c);
-                case AccessorIntData ints -> ints.get(i, c);
-                default -> throw new IllegalArgumentException("Unsupported integer accessor " + data.getClass());
-            };
+            int value;
+            if (data instanceof AccessorByteData bytes) value = bytes.getInt(i, c);
+            else if (data instanceof AccessorShortData shorts) value = shorts.getInt(i, c);
+            else if (data instanceof AccessorIntData ints) value = ints.get(i, c);
+            else throw new IllegalArgumentException("Unsupported integer accessor " + data.getClass());
+            result[i * components + c] = value;
         }
         return result;
     }
@@ -449,13 +449,12 @@ public final class GltfLoader {
     private static float[] numberValues(AccessorData data, boolean normalized, int components) {
         float[] result = new float[data.getNumElements() * components];
         for (int i = 0; i < data.getNumElements(); i++) for (int c = 0; c < components; c++) {
-            float value = switch (data) {
-                case AccessorByteData bytes -> bytes.getInt(i, c);
-                case AccessorShortData shorts -> shorts.getInt(i, c);
-                case AccessorIntData ints -> ints.get(i, c);
-                case AccessorFloatData floats -> floats.get(i, c);
-                default -> throw new IllegalArgumentException("Unsupported numeric accessor " + data.getClass());
-            };
+            float value;
+            if (data instanceof AccessorByteData bytes) value = bytes.getInt(i, c);
+            else if (data instanceof AccessorShortData shorts) value = shorts.getInt(i, c);
+            else if (data instanceof AccessorIntData ints) value = ints.get(i, c);
+            else if (data instanceof AccessorFloatData floats) value = floats.get(i, c);
+            else throw new IllegalArgumentException("Unsupported numeric accessor " + data.getClass());
             if (normalized && data instanceof AccessorByteData bytes) value /= bytes.isUnsigned() ? 255f : 127f;
             if (normalized && data instanceof AccessorShortData shorts) value /= shorts.isUnsigned() ? 65535f : 32767f;
             result[i * components + c] = value;
