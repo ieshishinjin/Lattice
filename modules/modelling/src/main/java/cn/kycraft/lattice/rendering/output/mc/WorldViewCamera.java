@@ -13,7 +13,7 @@ final class WorldViewCamera extends Camera {
         // Initialize the level/entity/partial-tick state, then replace the pose.
         super.setup(level, anchor, false, false, partialTick);
         setPosition(view.x(), view.y(), view.z());
-        setRotation(view.yaw(), view.pitch(), view.roll());
+        setRotation(view.yaw(), view.pitch());
     }
 
     @Override public boolean isDetached() { return true; }

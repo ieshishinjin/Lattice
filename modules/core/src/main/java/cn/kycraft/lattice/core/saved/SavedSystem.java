@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.core.saved;
 
+import net.minecraftforge.eventbus.api.EventPriority;
+
 
 import cn.kycraft.lattice.compat.network.ByteBufCodecs;
 import cn.kycraft.lattice.compat.component.DataComponentRegistry;
@@ -16,7 +18,7 @@ import java.util.UUID;
 @Context()
 public class SavedSystem {
     public SavedSystem(@Named("modEventBus") IEventBus events) {
-        events.addListener(RegisterPayloadHandlersEvent.class, ExternalNbtView::register);
+        events.addListener(EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, ExternalNbtView::register);
     }
 
     public static DataComponentReg<UUID> ITEM_SAVE_ID = new DataComponentReg<UUID>("item_external_id",

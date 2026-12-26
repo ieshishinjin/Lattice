@@ -118,7 +118,7 @@ public final class ContraptionProxyModels {
             closeAll();
             return;
         }
-        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float partialTick = event.getPartialTick();
         var iterator = attachments.values().iterator();
         while (iterator.hasNext()) {
             Attachment attachment = iterator.next();

@@ -32,7 +32,7 @@ public abstract class KsgPackResource<UrlType> extends PathPackResources impleme
     private final VfsPackResourcesBridge bridge;
 
     public KsgPackResource(PackLocationInfo location) {
-        super(location, Path.of("dummy"));
+        super(location.id(), Path.of("dummy"), false);
         this.resources = new HashMap<>();
         this.mappedPaths = new HashMap<>();
         this.vfs = new InMemoryVfs("ksg-pack:" + location.id());

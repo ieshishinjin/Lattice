@@ -120,7 +120,7 @@ public final class LocalPreviewGate {
         IntegratedServer server = mc.getSingleplayerServer();
         Player player = mc.player;
         if (player == null || server == null
-                || !canEditPreview(true, player.isCreative(), server.getWorldData().isAllowCommands())) {
+                || !canEditPreview(true, player.isCreative(), server.getWorldData().getAllowCommands())) {
             return EDIT_PERMISSION_MESSAGE;
         }
         return null;

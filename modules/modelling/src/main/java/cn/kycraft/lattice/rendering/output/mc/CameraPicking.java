@@ -52,7 +52,7 @@ final class CameraPicking implements BlockGetter {
         var start = ray.start();
         var end = ray.end();
         return new ClipContext(eye.add(start.x, start.y, start.z), eye.add(end.x, end.y, end.z),
-                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, CollisionContext.empty());
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, (net.minecraft.world.entity.Entity) null);
     }
 
     BlockHitResult pickBlock(double x, double y, double width, double height) {

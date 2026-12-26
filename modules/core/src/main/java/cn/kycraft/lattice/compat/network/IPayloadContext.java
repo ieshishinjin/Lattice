@@ -31,4 +31,20 @@ public final class IPayloadContext {
     public Connection connection() {
         return context.getNetworkManager();
     }
+
+    /**
+     * Sends a reply payload back to the side that sent the current packet.
+     *
+     * @param payload payload to send back
+     */
+    public void reply(CustomPacketPayload payload) {
+        if (clientbound) {
+            PayloadChannel.sendToServer(payload);
+        } else {
+            Player sender = context.getSender();
+            if (sender instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                PacketDistributor.sendToPlayer(serverPlayer, payload);
+            }
+        }
+    }
 }

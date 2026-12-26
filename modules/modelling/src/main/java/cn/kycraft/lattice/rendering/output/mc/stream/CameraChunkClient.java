@@ -177,14 +177,14 @@ public final class CameraChunkClient {
                         if (info == null) return;
                         entity = new RemotePlayer(level, info.getProfile());
                     } else entity = spawn.getType().create(level);
-                    if (entity != null) { entity.recreateFromPacket(spawn); level.addEntity(entity); }
+                    if (entity != null) { entity.recreateFromPacket(spawn); level.putNonPlayerEntity(entity.getId(), entity); }
                 } else if (packet instanceof net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket movement) {
                     var entity = level.getEntity(movement.getId());
                     if (entity != null) {
                         entity.syncPacketPositionCodec(movement.getX(), movement.getY(), movement.getZ());
                         // Subscription updates every five ticks; vanilla's three-step lerp stalls between packets.
                         entity.lerpTo(movement.getX(), movement.getY(), movement.getZ(),
-                                movement.getyRot() * 360 / 256.0f, movement.getxRot() * 360 / 256.0f, 5);
+                                movement.getyRot() * 360 / 256.0f, movement.getxRot() * 360 / 256.0f, 5, true);
                         entity.setOnGround(movement.isOnGround());
                     }
                 } else if (packet instanceof net.minecraft.network.protocol.game.ClientboundRotateHeadPacket head) {
@@ -228,7 +228,7 @@ public final class CameraChunkClient {
             }
         }
         private void drop(long key) {
-            ChunkPos pos = new ChunkPos(key); level.getChunkSource().drop(pos); loaded.remove(key);
+            ChunkPos pos = new ChunkPos(key); level.getChunkSource().drop(pos.x, pos.z); loaded.remove(key);
             if (trees != null) trees.remove(key);
             if (net.minecraftforge.fml.ModList.get().isLoaded("sodium")) CameraSodiumChunks.unloaded(level, pos.x, pos.z);
             var engine = level.getLightEngine(); engine.setLightEnabled(pos, false);

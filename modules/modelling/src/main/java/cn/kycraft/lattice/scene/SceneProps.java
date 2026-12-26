@@ -118,7 +118,7 @@ public final class SceneProps implements AutoCloseable {
     @SubscribeEvent public static void frame(RenderFrameEvent.Pre event) {
         var mc = Minecraft.getInstance();
         if (mc.isPaused() || mc.screen != null) return;
-        float seconds = Math.min(.1f, event.getPartialTick().getRealtimeDeltaTicks() / 20);
+        float seconds = Math.min(.1f, event.getPartialTick() / 20);
         for (var scene : List.copyOf(SCENES)) if (scene.physics != null) {
             scene.physics.step(seconds, RigidBodyWorld.KinematicDriver.none());
         }

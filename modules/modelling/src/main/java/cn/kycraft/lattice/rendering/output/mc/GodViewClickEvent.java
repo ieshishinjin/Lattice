@@ -40,5 +40,5 @@ public final class GodViewClickEvent extends Event {
      */
     public GodViewPickResult result() { return result; }
 
-    GodViewClickEvent post() { return MinecraftForge.EVENT_BUS.post(this); }
+    GodViewClickEvent post() { MinecraftForge.EVENT_BUS.post(this); return this; }
 }

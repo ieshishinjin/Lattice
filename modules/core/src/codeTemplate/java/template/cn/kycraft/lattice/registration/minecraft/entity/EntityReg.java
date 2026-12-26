@@ -153,7 +153,7 @@ public final class EntityReg<T extends Entity> extends MinecraftDeferRegistryReg
     @RegGenerator.ModifyFunction(type = "Attributes")
     public AttributeSupplier.Builder withAttributeSupplier(AttributeSupplier.Builder originalValue, Supplier<Collection<Holder<Attribute>>> attributes) {
         for (Holder<Attribute> attr : attributes.get()) {
-            originalValue = originalValue.add(attr);
+            originalValue = originalValue.add(attr.value());
         }
         return originalValue;
     }

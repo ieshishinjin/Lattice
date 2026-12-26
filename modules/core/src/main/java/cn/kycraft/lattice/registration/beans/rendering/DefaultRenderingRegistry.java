@@ -22,16 +22,16 @@ public class DefaultRenderingRegistry implements RenderingRegistry {
     private static final Logger LOGGER = LogUtils.getLogger();
     @Override
     public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<T> blockEntityType, Supplier<BlockEntityRendererBuilder<T>> supplier) {
-        LOGGER.debug("Ignored server-side registration of BlockEntity " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKeyOrNull(blockEntityType));
+        LOGGER.debug("Ignored server-side registration of BlockEntity " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntityType));
     }
 
     @Override
     public <E extends Entity> void registerEntityRenderer(EntityType<E> validEntity, Supplier<EntityRendererBuilder<E>> provider) {
-        LOGGER.debug("Ignored server-side registration of Entity " + BuiltInRegistries.ENTITY_TYPE.getKeyOrNull(validEntity));
+        LOGGER.debug("Ignored server-side registration of Entity " + BuiltInRegistries.ENTITY_TYPE.getKey(validEntity));
     }
 
     @Override
     public <T, S extends DocumentComponentType<T>> void registerDocumentComponentRenderer(S componentType, Supplier<DocumentComponentRendererSupplier<T>> rendererSupplier) {
-        LOGGER.debug("Ignored server-side registration of Entity " + DocumentComponentRegistries.DOCUMENT_COMPONENT_REGISTRY.getKeyOrNull(componentType));
+        LOGGER.debug("Ignored server-side registration of Entity " + DocumentComponentRegistries.DOCUMENT_COMPONENT_REGISTRY.getKey(componentType));
     }
 }

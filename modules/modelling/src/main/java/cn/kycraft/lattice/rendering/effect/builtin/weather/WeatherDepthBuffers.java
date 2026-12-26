@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import cn.kycraft.lattice.rendering.models.mc.scene.DiscardedVertices;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -29,8 +30,8 @@ import java.util.Set;
  */
 public final class WeatherDepthBuffers implements CachedBlockGeometry.Sink, MultiBufferSource, AutoCloseable {
 
-    private final ByteBufferBuilder shared = new ByteBufferBuilder(256);
-    private final LinkedHashMap<RenderType, ByteBufferBuilder> buffers = new LinkedHashMap<>();
+    private final BufferBuilder shared = new BufferBuilder(256);
+    private final LinkedHashMap<RenderType, BufferBuilder> buffers = new LinkedHashMap<>();
     private final MultiBufferSource.BufferSource source = MultiBufferSource.immediateWithBuffers(buffers, shared);
     private final Map<RenderType, RenderType> variants = new IdentityHashMap<>();
     private final LinkedHashMap<RenderType, List<CachedDraw>> cached = new LinkedHashMap<>();
@@ -66,7 +67,7 @@ public final class WeatherDepthBuffers implements CachedBlockGeometry.Sink, Mult
             return DiscardedVertices.INSTANCE;
         }
         RenderType local = wrap(original);
-        buffers.computeIfAbsent(local, type -> new ByteBufferBuilder(Math.min(65536, Math.max(256, type.bufferSize()))));
+        buffers.computeIfAbsent(local, type -> new BufferBuilder(Math.min(65536, Math.max(256, type.bufferSize()))));
         return source.getBuffer(local);
     }
 
@@ -123,11 +124,11 @@ public final class WeatherDepthBuffers implements CachedBlockGeometry.Sink, Mult
         }
         closed = true;
         try {
-            for (ByteBufferBuilder buffer : buffers.values()) {
-                buffer.close();
+            for (BufferBuilder buffer : buffers.values()) {
+                buffer.discard();
             }
+        } catch (RuntimeException ignored) {
         } finally {
-            shared.close();
             buffers.clear();
             variants.clear();
             cached.clear();

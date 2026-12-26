@@ -79,7 +79,7 @@ public record WorldRenderPipelineContext(
                 minecraft.level,
                 event.getLevelRenderer(),
                 event.getPoseStack(),
-                event.getModelViewMatrix(),
+                event.getPoseStack().last().pose(),
                 event.getProjectionMatrix(),
                 event.getRenderTick(),
                 DeltaTracker.of(event.getPartialTick()),

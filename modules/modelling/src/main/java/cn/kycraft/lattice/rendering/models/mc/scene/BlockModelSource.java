@@ -407,7 +407,12 @@ public class BlockModelSource extends LayeredModelSource {
         if (closed) return;
         super.close();
         clearGeometry();entitySlices.clear();
-        if (level != null) level.close();
+        if (level != null) {
+            try {
+                level.close();
+            } catch (java.io.IOException ignored) {
+            }
+        }
         blockEntities.clear();
     }
 }

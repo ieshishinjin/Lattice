@@ -99,7 +99,7 @@ public class DeviceContainerBlockEntity<I extends DeviceInventory> extends Block
      * @param registries registry lookup for resolving stored stacks
      */
     @Override
-    protected void load(CompoundTag tag) {
+    public void load(CompoundTag tag) {
         super.load(tag);
         devices.read(tag, level != null ? level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
     }

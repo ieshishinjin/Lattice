@@ -31,14 +31,34 @@ public final class ByteBufCodecs {
     /** Writes a collection count with an upper bound check. */
     public static void writeCount(ByteBuf buf, int count, int max) {
         if (count > max) throw new IllegalArgumentException("Count " + count + " exceeds maximum " + max);
-        buf.writeVarInt(count);
+        writeVarInt(buf, count);
     }
 
     /** Reads a collection count with an upper bound check. */
     public static int readCount(ByteBuf buf, int max) {
-        int count = buf.readVarInt();
+        int count = readVarInt(buf);
         if (count > max) throw new io.netty.handler.codec.DecoderException("Count " + count + " exceeds maximum " + max);
         return count;
+    }
+
+    private static void writeVarInt(ByteBuf buf, int value) {
+        while ((value & ~0x7F) != 0) {
+            buf.writeByte((value & 0x7F) | 0x80);
+            value >>>= 7;
+        }
+        buf.writeByte(value);
+    }
+
+    private static int readVarInt(ByteBuf buf) {
+        int value = 0;
+        int shift = 0;
+        while (true) {
+            int b = buf.readByte();
+            value |= (b & 0x7F) << shift;
+            if ((b & 0x80) == 0) return value;
+            shift += 7;
+            if (shift >= 35) throw new io.netty.handler.codec.DecoderException("VarInt too big");
+        }
     }
 
     /** Returns a list operation applying the element codec to each entry with a length prefix. */
@@ -70,7 +90,7 @@ public final class ByteBufCodecs {
         }, buf -> {
             Registry<T> registry = registry(registryKey);
             ResourceLocation name = buf.readResourceLocation();
-            return registry.getHolder(name).orElseThrow(() -> new io.netty.handler.codec.DecoderException("Unknown registry entry " + name));
+            return registry.getHolderOrThrow(ResourceKey.create(registryKey, name));
         });
     }
 

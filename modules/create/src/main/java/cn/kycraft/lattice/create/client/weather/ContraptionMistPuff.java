@@ -33,7 +33,7 @@ final class ContraptionMistPuff implements RenderEffect {
 
     @Override
     public void tick(ClientLevel level) {
-        if (!level.tickRateManager().runsNormally()) return;
+        
         previousPosition = position;
         position = position.add(velocity);
         velocity = velocity.scale(material == Material.SNOW ? 0.93 : 0.98);

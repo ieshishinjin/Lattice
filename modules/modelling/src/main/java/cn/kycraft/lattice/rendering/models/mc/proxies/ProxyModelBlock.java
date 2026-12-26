@@ -84,7 +84,7 @@ public class ProxyModelBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             return state.setValue(
                     BlockStateProperties.HORIZONTAL_FACING,
@@ -95,7 +95,7 @@ public class ProxyModelBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             state = state.setValue(
                     BlockStateProperties.HORIZONTAL_FACING,
@@ -113,7 +113,7 @@ public class ProxyModelBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 

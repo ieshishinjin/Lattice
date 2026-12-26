@@ -186,7 +186,7 @@ public final class MinecraftBlockPhysics {
         Minecraft minecraft = Minecraft.getInstance();
         if (world == null || minecraft.level == null || minecraft.isPaused()) return;
         syncPlayerCollider(minecraft.player);
-        float deltaSeconds = event.getPartialTick().getRealtimeDeltaTicks() / 20f;
+        float deltaSeconds = event.getPartialTick() / 20f;
         world.step(deltaSeconds, ENTITY_DRIVER);
         resolvePlayerContacts(minecraft.player);
         despawnFallen(minecraft.level);

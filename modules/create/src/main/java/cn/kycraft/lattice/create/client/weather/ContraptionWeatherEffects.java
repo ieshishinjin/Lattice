@@ -59,7 +59,7 @@ public final class ContraptionWeatherEffects {
             fog = List.of();
             return;
         }
-        if (minecraft.isPaused() || !level.tickRateManager().runsNormally()) return;
+        if (minecraft.isPaused()) return;
         if (!minecraft.gameRenderer.getMainCamera().isInitialized()) return;
 
         Vec3 camera = minecraft.gameRenderer.getMainCamera().getPosition();

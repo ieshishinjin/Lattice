@@ -267,7 +267,7 @@ public final class GuiModelPreview implements AutoCloseable {
                 nativeBuffers.begin(org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL30.GL_DRAW_FRAMEBUFFER_BINDING), pixelsX, pixelsY);
                 RenderSystem.setProjectionMatrix(camera.projection(), VertexSorting.DISTANCE_TO_ORIGIN);
                 var modelView = RenderSystem.getModelViewStack();
-                modelView.pushMatrix().identity(); RenderSystem.applyModelViewMatrix();
+                modelView.pushPose(); cn.kycraft.lattice.compat.CompatPose.identity(modelView); RenderSystem.applyModelViewMatrix();
                 try {
                     RenderSystem.disableScissor(); RenderSystem.enableDepthTest(); RenderSystem.depthFunc(GL11.GL_LEQUAL);
                     RenderSystem.depthMask(true); RenderSystem.colorMask(true, true, true, true);
@@ -278,7 +278,7 @@ public final class GuiModelPreview implements AutoCloseable {
                     snapshot.render(new MinecraftModelSource.Context(pose, nativeBuffers, camera.projection(), partialTick, LightTexture.FULL_BRIGHT));
                 } finally {
                     try { nativeBuffers.flush(); }
-                    finally { modelView.popMatrix(); RenderSystem.applyModelViewMatrix(); }
+                    finally { modelView.popPose(); RenderSystem.applyModelViewMatrix(); }
                 }
             });
             frame = Objects.requireNonNull(processor.process(new PreviewFrame(frame, canvas.depthTextureId(), camera.projection())), "Processed preview frame");
@@ -295,13 +295,14 @@ public final class GuiModelPreview implements AutoCloseable {
             RenderSystem.enableBlend(); RenderSystem.blendEquation(GL14.GL_FUNC_ADD);
             RenderSystem.blendFuncSeparate(GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA);
             RenderSystem.disableCull(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false);
-            var buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            var buffer = Tesselator.getInstance().getBuilder();
+            buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             var pose = graphics.pose().last().pose();
             buffer.vertex(pose, x, y, 0).uv(0, 1).color(opacity, opacity, opacity, opacity).endVertex();
             buffer.vertex(pose, x, y + height, 0).uv(0, 0).color(opacity, opacity, opacity, opacity).endVertex();
             buffer.vertex(pose, x + width, y + height, 0).uv(1, 0).color(opacity, opacity, opacity, opacity).endVertex();
             buffer.vertex(pose, x + width, y, 0).uv(1, 1).color(opacity, opacity, opacity, opacity).endVertex();
-            BufferUploader.drawWithShader(buffer.buildOrThrow());
+            BufferUploader.drawWithShader(buffer.end());
         }
         currentFrame = frame; renderedFrames++; return true;
     }

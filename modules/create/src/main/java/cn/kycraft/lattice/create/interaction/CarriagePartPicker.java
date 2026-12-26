@@ -122,7 +122,7 @@ public final class CarriagePartPicker {
         if (!player.isAlive() || player.isSpectator()) return null;
         var level = player.level();
         var eye = player.getEyePosition(partial);
-        var end = eye.add(player.getViewVector(partial).scale(player.blockInteractionRange()));
+        var end = eye.add(player.getViewVector(partial).scale(player.getBlockReach()));
         var nearby =
                 level.getEntitiesOfClass(
                         CarriageContraptionEntity.class, new AABB(eye, end).inflate(2));

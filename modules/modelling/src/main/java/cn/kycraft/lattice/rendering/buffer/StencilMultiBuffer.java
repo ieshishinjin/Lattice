@@ -1,16 +1,16 @@
 package cn.kycraft.lattice.rendering.buffer;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import cn.kycraft.lattice.rendering.StencilUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Matrix4f;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,31 +23,33 @@ public class StencilMultiBuffer implements MultiBufferSource {
             DefaultVertexFormat.POSITION_COLOR,
             VertexFormat.Mode.QUADS,
             1536,
+            true,
+            false,
             RenderType.CompositeState.builder()
                     .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
                     .createCompositeState(false)
     );
 
     protected static record Batch(
-        Map<RenderType, MeshData> buffers
+        Map<RenderType, BufferBuilder.RenderedBuffer> buffers
     ) implements AutoCloseable {
         public void draw() {
             Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
             if(buffers.containsKey(STENCIL)) {
                 StencilUtils.prepareStencil();
 
-                STENCIL.draw(buffers.get(STENCIL));
+                drawBuffer(STENCIL, buffers.get(STENCIL));
                 StencilUtils.renderStencil();
 
                 Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
             }
 
-            for (Map.Entry<RenderType, MeshData> renderTypeMeshDataEntry : buffers.entrySet()) {
+            for (Map.Entry<RenderType, BufferBuilder.RenderedBuffer> renderTypeMeshDataEntry : buffers.entrySet()) {
                 if(renderTypeMeshDataEntry.getKey() == STENCIL) {
                     continue;
                 }
 
-                renderTypeMeshDataEntry.getKey().draw(renderTypeMeshDataEntry.getValue());
+                drawBuffer(renderTypeMeshDataEntry.getKey(), renderTypeMeshDataEntry.getValue());
             }
 
             if(buffers.containsKey(STENCIL)) {
@@ -55,38 +57,45 @@ public class StencilMultiBuffer implements MultiBufferSource {
             }
         }
 
+        private static void drawBuffer(RenderType type, BufferBuilder.RenderedBuffer buffer) {
+            if (buffer == null) return;
+            type.setupRenderState();
+            try {
+                BufferUploader.draw(buffer);
+            } finally {
+                type.clearRenderState();
+            }
+        }
+
         @Override
         public void close() {
-            for (MeshData value : buffers.values()) {
-                value.close();
+            for (BufferBuilder.RenderedBuffer value : buffers.values()) {
+                if (value != null) value.release();
             }
         }
     }
 
     List<Batch> batches = new ArrayList<>();
 
-    Map<RenderType, ByteBufferBuilder> byteBuffers = new HashMap<>();
     Map<RenderType, BufferBuilder> buffers = new HashMap<>();
 
     @Override
     public @NotNull VertexConsumer getBuffer(@NotNull RenderType renderType) {
         return buffers.computeIfAbsent(renderType, (r) -> {
-            ByteBufferBuilder byteBufferBuilder = byteBuffers.computeIfAbsent(r, (b)->new ByteBufferBuilder(renderType.bufferSize()));
-            return new BufferBuilder(byteBufferBuilder, r.mode(), r.format());
+            BufferBuilder builder = new BufferBuilder(Math.max(256, r.bufferSize()));
+            builder.begin(r.mode(), r.format());
+            return builder;
         });
     }
 
     public void endBatch() {
-        Map<RenderType, MeshData> meshDataMap = new HashMap<>();
+        Map<RenderType, BufferBuilder.RenderedBuffer> meshDataMap = new HashMap<>();
         for (Map.Entry<RenderType, BufferBuilder> entry : buffers.entrySet()) {
             RenderType renderType = entry.getKey();
             BufferBuilder bufferBuilder = entry.getValue();
-            MeshData meshData = bufferBuilder.build();
-            meshDataMap.put(renderType, meshData);
+            BufferBuilder.RenderedBuffer meshData = bufferBuilder.endOrDiscardIfEmpty();
+            if (meshData != null) meshDataMap.put(renderType, meshData);
         }
-//        Batch batch = new Batch(meshDataMap);
-//        batch.draw();
-//        batch.close();
         this.buffers.clear();
         batches.add(new Batch(meshDataMap));
     }

@@ -131,7 +131,7 @@ public final class CachedBlockGeometry implements AutoCloseable {
             int normal = cn.kycraft.lattice.compat.VertexFormats.offset(format, DefaultVertexFormat.ELEMENT_NORMAL);
             for (int i=0;i<drawState.vertexCount();i++) {
                 int base=i*stride;
-                var vertex = target.vertex(pose, translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8));
+                var vertex = target.vertex(pose.pose(), translucent.getFloat(base+position),translucent.getFloat(base+position+4),translucent.getFloat(base+position+8));
                 if (color >= 0) vertex.color(translucent.get(base+color)&255,translucent.get(base+color+1)&255,translucent.get(base+color+2)&255,translucent.get(base+color+3)&255);
                 if (uv >= 0) vertex.uv(translucent.getFloat(base+uv),translucent.getFloat(base+uv+4));
                 if (light >= 0) vertex.uv2(translucent.getShort(base+light)&65535,translucent.getShort(base+light+2)&65535);

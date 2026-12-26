@@ -23,21 +23,21 @@ public class DefaultRegisterContextDispatchers {
     public void init() {
         registry.register(RegisterContextRegistry.Side.COMMON, (registry, modEventBus)->{
 
-            modEventBus.addListener(EventPriority.HIGHEST, RegisterEvent.class, (event)->{
+            modEventBus.addListener(EventPriority.HIGHEST, false, RegisterEvent.class, (event)->{
                 this.registry.dispatch(RegisterContextRegistry.Side.COMMON, registry, new RegisterContext<>(
                         RegistrationStage.REGISTER_EVENT,
                         new RegisterStageContext(event)
                 ));
             });
 
-            modEventBus.addListener(RegisterPayloadHandlersEvent.class, (event)->{
+            modEventBus.addListener(EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, (event)->{
                 this.registry.dispatch(RegisterContextRegistry.Side.COMMON, registry, new RegisterContext<>(
                         RegistrationStage.PAYLOAD_REGISTRATION,
                         new PayloadRegistrationStage(event::registrar)
                 ));
             });
 
-            modEventBus.addListener(RegisterCapabilitiesEvent.class, (event)->{
+            modEventBus.addListener(EventPriority.NORMAL, false, RegisterCapabilitiesEvent.class, (event)->{
                 this.registry.dispatch(RegisterContextRegistry.Side.COMMON, registry, new RegisterContext<CapabilityRegistration>(
                         RegistrationStage.REGISTER_CAPABILITIES,
                         new CapabilityRegistration(event)
@@ -45,14 +45,14 @@ public class DefaultRegisterContextDispatchers {
             });
 
 
-            modEventBus.addListener(BuildCreativeModeTabContentsEvent.class, (event)->{
+            modEventBus.addListener(EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class, (event)->{
                 this.registry.dispatch(RegisterContextRegistry.Side.COMMON, registry, new RegisterContext<>(
                         RegistrationStage.CREATIVE_TAB_CONTENT_REGISTRATION,
                         new CreativeTabContentRegistration(event.getTabKey(), event.getTab(), event)
                 ));
             });
 
-            modEventBus.addListener(NewRegistryEvent.class,
+            modEventBus.addListener(EventPriority.NORMAL, false, NewRegistryEvent.class,
                     s->this.registry.dispatch(RegisterContextRegistry.Side.COMMON, registry,
                             new RegisterContext<>(RegistrationStage.NEW_REGISTRY, s))
             );

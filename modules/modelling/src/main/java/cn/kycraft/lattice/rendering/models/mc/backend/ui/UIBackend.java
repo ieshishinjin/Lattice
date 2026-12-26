@@ -205,7 +205,7 @@ public class UIBackend implements AutoCloseable {
         VertexSorting previousSorting = RenderSystem.getVertexSorting();
         RenderSystem.setProjectionMatrix(context.projectionMatrix(), VertexSorting.DISTANCE_TO_ORIGIN);
         var modelView = RenderSystem.getModelViewStack();
-        modelView.pushMatrix().identity();
+        modelView.pushPose(); cn.kycraft.lattice.compat.CompatPose.identity(modelView);
         RenderSystem.applyModelViewMatrix();
         try {
             PoseStack pose = new PoseStack();
@@ -215,7 +215,7 @@ public class UIBackend implements AutoCloseable {
             gui.flush();
         } finally {
             RenderSystem.setProjectionMatrix(previousProjection, previousSorting);
-            modelView.popMatrix();
+            modelView.popPose();
             RenderSystem.applyModelViewMatrix();
         }
     }

@@ -3,17 +3,21 @@ package cn.kycraft.lattice.inject.auto_configure;
 import io.micronaut.context.ApplicationContext;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.IConfigSpec;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
- * Opt-in interface for Micronaut beans that contribute NeoForge configuration entries.
+ * Opt-in interface for Micronaut beans that contribute Forge configuration entries.
  *
  * <p>During {@link #configure(ApplicationContext, IEventBus, ModContainer)}, every
  * {@code Configurable} bean receives one builder per {@link ModConfig.Type}. Empty builders
  * are discarded, so a bean only needs to override the categories it uses. Because the bean is
  * created at context startup, its configuration values are ready before registries dispatch.</p>
+ *
+ * <p>Forge 1.20.1 only has COMMON, CLIENT and SERVER config types, so startup settings are
+ * folded into the COMMON specification.</p>
  */
 public interface Configurable {
     /**
@@ -27,17 +31,15 @@ public interface Configurable {
         ForgeConfigSpec.Builder specClient = new ForgeConfigSpec.Builder();
         ForgeConfigSpec.Builder specServer = new ForgeConfigSpec.Builder();
         ForgeConfigSpec.Builder specCommon = new ForgeConfigSpec.Builder();
-        ForgeConfigSpec.Builder specStartUp = new ForgeConfigSpec.Builder();
         for (Configurable configurable : context.getBeansOfType(Configurable.class)) {
             configurable.onConfigure(ModConfig.Type.CLIENT, specClient);
             configurable.onConfigure(ModConfig.Type.SERVER, specServer);
             configurable.onConfigure(ModConfig.Type.COMMON, specCommon);
-            configurable.onConfigure(ModConfig.Type.STARTUP, specStartUp);
+            configurable.configureStartup(specCommon);
         }
         registerConfig(modContainer, ModConfig.Type.CLIENT, specClient);
         registerConfig(modContainer, ModConfig.Type.SERVER, specServer);
         registerConfig(modContainer, ModConfig.Type.COMMON, specCommon);
-        registerConfig(modContainer, ModConfig.Type.STARTUP, specStartUp);
     }
 
 
@@ -45,7 +47,7 @@ public interface Configurable {
         IConfigSpec spec = specBuilder.build();
         if(spec.isEmpty())
             return;
-        modContainer.registerConfig(type, spec);
+        ModLoadingContext.get().registerConfig(type, spec);
     }
 
     /**
@@ -61,8 +63,6 @@ public interface Configurable {
             configureServer(builder);
         else if(type == ModConfig.Type.COMMON)
             configureCommon(builder);
-        else if(type == ModConfig.Type.STARTUP)
-            configureStartup(builder);
     }
 
     /**
@@ -86,7 +86,7 @@ public interface Configurable {
     /**
      * Adds startup settings that must be available before world loading.
      *
-     * @param builder startup configuration builder
+     * @param builder common configuration builder receiving startup settings on Forge 1.20.1
      */
     public default void configureStartup(ForgeConfigSpec.Builder builder){}
 }

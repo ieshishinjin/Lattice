@@ -166,7 +166,7 @@ public final class PhysicsLightSampler {
                         .fma(r * (float) Math.cos(phi), tangent).fma(r * (float) Math.sin(phi), bitangent);
                 Vec3 end = origin.add(direction.x * 3, direction.y * 3, direction.z * 3);
                 var hit = level.clip(new ClipContext(origin, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
-                        net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                        (net.minecraft.world.entity.Entity) null));
                 if (hit.getType() != HitResult.Type.BLOCK) continue;
                 BlockPos surface = hit.getBlockPos(), exterior = surface.relative(hit.getDirection());
                 var material = level.getBlockState(surface);

@@ -87,7 +87,9 @@ public class DeferredHolder<R, T extends R> implements Holder<T> {
             // Fall through to the vanilla registry lookup below.
         }
         Registry<?> vanilla = BuiltInRegistries.REGISTRY.get(registryKey.location());
-        if (vanilla instanceof Registry<?> rawRegistry) {
+        if (vanilla != null) {
+            @SuppressWarnings("rawtypes")
+            Registry rawRegistry = vanilla;
             ResourceKey<?> key = getKey();
             Optional<? extends Holder.Reference<?>> found = rawRegistry.getHolder((ResourceKey) key);
             if (found.isPresent()) return (Holder<T>) found.get();
@@ -121,7 +123,7 @@ public class DeferredHolder<R, T extends R> implements Holder<T> {
 
     @Override
     public boolean is(Predicate<ResourceKey<T>> predicate) {
-        return predicate.test(getKey());
+        return predicate.test(castKey(getKey()));
     }
 
     @Override
@@ -141,7 +143,12 @@ public class DeferredHolder<R, T extends R> implements Holder<T> {
 
     @Override
     public Optional<ResourceKey<T>> unwrapKey() {
-        return Optional.of(getKey());
+        return Optional.of(castKey(getKey()));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <R, T extends R> ResourceKey<T> castKey(ResourceKey<R> key) {
+        return (ResourceKey<T>) (ResourceKey<?>) key;
     }
 
     @Override

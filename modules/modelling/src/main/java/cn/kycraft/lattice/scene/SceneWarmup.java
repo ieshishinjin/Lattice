@@ -91,14 +91,14 @@ public final class SceneWarmup {
                             Math.min(origin.getZ() + 16, maximum.getZ() + 1));
                     // Terrain renderers deliberately leave off-camera sections uncompiled. Waiting
                     // for those meshes would hold black forever; data is still required everywhere.
-                    if (frustum.isVisible(area) && !minecraft.levelRenderer.isSectionCompiled(origin)) {
+                    if (frustum.isVisible(area) && !minecraft.levelRenderer.isChunkCompiled(origin)) {
                         waitReason = "visible terrain section " + origin;
                         return false;
                     }
                 }
             }
         }
-        boolean ready = minecraft.levelRenderer.hasRenderedAllSections();
+        boolean ready = minecraft.levelRenderer.hasRenderedAllChunks();
         waitReason = ready ? "ready" : "terrain build queue";
         return ready;
     }

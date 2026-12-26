@@ -128,7 +128,7 @@ public final class CarriageExtraBogeySync {
         for (Entry entry : entries) {
             if (!(BuiltInRegistries.BLOCK.get(entry.type()) instanceof AbstractBogeyBlock<?> type))
                 continue;
-            CarriageBogey bogey = new CarriageBogey(type, entry.upsideDown(), entry.bogeyData().copy());
+            CarriageBogey bogey = new CarriageBogey(type, entry.upsideDown(), entry.bogeyData().copy(), null, null);
             bogey.carriage = carriage;
             access.lattice$addRedundantBogeys(List.of(bogey));
             access.lattice$addRedundantBogeyPositions(List.of(entry.position()));

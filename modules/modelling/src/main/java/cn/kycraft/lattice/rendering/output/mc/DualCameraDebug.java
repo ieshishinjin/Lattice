@@ -87,7 +87,7 @@ public final class DualCameraDebug {
 
     private static WorldCameraView pose(int slot) {
         var mc = Minecraft.getInstance();
-        float partialTick = mc.getTimer().getGameTimeDeltaPartialTick(true);
+        float partialTick = mc.getDeltaFrameTime();
         var eye = mc.player.getEyePosition(partialTick);
         float yaw = mc.player.getViewYRot(partialTick), pitch = mc.player.getViewXRot(partialTick);
         var position = eye;

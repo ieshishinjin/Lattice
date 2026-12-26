@@ -49,8 +49,8 @@ public final class MinecraftModelSources {
             if (input == null) input = vanilla.getResource(net.minecraft.server.packs.PackType.SERVER_DATA, location);
             if (input == null) throw new IOException("Structure resource does not exist: " + structure);
             try (var stream = input.get()) {
-                return blocks(host, SchematicModelData.structure(net.minecraft.nbt.NbtIo.readCompressed(stream,
-                        net.minecraft.nbt.new NbtAccounter(SchematicModelData.MAX_NBT_BYTES)), host.holderLookup(Registries.BLOCK), 0));
+                return blocks(host, SchematicModelData.structure(cn.kycraft.lattice.compat.NbtIO.readCompressed(stream,
+                        new net.minecraft.nbt.NbtAccounter(SchematicModelData.MAX_NBT_BYTES)), host.holderLookup(Registries.BLOCK), 0));
             }
         }
     }

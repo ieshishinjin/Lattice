@@ -28,7 +28,14 @@ final class PbrCacheWriter implements AutoCloseable {
     private static final int BUDGET = 256;
     private final Semaphore capacity = new Semaphore(BUDGET, true);
     private final ExecutorService workers = Executors.newFixedThreadPool(2,
-            Thread.ofPlatform().daemon().name("Lattice PBR cache ", 0).factory());
+            new java.util.concurrent.ThreadFactory() {
+            private final java.util.concurrent.atomic.AtomicInteger counter = new java.util.concurrent.atomic.AtomicInteger();
+            @Override public Thread newThread(Runnable runnable) {
+                Thread thread = new Thread(runnable, "Lattice PBR cache " + counter.getAndIncrement());
+                thread.setDaemon(true);
+                return thread;
+            }
+        });
     private final Map<Path, PbrBakeResult> pending = new HashMap<>();
     private final AtomicLong writeNanos;
     private boolean closed;
@@ -206,6 +213,6 @@ final class PbrCacheWriter implements AutoCloseable {
         synchronized (this) {
             closed = true;
         }
-        workers.close();
+        workers.shutdown();
     }
 }

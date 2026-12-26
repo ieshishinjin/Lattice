@@ -43,7 +43,8 @@ public class CarriageEvents {
         List<BlockPos> positions = new ArrayList<>(tuples.size());
         for (int i = 0; i < tuples.size(); i++) {
             CompoundTag tuple = tuples.getCompound(i);
-            Optional<BlockPos> position = NbtUtils.readBlockPos(tuple, "Position");
+            CompoundTag positionTag = tuple.getCompound("Position");
+            Optional<BlockPos> position = positionTag.isEmpty() ? Optional.empty() : Optional.of(NbtUtils.readBlockPos(positionTag));
             if (position.isEmpty())
                 continue;
             CarriageBogey bogey = CarriageBogey.read(tuple.getCompound("BogeyData"), event.graph, event.dimensions);

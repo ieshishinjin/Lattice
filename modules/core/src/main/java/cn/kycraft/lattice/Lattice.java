@@ -1,5 +1,7 @@
 package cn.kycraft.lattice;
 
+import net.minecraftforge.eventbus.api.EventPriority;
+
 import io.micronaut.context.ApplicationContext;
 
 import cn.kycraft.lattice.content.document.DocumentComponentRegistries;
@@ -37,7 +39,7 @@ public class Lattice {
 
     public Lattice(IEventBus modEventBus, ModContainer modContainer) {
         ModApplicationContext.init(context, modEventBus, modContainer);
-        ModLoader.postEvent(new LatticeStartupEvent());
+        ModLoader.get().postEvent(new LatticeStartupEvent());
         NightlyUpdates.start(modContainer.getModInfo().getVersion().toString());
     }
 
@@ -74,7 +76,7 @@ public class Lattice {
      */
     public static void afterRunning(IEventBus eventBus, Runnable hook) {
         if(!isRunning()) {
-            eventBus.addListener(LatticeStartupEvent.class, (ev)->hook.run());
+            eventBus.addListener(EventPriority.NORMAL, false, LatticeStartupEvent.class, (ev)->hook.run());
         } else {
             hook.run();
         }

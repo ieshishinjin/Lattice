@@ -246,6 +246,16 @@ public class ProxyModelBlockEntity extends BlockEntity implements ProxySessionHo
      * @return matching group, or the configured default
      * @throws IllegalStateException if an evaluated rule refers to a missing property
      */
+    /**
+     * Reports whether the supplied block state can be displayed by this host.
+     *
+     * @param state block state to check
+     * @return {@code true} when the state belongs to this host's block
+     */
+    public boolean isValidBlockState(BlockState state) {
+        return state != null && state.getBlock() == getBlockState().getBlock();
+    }
+
     public CompiledModelGroup resolveGroup(BlockState state) {
         return selection.resolve(state);
     }
@@ -259,7 +269,7 @@ public class ProxyModelBlockEntity extends BlockEntity implements ProxySessionHo
      */
     @Deprecated(forRemoval = false)
     public ResourceLocation resolveModel(BlockState state) {
-        return resolveGroup(state).Compat.first(parts()).model();
+        return Compat.first(resolveGroup(state).parts()).model();
     }
 
     private static ProxyModelSelection singleSelection(

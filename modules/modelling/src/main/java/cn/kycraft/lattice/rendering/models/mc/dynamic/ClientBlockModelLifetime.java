@@ -65,7 +65,7 @@ public final class ClientBlockModelLifetime {
      */
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
-        Level level = event.getLevel();
+        Level level = event.level;
         if (!level.isClientSide()) return;
         Map<BlockEntity, Consumer<Level>> hosts = HOSTS.get(level);
         if (hosts == null) return;

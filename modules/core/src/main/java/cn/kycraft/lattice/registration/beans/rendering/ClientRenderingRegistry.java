@@ -38,7 +38,7 @@ public class ClientRenderingRegistry implements RenderingRegistry, Configurable 
 
     @Override
     public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<T> blockEntityType, Supplier<BlockEntityRendererBuilder<T>> supplier) {
-        if(IGNORE_BLOCK_ENTITY_RENDERER.getAsBoolean()){
+        if(IGNORE_BLOCK_ENTITY_RENDERER.get()){
             LOGGER.warn("Registration BER has disabled by configuration: " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntityType));
             return;
         }

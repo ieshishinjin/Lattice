@@ -206,7 +206,7 @@ public class AnimationBlockEntity extends BlockEntity implements AnimationHost {
     }
 
     @Override
-    protected void load(CompoundTag tag) {
+    public void load(CompoundTag tag) {
         super.load(tag);
         PersistedIds ids = PersistedIds.read(tag);
         model.stateMachine(ids.stateMachineId(), level);

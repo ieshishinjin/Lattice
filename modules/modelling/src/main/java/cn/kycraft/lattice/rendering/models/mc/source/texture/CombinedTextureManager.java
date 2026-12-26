@@ -151,7 +151,7 @@ public class CombinedTextureManager extends LatticeTextureManager {
             for (int i = 0; i < contents.length; i++) {
                 SpriteContents content = contents[i];
                 TextureAtlas atlas = getAtlas(i);
-                sprites[i] = atlas.getTextures().get(content.name());
+                sprites[i] = atlas.getSprite(content.name());
                 if (sprites[i] == null) {
                     LOGGER.warn("Combined texture atlas {} has no sprite for content {}",
                             atlas.location(), content.name());
@@ -188,7 +188,7 @@ public class CombinedTextureManager extends LatticeTextureManager {
         TextureAtlasSprite[] sprites = new TextureAtlasSprite[4];
         boolean any = false;
         for (int i = 0; i < 4; i++) {
-            sprites[i] = getAtlas(i).getTextures().get(MissingTextureAtlasSprite.getLocation());
+            sprites[i] = getAtlas(i).getSprite(MissingTextureAtlasSprite.getLocation());
             any |= sprites[i] != null;
         }
         return any ? sprites : null;
@@ -541,7 +541,7 @@ public class CombinedTextureManager extends LatticeTextureManager {
         if (sprites != null) return sprites[0];
         // After the first upload the atlas is initialized: unknown/unregistered IDs still get
         // the current atlas missing sprite rather than a null that would NPE in backend UV setup.
-        TextureAtlasSprite missing = getAtlas(0).getTextures().get(MissingTextureAtlasSprite.getLocation());
+        TextureAtlasSprite missing = getAtlas(0).getSprite(MissingTextureAtlasSprite.getLocation());
         if (missing == null) return null;
         if (warnedMissing.add(identifier)) {
             LOGGER.warn("Combined texture atlas {} has no entry for identifier {}; using the current missing sprite",

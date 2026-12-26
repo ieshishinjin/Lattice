@@ -429,14 +429,14 @@ public final class CreateWeatherOccluders {
             // its collision shape without an alpha test, like the CPU roof query.
             for (StructureBlockInfo info : contraption.getBlocks().values()) {
                 BlockState state = info.state();
-                if (!state.is(Tags.Blocks.GLASS_BLOCKS) && !state.is(Tags.Blocks.GLASS_PANES)) {
+                if (!state.is(Tags.Blocks.GLASS) && !state.is(Tags.Blocks.GLASS_PANES)) {
                     continue;
                 }
                 BlockPos pos = info.pos();
                 for (AABB box : state.getCollisionShape(blockGetter, pos).toAabbs()) {
                     VertexConsumer vertices = context.buffers().getBuffer(RenderType.debugQuads());
                     for (Direction face : Direction.values()) {
-                        LevelRenderer.renderFace(context.pose(), vertices, face,
+                        cn.kycraft.lattice.compat.FaceRenderer.renderFace(context.pose().last(), vertices, face,
                                 (float) (pos.getX() + box.minX), (float) (pos.getY() + box.minY), (float) (pos.getZ() + box.minZ),
                                 (float) (pos.getX() + box.maxX), (float) (pos.getY() + box.maxY), (float) (pos.getZ() + box.maxZ),
                                 1.0f, 1.0f, 1.0f, 1.0f);

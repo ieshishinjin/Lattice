@@ -53,7 +53,7 @@ public final class ContraptionSurfaceMistRenderer {
     private static final int BUFFER_SIZE = 65_536;
     // Use a local immediate buffer even when Iris installs a deferred world buffer source.
     private static final MultiBufferSource.BufferSource MIST_BUFFERS =
-            MultiBufferSource.immediate(new ByteBufferBuilder(BUFFER_SIZE));
+            MultiBufferSource.immediate(new com.mojang.blaze3d.vertex.BufferBuilder(BUFFER_SIZE));
     private static EffectRenderPipeline<ContraptionMistPuff> driftingMist;
 
     private ContraptionSurfaceMistRenderer() {}
@@ -165,14 +165,15 @@ public final class ContraptionSurfaceMistRenderer {
         // Iris has resolved its world buffers by AFTER_LEVEL. Blend against the resolved
         // scene while the main target still holds the world's depth.
         // LevelRenderer has already popped the camera rotation from the shader's model-view.
-        Matrix4fStack modelView = RenderSystem.getModelViewStack();
-        modelView.pushMatrix().mul(context.modelViewMatrix());
+        com.mojang.blaze3d.vertex.PoseStack modelView = RenderSystem.getModelViewStack();
+        modelView.pushPose();
+        cn.kycraft.lattice.compat.CompatPose.mulPose(modelView, context.modelViewMatrix());
         RenderSystem.applyModelViewMatrix();
         try (FramebufferScope ignored = MinecraftFrameOutputs.preserveFramebuffer()) {
             context.mainRenderTarget().bindWrite(false);
             MIST_BUFFERS.endBatch(type);
         } finally {
-            modelView.popMatrix();
+            modelView.popPose();
             RenderSystem.applyModelViewMatrix();
         }
     }

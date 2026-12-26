@@ -102,7 +102,7 @@ public final class MinecraftRagdollDragger {
         }
         Vec3 origin = minecraft.gameRenderer.getMainCamera().getPosition();
         Vector3f direction = new Vector3f(minecraft.gameRenderer.getMainCamera().getLookVector()).normalize();
-        float deltaSeconds = event.getPartialTick().getRealtimeDeltaTicks() / 20f;
+        float deltaSeconds = event.getPartialTick() / 20f;
         active.ragdoll.updateDragTargetWorld(
                 origin.x + direction.x * active.distance,
                 origin.y + direction.y * active.distance,

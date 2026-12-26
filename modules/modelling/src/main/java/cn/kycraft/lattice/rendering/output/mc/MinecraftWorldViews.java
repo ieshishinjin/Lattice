@@ -136,7 +136,7 @@ public final class MinecraftWorldViews {
                         try (var session = registration.session.enter(view, registration.filter)) {
                             ModelRenderScheduling.scheduler().clearFrameMarks();
                             var performance = cn.kycraft.lattice.rendering.output.profile.CameraRenderPassEvent.begin(registration.id, view.width(), view.height());
-                            try { renderer.renderLevel(delta); session.finish(); }
+                            try { renderer.renderLevel(delta.getGameTimeDeltaPartialTick(true), System.nanoTime(), new com.mojang.blaze3d.vertex.PoseStack()); session.finish(); }
                             finally { if (performance != null) performance.finish(mc.level.getChunkSource().getLoadedChunksCount()); }
                             registration.fog = WorldViewFog.capture();
                             // Keep the owning session active until borrowed-frame callbacks finish.
@@ -187,7 +187,7 @@ public final class MinecraftWorldViews {
                 && event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         view.picking.capture(Minecraft.getInstance().level, CameraRenderContext.currentFilter(),
                 event.getPartialTick(),
-                event.getCamera().getPosition(), event.getProjectionMatrix(), event.getModelViewMatrix());
+                event.getCamera().getPosition(), event.getProjectionMatrix(), event.getPoseStack().last().pose());
     }
 
     static CameraPicking picking(String viewId) {

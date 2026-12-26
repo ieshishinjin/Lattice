@@ -26,9 +26,24 @@ public final class PayloadChannel {
 
     static synchronized int nextId() { return nextId++; }
 
-    /** Reports whether the remote side of the connection can receive Lattice payloads. */
-    public static boolean hasChannel(Connection connection, ResourceLocation id) {
+    /**
+     * Reports whether the remote side of the connection can receive Lattice payloads.
+     *
+     * <p>Accepts either a Forge {@code Connection} or the 1.20.1 packet-listener objects that
+     * own one ({@code ClientPacketListener}, {@code ServerGamePacketListenerImpl},
+     * {@code ServerPlayer}).</p>
+     */
+    public static boolean hasChannel(Object connectionOwner, ResourceLocation id) {
+        Connection connection = resolveConnection(connectionOwner);
         return connection != null && channel().isRemotePresent(connection);
+    }
+
+    private static Connection resolveConnection(Object owner) {
+        if (owner instanceof Connection connection) return connection;
+        if (owner instanceof net.minecraft.client.multiplayer.ClientPacketListener client) return client.getConnection();
+        if (owner instanceof net.minecraft.server.network.ServerGamePacketListenerImpl server) return server.connection;
+        if (owner instanceof ServerPlayer player) return player.connection.connection;
+        return null;
     }
 
     /** Sends a payload to the server. */

@@ -174,7 +174,7 @@ public final class MinecraftModelCollisions {
 
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
-        Level level = event.getLevel();
+        Level level = event.level;
         World world = WORLDS.get(level);
         if (world == null) return;
         if (!(level instanceof ServerLevel server)) {

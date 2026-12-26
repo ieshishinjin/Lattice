@@ -156,7 +156,9 @@ final class WeatherFilterRenderer {
         ShaderInstance prevShader = RenderSystem.getShader();
 
         BufferUploader.reset();
-        RenderSystem.getModelViewStack().pushMatrix().identity();
+        var modelViewStack = RenderSystem.getModelViewStack();
+        modelViewStack.pushPose();
+        cn.kycraft.lattice.compat.CompatPose.identity(modelViewStack);
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(orthoProj, VertexSorting.ORTHOGRAPHIC_Z);
 
@@ -175,7 +177,7 @@ final class WeatherFilterRenderer {
             depthBuffers.flush();
         } finally {
             BufferUploader.reset();
-            RenderSystem.getModelViewStack().popMatrix();
+            modelViewStack.popPose();
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(prevProj, prevSorting);
             backup.restore();

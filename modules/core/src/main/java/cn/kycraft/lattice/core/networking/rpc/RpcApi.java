@@ -36,8 +36,9 @@ public abstract class RpcApi<T extends CustomPacketPayload, S extends RpcApi<T, 
      *
      * @param name path segment or path identifying this RPC in the parent namespace
      */
-    public RpcApi(String name) {
-        requestRegistration = new PayloadReg<>("rpc/" + name + "/request", this::getRequestCodec);
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    protected RpcApi(String name, Class<?> payloadClass) {
+        requestRegistration = new PayloadReg<>("rpc/" + name + "/request", (Class<T>) payloadClass, this::getRequestCodec);
     }
 
     /**
@@ -227,15 +228,18 @@ public abstract class RpcApi<T extends CustomPacketPayload, S extends RpcApi<T, 
          *
          * @param name endpoint path in the parent namespace
          */
+        @SuppressWarnings({"unchecked", "rawtypes"})
         public WithResponse(String name) {
-            super(name);
+            super(name, IdentifiedRpcPacketType.Packet.class);
 
             requestSerializer = new IdentifiedRpcPacketType<>(()->requestRegistration.getEntry(), this::getRequestPayloadCodec);
             responseSerializer = new IdentifiedRpcPacketType<>(()->responseRegistration.getEntry(), this::getResponsePayloadCodec);
             errorSerializer = new IdentifiedRpcPacketType<>(()->errorRegistration.getEntry(), ()->Error.CODEC);
 
-            responseRegistration = new PayloadReg<>("rpc/" + name + "/response", responseSerializer::getCodec);
-            errorRegistration = new PayloadReg<>("rpc/" + name + "/error", errorSerializer::getCodec);
+            responseRegistration = new PayloadReg("rpc/" + name + "/response",
+                    IdentifiedRpcPacketType.Packet.class, responseSerializer::getCodec);
+            errorRegistration = new PayloadReg("rpc/" + name + "/error",
+                    IdentifiedRpcPacketType.Packet.class, errorSerializer::getCodec);
         }
 
         /**
@@ -516,7 +520,7 @@ public abstract class RpcApi<T extends CustomPacketPayload, S extends RpcApi<T, 
          * @param name endpoint path in the parent namespace
          */
         public WithOutResponse(String name) {
-            super(name);
+            super(name, Wrapper.class);
         }
 
 

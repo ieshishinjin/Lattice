@@ -76,7 +76,7 @@ public final class FencedVertexBuffer implements AutoCloseable {
                         BufferUploader.reset();
                         buffer.bind();
                         try {
-                            buffer.upload(mesh);
+                            com.mojang.blaze3d.vertex.MeshUploads.upload(buffer, mesh);
                             int binding = format.getElements().indexOf(RenderState.BONE_BINDING_TYPE);
                             if (binding >= 0) SkinningAttributes.bindingType(binding, format.getVertexSize(),
                                     FlatModelData.genVertexFormat(format).get(RenderState.BONE_BINDING_TYPE));

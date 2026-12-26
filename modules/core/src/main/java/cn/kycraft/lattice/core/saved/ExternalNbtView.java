@@ -1,12 +1,13 @@
 package cn.kycraft.lattice.core.saved;
 
+import net.minecraft.nbt.NbtIo;
+
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.FriendlyByteBuf;
 import cn.kycraft.lattice.compat.network.StreamCodec;
 import cn.kycraft.lattice.compat.network.CustomPacketPayload;
@@ -406,7 +407,7 @@ public final class ExternalNbtView<T> {
                 p,
                 player.containerMenu.containerId,
                 player.containerMenu,
-                player.registryAccess(),
+                player.level().registryAccess(),
                 ctx::enqueueWork);
     }
 
@@ -505,7 +506,7 @@ public final class ExternalNbtView<T> {
                         Throwable error = null;
                         try (var input = new ByteArrayInputStream(compressed)) {
                             CompoundTag tag =
-                                    NbtIo.readCompressed(
+                                    cn.kycraft.lattice.compat.NbtIO.readCompressed(
                                             input,
                                             new NbtAccounter(limits.maxUncompressedNbtBytes()));
                             decoded = Objects.requireNonNull(decoder.apply(tag, registries));

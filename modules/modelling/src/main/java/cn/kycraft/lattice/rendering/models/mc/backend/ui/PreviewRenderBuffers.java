@@ -2,7 +2,7 @@ package cn.kycraft.lattice.rendering.models.mc.backend.ui;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -20,8 +20,8 @@ import java.util.Map;
 
 /** Owned buffers and local output variants: native render types cannot redirect a UI draw to world targets. */
 public final class PreviewRenderBuffers implements CachedBlockGeometry.Sink, AutoCloseable {
-    private final ByteBufferBuilder shared = new ByteBufferBuilder(256);
-    private final LinkedHashMap<RenderType, ByteBufferBuilder> buffers = new LinkedHashMap<>();
+    private final BufferBuilder shared = new BufferBuilder(256);
+    private final LinkedHashMap<RenderType, BufferBuilder> buffers = new LinkedHashMap<>();
     private final MultiBufferSource.BufferSource source = MultiBufferSource.immediateWithBuffers(buffers, shared);
     private final Map<RenderType, RenderType> variants = new IdentityHashMap<>();
     private int target, width, height;
@@ -45,7 +45,7 @@ public final class PreviewRenderBuffers implements CachedBlockGeometry.Sink, Aut
     }
     @Override public VertexConsumer getBuffer(RenderType original) {
         RenderType local = variants.computeIfAbsent(original, type -> new LocalType(type, this::bindTarget));
-        buffers.computeIfAbsent(local, type -> new ByteBufferBuilder(Math.min(65536, Math.max(256, type.bufferSize()))));
+        buffers.computeIfAbsent(local, type -> new BufferBuilder(Math.min(65536, Math.max(256, type.bufferSize()))));
         return source.getBuffer(local);
     }
     private void bindTarget() {
@@ -60,11 +60,9 @@ public final class PreviewRenderBuffers implements CachedBlockGeometry.Sink, Aut
         // A glass block encountered first must not put its depth in front of opaque geometry.
         var types = new java.util.LinkedHashSet<>(buffers.keySet()); types.addAll(cached.keySet());
         try {
-            for (var type : types.stream().sorted(java.util.Comparator.comparing(RenderType::sortOnUpload)).toList()) {
+            for (var type : types) {
                 var draws = cached.get(type);
                 if (draws != null) {
-                    if (type.sortOnUpload()) draws.sort(java.util.Comparator.comparingDouble((CachedDraw draw) ->
-                            draw.modelView.m30()*draw.modelView.m30()+draw.modelView.m31()*draw.modelView.m31()+draw.modelView.m32()*draw.modelView.m32()).reversed());
                     type.setupRenderState();
                     try { for (var draw : draws) draw.layer.draw(draw.modelView,draw.projection); }
                     finally { type.clearRenderState(); }
@@ -77,15 +75,16 @@ public final class PreviewRenderBuffers implements CachedBlockGeometry.Sink, Aut
         if (closed) return;
         closed = true;
         try {
-            for (var buffer : buffers.values()) buffer.close();
+            for (var buffer : buffers.values()) buffer.discard();
+        } catch (RuntimeException ignored) {
         } finally {
-            shared.close(); buffers.clear(); variants.clear(); cached.clear();
+            buffers.clear(); variants.clear(); cached.clear();
         }
     }
     private static final class LocalType extends RenderType {
         private LocalType(RenderType original, Runnable target) {
             super("lattice_preview/" + original, original.format(), original.mode(), original.bufferSize(),
-                    original.affectsCrumbling(), original.sortOnUpload(),
+                    original.affectsCrumbling(), false,
                     () -> { original.setupRenderState(); target.run(); }, original::clearRenderState);
         }
     }

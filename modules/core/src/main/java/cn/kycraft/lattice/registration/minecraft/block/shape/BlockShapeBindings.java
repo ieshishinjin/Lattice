@@ -1,5 +1,7 @@
 package cn.kycraft.lattice.registration.minecraft.block.shape;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
 import cn.kycraft.lattice.geometry.Shape;
 import cn.kycraft.lattice.mixins.BlockPropertiesAccess;
 import net.minecraft.world.level.block.Block;
@@ -254,7 +256,8 @@ public final class BlockShapeBindings {
     }
 
     private static boolean hasCollision(Block block) {
-        return !(block.properties() instanceof BlockPropertiesAccess access)
+        BlockBehaviour.Properties properties = ((cn.kycraft.lattice.mixins.BlockBehaviourAccess) block).lattice$properties();
+        return !(properties instanceof BlockPropertiesAccess access)
                 || access.lattice$hasCollision();
     }
 

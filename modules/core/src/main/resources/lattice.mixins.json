@@ -4,6 +4,7 @@
   "plugin": "cn.kycraft.lattice.mixins.LatticeMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "BlockBehaviourAccess",
     "BlockPropertiesAccess",
     "BlockStateCacheShapeMixin",
     "BlockStateShapeMixin",

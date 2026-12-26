@@ -370,7 +370,7 @@ public final class MinecraftCameras {
         }
         OwnedCamera[] owner = new OwnedCamera[1];
         var producer = MinecraftWorldViews.registerWhenAvailable(viewId,
-                () -> owner[0].sampleAvailablePose(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true)).orElse(null), settings);
+                () -> owner[0].sampleAvailablePose(Minecraft.getInstance().getDeltaFrameTime()).orElse(null), settings);
         try {
             var output = MinecraftFrameOutputs.open(viewId, FrameOutputMode.OFFSCREEN_ONLY, frame -> {
                 try { consumer.accept(frame); }
@@ -403,7 +403,7 @@ public final class MinecraftCameras {
         var camera = access.lattice$playerCamera();
         var position = camera.getPosition();
         float fov = playerVerticalFov();
-        return new WorldCameraView(position.x, position.y, position.z, camera.getYRot(), camera.getXRot(), camera.getRoll(),
+        return new WorldCameraView(position.x, position.y, position.z, camera.getYRot(), camera.getXRot(), 0.0f,
                 Compat.clamp(fov, Math.nextUp(0f), Math.nextDown(180f)),
                 Math.max(1, mc.getWindow().getWidth()), Math.max(1, mc.getWindow().getHeight()));
     }

@@ -84,10 +84,11 @@ public class LatticeTextureManager extends SourceManager<InputStream> implements
                 .thenAcceptAsync(param -> this.apply(param, reloadProfiler), gameExecutor)
                 .thenAcceptAsync(any -> this.spriteUploaders.clear(), gameExecutor)
                 .thenAcceptAsync(any -> this.caches.forEach((k, v) -> {
-                    for (Map.Entry<ResourceLocation, TextureAtlasSprite> entry : this.textureAtlas.getTextures().entrySet()) {
+                    for (ResourceLocation spriteId : this.textureAtlas.getTextureLocations()) {
+                        TextureAtlasSprite sprite = this.textureAtlas.getSprite(spriteId);
                         // 图集按内容名建 key：同名重复内容只能保留一个 sprite，故按名称匹配而非恒等。
-                        if (entry.getValue().contents().name().equals(v.name())) {
-                            this.loadedSprites.put(k, entry.getValue());
+                        if (sprite != null && sprite.contents().name().equals(v.name())) {
+                            this.loadedSprites.put(k, sprite);
                             break;
                         }
                     }

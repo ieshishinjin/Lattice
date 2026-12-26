@@ -253,9 +253,9 @@ public class JsonPropertyParser {
         addSound(map, "cave_vines", SoundType.CAVE_VINES);
         addSound(map, "powder_snow", SoundType.POWDER_SNOW);
         addSound(map, "amethyst_cluster", SoundType.AMETHYST_CLUSTER);
-        addSound(map, "sponge", SoundType.SPONGE);
+        addSound(map, "sponge", SoundType.GRASS);
         addSound(map, "lily_pad", SoundType.LILY_PAD);
-        addSound(map, "cobweb", SoundType.COBWEB);
+        addSound(map, "cobweb", SoundType.WOOL);
         addSound(map, "suspicious_sand", SoundType.SUSPICIOUS_SAND);
         addSound(map, "suspicious_gravel", SoundType.SUSPICIOUS_GRAVEL);
         // TODO: 这里应该加入一个事件，使得其他用户可以在这里加入自己的声音类型
@@ -281,7 +281,7 @@ public class JsonPropertyParser {
         addCompiler(compilers, "liquid", constructFunction(JsonPropertyParser::bool, props -> { props.liquid(); return props; }, null));
         addCompiler(compilers, "force_solid_on", constructFunction(JsonPropertyParser::bool, props -> { props.forceSolidOn(); return props; }, null));
         addCompiler(compilers, "air", constructFunction(JsonPropertyParser::bool, props -> { props.air(); return props; }, null));
-        addCompiler(compilers, "no_terrain_particles", constructFunction(JsonPropertyParser::bool, props -> { props.noTerrainParticles(); return props; }, null));
+        addCompiler(compilers, "no_terrain_particles", constructFunction(JsonPropertyParser::bool, props -> { props.noParticlesOnBreak(); return props; }, null));
         addCompiler(compilers, "friction", (k, v) -> { float f = GsonBindings.GSON.fromJson(v, Float.class); return props -> { props.friction(f); return props; }; });
         addCompiler(compilers, "speed_factor", (k, v) -> { float f = GsonBindings.GSON.fromJson(v, Float.class); return props -> { props.speedFactor(f); return props; }; });
         addCompiler(compilers, "jump_factor", (k, v) -> { float f = GsonBindings.GSON.fromJson(v, Float.class); return props -> { props.jumpFactor(f); return props; }; });

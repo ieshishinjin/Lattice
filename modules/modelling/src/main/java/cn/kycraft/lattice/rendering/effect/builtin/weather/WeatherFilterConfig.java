@@ -59,7 +59,7 @@ public final class WeatherFilterConfig implements Configurable {
             return true;
         }
         try {
-            return config.enableWeatherFilter.getAsBoolean();
+            return config.enableWeatherFilter.get();
         } catch (IllegalStateException ignored) {
             return true;
         }
@@ -158,9 +158,9 @@ public final class WeatherFilterConfig implements Configurable {
                 .define("enable_weather_filter", true);
         includedEntityTypes = builder
                 .comment("Optional entity type IDs (e.g. 'minecraft:boat') that should also occlude rain and snow.")
-                .defineListAllowEmpty("included_entity_types", new ArrayList<>(), () -> "minecraft:boat", WeatherFilterConfig::isValidResourceId);
+                .defineListAllowEmpty("included_entity_types", new ArrayList<>(java.util.List.of("minecraft:boat")), WeatherFilterConfig::isValidResourceId);
         excludedEntityTypes = builder
                 .comment("Entity type IDs excluded from automatic weather occlusion.")
-                .defineListAllowEmpty("excluded_entity_types", new ArrayList<>(), () -> "create:carriage_contraption", WeatherFilterConfig::isValidResourceId);
+                .defineListAllowEmpty("excluded_entity_types", new ArrayList<>(java.util.List.of("create:carriage_contraption")), WeatherFilterConfig::isValidResourceId);
     }
 }

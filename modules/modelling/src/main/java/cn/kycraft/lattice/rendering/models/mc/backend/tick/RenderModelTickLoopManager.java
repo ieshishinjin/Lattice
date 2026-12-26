@@ -22,7 +22,7 @@ public abstract class RenderModelTickLoopManager<M> {
     /** Explicit compatibility fallback; automatic frames are owned by MinecraftModelRuntime. */
     @Deprecated
     public void onRenderFrame(RenderFrameEvent.Pre event) {
-        tick(event.getPartialTick().getRealtimeDeltaTicks() / 20f);
+        tick(event.getPartialTick() / 20f);
     }
 
     /** Explicit fallback for registrations whose automatic scheduling has been disabled. */

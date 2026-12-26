@@ -300,7 +300,7 @@ public class MCBackend extends Backend<MCBridge, BackendInstance, MCBackendConte
             instance.updateLightData(lightData.packedLight(), overlay, lightData.brightness());
             if (prepared != null) {
                 if (instance.prepareDraw(pass, renderType)) {
-                    prepared.add(new PreparedModelDraw(instance, poseStack.last().copy(),
+                    prepared.add(new PreparedModelDraw(instance, cn.kycraft.lattice.compat.CompatPose.copy(poseStack.last()),
                             emissive, ambientLightEnhancement, model.getDepthBias(), instance.lighting()));
                 }
             } else if (pass != ModelRenderPass.TRANSLUCENT && globalBatcher.isCollecting()
@@ -335,7 +335,7 @@ public class MCBackend extends Backend<MCBridge, BackendInstance, MCBackendConte
         beginFrameSamples();
         irisShadowsPreparedFrame = true;
         MCBackendContext context = new MCBackendContext(DiscardedVertices.INSTANCE, pose, minecraft.renderBuffers(),
-                null, camera, frustum, modelView, projection, 0, minecraft.getTimer(), minecraft.level);
+                null, camera, frustum, modelView, projection, 0, net.minecraft.client.DeltaTracker.of(minecraft.getDeltaFrameTime()), minecraft.level);
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         try {

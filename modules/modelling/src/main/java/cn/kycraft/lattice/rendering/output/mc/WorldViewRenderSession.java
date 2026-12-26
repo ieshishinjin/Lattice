@@ -33,8 +33,7 @@ final class WorldViewRenderSession implements AutoCloseable {
         CameraAssets acquired = null;
         try {
             acquired = CameraAssets.acquire(settings);
-            buffers = new RenderBuffers(1);
-            ((CameraBufferPool) buffers.sectionBufferPool()).lattice$own();
+            buffers = new RenderBuffers();
             assets = acquired;
         } catch (RuntimeException failure) {
             if (acquired != null) acquired.close();

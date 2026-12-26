@@ -241,7 +241,7 @@ public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionH
     }
 
     @Override
-    protected void load(CompoundTag tag) {
+    public void load(CompoundTag tag) {
         super.load(tag);
         ResourceLocation nextModel = DEFAULT_MODEL;
         if (tag.contains(TAG_MODEL)) {
@@ -320,5 +320,15 @@ public class LivePreviewBlockEntity extends BlockEntity implements ProxySessionH
         int dot = fileName.lastIndexOf('.');
         String stem = dot > 0 ? fileName.substring(0, dot) : fileName;
         return stem.isBlank() ? DEFAULT_DISPLAY_NAME : stem;
+    }
+
+    /**
+     * Reports whether the supplied block state can be displayed by this host.
+     *
+     * @param state block state to check
+     * @return {@code true} when the state belongs to this host's block
+     */
+    public boolean isValidBlockState(BlockState state) {
+        return state != null && state.getBlock() == getBlockState().getBlock();
     }
 }

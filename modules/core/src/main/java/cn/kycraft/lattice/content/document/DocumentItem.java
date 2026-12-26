@@ -33,12 +33,7 @@ public class DocumentItem extends Item implements ISpecialRenderingItem {
 
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        return (ItemComponents.has(stack, DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(ItemComponents.get(stack, DOCUMENT_COMPONENT::getEntry)).filter(java.util.Map::isEmpty).isEmpty()) ? 1 : getMaxStackSize();
-    }
-
-    @Override
-    public int getMaxStackSize() {
-        return 64;
+        return (ItemComponents.has(stack, DOCUMENT_COMPONENT::getEntry) && Optional.ofNullable(ItemComponents.get(stack, DOCUMENT_COMPONENT::getEntry)).filter(java.util.Map::isEmpty).isEmpty()) ? 1 : 64;
     }
 
     public boolean canComponentStore(ItemStack stack, DocumentComponentType<?> holder) {

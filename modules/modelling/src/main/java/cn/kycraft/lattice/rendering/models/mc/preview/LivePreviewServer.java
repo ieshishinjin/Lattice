@@ -144,7 +144,7 @@ final class LivePreviewServer {
         String rejection = permissionRejection(
                 LocalPreviewGate.isLocalSingleplayerServer(server),
                 player.isCreative(),
-                server != null && server.getWorldData().isAllowCommands());
+                server != null && server.getWorldData().getAllowCommands());
         if (rejection != null) {
             reject(player, rejection);
             return false;

@@ -36,7 +36,7 @@ public final class ModelShadowBatch implements CachedBlockGeometry.Sink {
     public boolean isEmpty() { return models.isEmpty() && blocks.isEmpty(); }
 
     void record(BackendInstance instance, PoseStack.Pose pose, ModelRenderPass pass) {
-        models.add(new ModelDraw(instance, pose.copy(), pass));
+        models.add(new ModelDraw(instance, cn.kycraft.lattice.compat.CompatPose.copy(pose), pass));
     }
 
     /**

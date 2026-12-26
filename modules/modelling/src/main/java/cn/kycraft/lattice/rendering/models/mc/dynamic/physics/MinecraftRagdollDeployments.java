@@ -201,7 +201,7 @@ public final class MinecraftRagdollDeployments {
             if (ANCHOR_COUNT == 0) return;
             handles = new ArrayList<>(DEPLOYMENTS.values());
         }
-        float deltaSeconds = event.getPartialTick().getRealtimeDeltaTicks() / 20f;
+        float deltaSeconds = event.getPartialTick() / 20f;
         for (DeploymentHandle handle : handles) {
             handle.updateAnchor(level, deltaSeconds);
         }

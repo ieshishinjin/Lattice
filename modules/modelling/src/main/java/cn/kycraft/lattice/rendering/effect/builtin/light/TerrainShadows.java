@@ -7,7 +7,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -38,11 +37,11 @@ final class TerrainShadows {
 
     void draw(ClientLevel level, SpotShadowView view) {
         if (!shader.isReady()) return;
-        BufferBuilder vertices = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLE_STRIP,
-                DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder vertices = Tesselator.getInstance().getBuilder();
+        vertices.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
         Casters casters = new Casters(level, view, vertices);
         casters.collect(view.emitter(), view.range());
-        MeshData mesh = vertices.build();
+        BufferBuilder.RenderedBuffer mesh = vertices.endOrDiscardIfEmpty();
         if (mesh == null) return;
         ShaderInstance program = shader.require();
         RenderSystem.enableDepthTest();
@@ -54,6 +53,7 @@ final class TerrainShadows {
         try {
             BufferUploader.draw(mesh);
         } finally {
+            mesh.release();
             BufferUploader.reset();
             program.clear();
         }

@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,7 +44,7 @@ public final class MultiplayerServerHost {
             if(!dimensions.equals(new TreeSet<>(runtime.config.dimensions())))throw new IllegalStateException("FIXTURE_DIMENSIONS_MISMATCH");
             Path actual=server.getWorldPath(LevelResource.ROOT).toRealPath();
             if(!actual.equals(runtime.config.world().toRealPath()))throw new IllegalStateException("FIXTURE_WORLD_PATH_MISMATCH");
-            var root=NbtIo.readCompressed(actual.resolve("level.dat"),NbtAccounter.unlimitedHeap());
+            var root=cn.kycraft.lattice.compat.NbtIO.readCompressed(actual.resolve("level.dat"),NbtAccounter.unlimitedHeap());
             if(root.getCompound("Data").getInt("DataVersion")!=runtime.config.dataVersion())throw new IllegalStateException("FIXTURE_DATA_VERSION_MISMATCH");
             BlockPos anchor=server.overworld().getSharedSpawnPos();
             String requested=System.getProperty("lattice.mp.anchor");

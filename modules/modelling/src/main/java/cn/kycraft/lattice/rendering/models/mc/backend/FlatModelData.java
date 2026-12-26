@@ -199,7 +199,7 @@ public class FlatModelData implements AutoCloseable {
         this.normOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_NORMAL, -1);
         this.colorOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_COLOR, -1);
         this.tangOffset = bufOffsets.getOrDefault(RenderState.TANGENT, -1);
-        this.uv0Offset = bufOffsets.getOrDefault(VertexFormatElement.UV, -1);
+        this.uv0Offset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_UV, -1);
         this.overlayOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_UV1, -1);
         this.lightmapOffset = bufOffsets.getOrDefault(DefaultVertexFormat.ELEMENT_UV2, -1);
         this.bindingTypeOffset = bufOffsets.getOrDefault(RenderState.BONE_BINDING_TYPE, -1);

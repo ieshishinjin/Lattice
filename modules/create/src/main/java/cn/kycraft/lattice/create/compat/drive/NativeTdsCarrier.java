@@ -17,7 +17,7 @@ public final class NativeTdsCarrier {
 
     private static final class HostTrain extends Train {
         HostTrain(UUID id, Carriage carriage) {
-            super(id, null, null, new ArrayList<>(List.of(carriage)), new ArrayList<>(), true, 0);
+            super(id, null, null, new ArrayList<>(List.of(carriage)), new ArrayList<>(), true);
         }
     }
 
@@ -27,7 +27,7 @@ public final class NativeTdsCarrier {
 
     public static Train create(UUID bodyId, UUID trainId) {
         var carriage =
-                new Carriage(new CarriageBogey(AllBlocks.SMALL_BOGEY.get(), false, null), null, 0);
+                new Carriage(new CarriageBogey(AllBlocks.SMALL_BOGEY.get(), false, null, null, null), null, 0);
         ((CarriageIdentity) carriage).lattice$setCarriageId(Objects.requireNonNull(bodyId));
         return new HostTrain(Objects.requireNonNull(trainId), carriage);
     }

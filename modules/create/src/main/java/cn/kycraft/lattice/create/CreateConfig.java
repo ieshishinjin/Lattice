@@ -28,34 +28,34 @@ public final class CreateConfig implements Configurable {
 
     /** Whether carriages may capture and use more than the vanilla two bogeys. */
     public static boolean isMultiBogeyCarriageEnabled() {
-        return INSTANCE.get().multiBogeyCarriage.getAsBoolean();
+        return INSTANCE.get().multiBogeyCarriage.get();
     }
 
     public static boolean isCarriageYOffestEnabled() {
-        return INSTANCE.get().carriageYOffset.getAsBoolean();
+        return INSTANCE.get().carriageYOffset.get();
     }
 
     public static double maxBogeyOffset() {
-        return INSTANCE.get().maxBogeyOffset.getAsDouble();
+        return INSTANCE.get().maxBogeyOffset.get();
     }
 
     public static double maxCarriageYOffset() {
-        return INSTANCE.get().maxCarriageYOffset.getAsDouble();
+        return INSTANCE.get().maxCarriageYOffset.get();
     }
 
     public static boolean derailedOnBogeyOffsetEnabled() {
-        return INSTANCE.get().derailedOnBogeyOffsetOverflow.getAsBoolean();
+        return INSTANCE.get().derailedOnBogeyOffsetOverflow.get();
     }
 
     public static boolean isContraptionLodEnabled() {
-        return INSTANCE.get().contraptionLod.getAsBoolean();
+        return INSTANCE.get().contraptionLod.get();
     }
 
     public static boolean isContraptionWeatherFilterEnabled() {
         try {
             CreateConfig config = INSTANCE.get();
             if (config.contraptionWeatherFilter != null) {
-                return config.contraptionWeatherFilter.getAsBoolean();
+                return config.contraptionWeatherFilter.get();
             }
         } catch (RuntimeException ignored) {
             // The common config may not have been loaded yet.
@@ -66,7 +66,7 @@ public final class CreateConfig implements Configurable {
     public static boolean isSableWeatherFilterEnabled() {
         try {
             CreateConfig config = INSTANCE.get();
-            return config.sableWeatherFilter == null || config.sableWeatherFilter.getAsBoolean();
+            return config.sableWeatherFilter == null || config.sableWeatherFilter.get();
         } catch (RuntimeException ignored) {
             return true;
         }

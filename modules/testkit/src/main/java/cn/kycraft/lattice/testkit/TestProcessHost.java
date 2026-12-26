@@ -12,7 +12,6 @@ import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -169,7 +168,7 @@ public final class TestProcessHost {
         Path world = actualWorld;
         Path levelDat = world.resolve("level.dat");
         if (!Files.isRegularFile(levelDat)) throw new IllegalStateException("FIXTURE_LEVEL_DAT_MISSING: " + levelDat);
-        CompoundTag root = NbtIo.readCompressed(levelDat, NbtAccounter.unlimitedHeap());
+        CompoundTag root = cn.kycraft.lattice.compat.NbtIO.readCompressed(levelDat, NbtAccounter.unlimitedHeap());
         CompoundTag data = root.contains("Data", 10) ? root.getCompound("Data") : root;
         int actualDataVersion = data.getInt("DataVersion");
         if (actualDataVersion != config.fixtureDataVersion()) throw new IllegalStateException("FIXTURE_DATA_VERSION_MISMATCH: expected=" + config.fixtureDataVersion() + " actual=" + actualDataVersion);

@@ -101,8 +101,8 @@ public final class MinecraftModelRuntime {
     public static void onRenderFrame(RenderFrameEvent.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.isPaused()) return;
-        evaluateFrame(event.getPartialTick().getGameTimeDeltaPartialTick(true),
-                event.getPartialTick().getRealtimeDeltaTicks() / 20f, true, false);
+        evaluateFrame(event.getPartialTick(),
+                event.getPartialTick() / 20f, true, false);
     }
 
     static void evaluateFrame(float partialTick, float deltaSeconds, boolean hasLevel, boolean paused) {

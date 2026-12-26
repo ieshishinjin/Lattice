@@ -65,7 +65,7 @@ public final class ContraptionLod {
 
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent event) { if (event.phase != TickEvent.Phase.END) return;
-        if (event.getLevel() instanceof ServerLevel level && ModList.get().isLoaded("create")
+        if (event.level instanceof ServerLevel level && ModList.get().isLoaded("create")
                 && level.getGameTime() % UPDATE_TICKS == 0) {
             ContraptionLodServer.tick(level, CreateConfig.isContraptionLodEnabled());
         }

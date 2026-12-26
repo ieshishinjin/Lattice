@@ -112,6 +112,16 @@ public class CompatRegistry<T> implements Registry<T>, HolderOwner<T> {
         return registry().getKey(value);
     }
 
+    /**
+     * Returns the id of a value, or {@code null} when the value is not registered.
+     *
+     * @param value registry value to look up
+     * @return the id, or {@code null}
+     */
+    public ResourceLocation getKeyOrNull(T value) {
+        return registry().getKey(value);
+    }
+
     @Override
     public Optional<ResourceKey<T>> getResourceKey(T value) {
         return registry().getResourceKey(value);
@@ -266,11 +276,6 @@ public class CompatRegistry<T> implements Registry<T>, HolderOwner<T> {
             @Override
             public Optional<Holder.Reference<T>> get(ResourceKey<T> resourceKey) {
                 return CompatRegistry.this.getHolder(resourceKey);
-            }
-
-            @Override
-            public Optional<Holder.Reference<T>> get(ResourceLocation id) {
-                return forgeRegistry().getDelegate(id);
             }
 
             @Override
