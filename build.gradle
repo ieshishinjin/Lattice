@@ -218,6 +218,7 @@ tasks.named('processResources', ProcessResources).configure {
 // Mixin's AP does not emit refmap entries for @Shadow members; merge generated shadow mappings
 // so production (SRG-named) runtimes can locate shadow fields and methods.
 tasks.named('compileJava', JavaCompile).configure {
+    inputs.file(rootProject.file('gradle/mixin-shadow-refmap.json'))
     doLast {
         def patchFile = rootProject.file('gradle/mixin-shadow-refmap.json')
         if (!patchFile.isFile()) return
