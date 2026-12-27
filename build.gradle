@@ -229,7 +229,7 @@ tasks.named('compileJava', JavaCompile).configure {
             if (!(json instanceof Map) || !(json.mappings instanceof Map)) return
             patch.mappings.each { cls, entries ->
                 def target = json.mappings.computeIfAbsent(cls) { new LinkedHashMap() }
-                entries.each { k, v -> if (!target.containsKey(k)) target[k] = v }
+                entries.each { k, v -> target[k] = v }
             }
             file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), 'UTF-8')
         }
